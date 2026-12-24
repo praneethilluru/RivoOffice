@@ -161,11 +161,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build TypeScript host
-        run: npm ci && npm run build:ts
+      - name: Install npm dependencies
+        run: npm ci
       - name: Install wasm-bindgen-cli
         run: cargo install --locked wasm-bindgen-cli --version 0.2.100 || cargo install wasm-bindgen-cli
-      - name: Build Wasm bundle
+      - name: Build Wasm bundle (generates www/pkg & www/build-info.js before tsc)
         run: NO_WASM_OPT=1 bash scripts/build-web.sh --release
       - name: Archive Web bundle
         run: |
