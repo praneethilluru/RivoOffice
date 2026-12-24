@@ -21,6 +21,23 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // 1b. Sliding Hover Pill inside the Floating Navigation Bar
+  const navLinks = $('#nav-links');
+  const navPill = $('#nav-hover-pill');
+  if (navLinks && navPill) {
+    const anchors = Array.from(navLinks.querySelectorAll('a'));
+    anchors.forEach((a) => {
+      a.addEventListener('pointerenter', () => {
+        navPill.style.width = `${a.offsetWidth}px`;
+        navPill.style.transform = `translateX(${a.offsetLeft}px)`;
+        navPill.style.opacity = '1';
+      });
+    });
+    navLinks.addEventListener('pointerleave', () => {
+      navPill.style.opacity = '0';
+    });
+  }
+
   // 2. Smooth 3D Mouse Tilt on Hero Emblem
   const stage = $('#hero-stage');
   if (stage && markTilt && !reduced) {
