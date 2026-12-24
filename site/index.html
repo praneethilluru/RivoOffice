@@ -1,328 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RivoOffice — Rust + GPU Precision Office Suite</title>
-  <meta name="description" content="Fast, original Rust + GPU-accelerated office suite with universal legacy-format compatibility, built-in MCP server, and zero-upload browser inspection." />
+  <title>RivoOffice</title>
+  <meta name="description" content="RivoOffice — Documents, Sheets and Slides. Rebuilt on the GPU in Rust." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <meta name="theme-color" content="#0B1014" />
+  <meta name="theme-color" content="#fbfbfd" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Animated Aurora & Drafting Grid Backdrop -->
-  <div class="bg-layer" aria-hidden="true">
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="aurora aurora-3"></div>
-    <div class="draft-grid"></div>
-    <canvas id="particles"></canvas>
-  </div>
-
-  <!-- Navigation -->
-  <header class="nav-shell">
-    <nav class="nav glass">
-      <a class="brand" href="#top">
-        <img src="./assets/rivooffice-logo.svg" alt="RivoOffice" width="32" height="32" />
-        <span>Rivo<strong>Office</strong></span>
+  <!-- Ultra-thin Apple-style translucent global nav -->
+  <header class="global-nav">
+    <nav class="nav-inner" aria-label="Primary">
+      <a href="#top" class="nav-logo" aria-label="RivoOffice Home">
+        <img src="./assets/rivooffice-logo.svg" alt="" width="20" height="20" />
       </a>
-      <div class="nav-links">
-        <a href="#inspector">Inspector</a>
-        <a href="#features">Capabilities</a>
-        <a href="#mcp">MCP</a>
-        <a href="#downloads">Downloads</a>
-      </div>
-      <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" title="Switch Theme (Obsidian / Graphite / Light)" aria-label="Switch Theme">
-          <span class="theme-dot"></span>
-          <span id="theme-label">Obsidian</span>
-        </button>
-        <button id="open-palette" class="kbd-btn" title="Open Command Palette">
-          <span>Search</span>
-          <kbd>⌘K</kbd>
-        </button>
-        <a class="btn-primary btn-sm" href="https://github.com/praneethilluru/RivoOffice" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#highlights">Features</a>
+      <a href="#inspector">Inspector</a>
+      <a href="#mcp">MCP</a>
+      <a href="#downloads">Download</a>
+      <a href="https://github.com/praneethilluru/RivoOffice" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="eyebrow reveal">
-          <span class="pulse-dot"></span>
-          <span>RUST · GPUI · WEBGPU · WEBASSEMBLY</span>
+    <!-- Hero Panel (Light, calm, spacious) -->
+    <section class="panel panel-light hero">
+      <div class="panel-copy fade-up">
+        <h1>RivoOffice</h1>
+        <p class="lead">Documents, Sheets &amp; Slides. Rebuilt on the GPU.</p>
+        <div class="cta-row">
+          <a class="pill pill-primary" href="#downloads">Download</a>
+          <a class="pill pill-outline" href="#inspector">Try Inspector</a>
         </div>
-        <h1 class="hero-title reveal delay-1">
-          Documents, Sheets &amp; Slides.<br />
-          <span class="gradient-text">Rebuilt on the GPU.</span>
-        </h1>
-        <p class="hero-sub reveal delay-2">
-          A blazing-fast, original office suite engineered by <strong>Praneeth Reddy</strong>.
-          Open, repair, normalize, and edit legacy <code>.doc</code>/<code>.xls</code>/<code>.ppt</code> and modern ECMA-376 files with zero cloud uploads.
+      </div>
+      <div class="hero-visual fade-up delay">
+        <img src="./assets/rivooffice-logo.svg" alt="RivoOffice Woven Prism" class="hero-mark" id="hero-mark" />
+      </div>
+    </section>
+
+    <!-- Full-bleed Dark Panel -->
+    <section id="compatibility" class="panel panel-dark">
+      <div class="panel-copy fade-up">
+        <p class="eyebrow">rivo-compat</p>
+        <h2>Opens what others break.</h2>
+        <p class="sub">
+          Non-destructive repair for Word 2003–365, legacy <code>.doc</code> / <code>.xls</code> / <code>.ppt</code>,
+          corrupt archives, and cross-OS font reflow. Everything stays on your device.
         </p>
-        <div class="hero-cta reveal delay-3">
-          <a href="#downloads" class="btn-primary magnetic">
-            <span>Download Suite</span>
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 17h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#inspector" class="btn-ghost magnetic">
-            <span>Try Live Inspector</span>
-          </a>
-          <a href="https://github.com/praneethilluru/RivoOffice/releases" target="_blank" rel="noopener" class="text-link">Release Notes →</a>
+        <div class="cta-row">
+          <a class="pill pill-blue" href="#inspector">Inspect a file</a>
+          <a class="link-arrow" href="https://github.com/praneethilluru/RivoOffice" target="_blank" rel="noopener">Explore architecture ›</a>
         </div>
       </div>
-
-      <!-- Floating 3D Tilt Woven Prism Stage -->
-      <div class="hero-stage reveal delay-2" id="prism-stage">
-        <div class="orbit orbit-outer"></div>
-        <div class="orbit orbit-inner"></div>
-        <div class="prism-card" id="prism-card">
-          <div class="prism-glow"></div>
-          <img src="./assets/rivooffice-logo.svg" alt="Rivo Woven Prism Emblem" class="prism-logo" />
-        </div>
-        <div class="float-chip chip-1 glass">
-          <span class="chip-dot emerald"></span>
-          <span>ECMA-376 Ready</span>
-        </div>
-        <div class="float-chip chip-2 glass">
-          <span class="chip-val">500+</span>
-          <span>Formulas</span>
-        </div>
-        <div class="float-chip chip-3 glass">
-          <span class="chip-dot sky"></span>
-          <span>100% Local · Zero Upload</span>
-        </div>
+      <div class="spec-strip fade-up delay">
+        <div><strong>2003–365</strong><span>OOXML normalized</span></div>
+        <div><strong>500+</strong><span>Formula functions</span></div>
+        <div><strong>187</strong><span>ECMA-376 shapes</span></div>
+        <div><strong>100%</strong><span>Local &amp; private</span></div>
       </div>
     </section>
 
-    <!-- Infinite Format Marquee -->
-    <section class="marquee-wrap" aria-label="Supported file formats">
-      <div class="marquee-track">
-        <span>.DOCX</span><i>·</i><span>.XLSX</span><i>·</i><span>.PPTX</span><i>·</i>
-        <span>.DOC</span><i>·</i><span>.XLS</span><i>·</i><span>.PPT</span><i>·</i>
-        <span>.RTF</span><i>·</i><span>.ODT</span><i>·</i><span>.ODS</span><i>·</i>
-        <span>.ODP</span><i>·</i><span>.CSV</span><i>·</i><span>.TSV</span><i>·</i>
-        <span>.PDF</span><i>·</i><span>.MARKDOWN</span><i>·</i><span>.DOCM</span><i>·</i>
-        <span>.XLSM</span><i>·</i><span>.PPTM</span><i>·</i>
-        <!-- Duplicate for seamless loop -->
-        <span>.DOCX</span><i>·</i><span>.XLSX</span><i>·</i><span>.PPTX</span><i>·</i>
-        <span>.DOC</span><i>·</i><span>.XLS</span><i>·</i><span>.PPT</span><i>·</i>
-        <span>.RTF</span><i>·</i><span>.ODT</span><i>·</i><span>.ODS</span><i>·</i>
-        <span>.ODP</span><i>·</i><span>.CSV</span><i>·</i><span>.TSV</span><i>·</i>
-        <span>.PDF</span><i>·</i><span>.MARKDOWN</span><i>·</i><span>.DOCM</span><i>·</i>
-        <span>.XLSM</span><i>·</i><span>.PPTM</span><i>·</i>
-      </div>
+    <!-- 2-Up Editorial Tile Grid (Apple signature alternating tiles) -->
+    <section id="highlights" class="tile-grid">
+      <article class="tile tile-gray fade-up">
+        <h3>Send-Safe Preflight</h3>
+        <p>Audit fonts, links, macros, and hidden metadata. Scrub everything in one click.</p>
+        <div class="tile-links">
+          <a href="#inspector" class="link-arrow">Run check ›</a>
+        </div>
+      </article>
+
+      <article class="tile tile-black fade-up delay" id="mcp">
+        <h3>Built-in MCP Server</h3>
+        <p>Connect AI tools locally with <code>rivooffice --mcp</code>. Zero cloud uploads.</p>
+        <div class="code-mini">
+          <pre><code>{ "command": "rivooffice", "args": ["--mcp"] }</code></pre>
+          <button id="copy-mcp" class="copy-mini">Copy</button>
+        </div>
+      </article>
+
+      <article class="tile tile-black fade-up">
+        <h3>Cross-OS Typography</h3>
+        <p>Metric-compatible font mapping keeps page and line breaks identical on Windows, macOS, and Linux.</p>
+        <div class="tile-meta">Calibri → Carlito · Cambria → Caladea · Aptos → Inter</div>
+      </article>
+
+      <article class="tile tile-gray fade-up delay">
+        <h3>Atomic Snapshots</h3>
+        <p>Temp-file + rename saves with checksummed local recovery points so you never lose a file.</p>
+        <div class="tile-meta">Ctrl+K Command Palette · GPL-3.0 Open Source</div>
+      </article>
     </section>
 
-    <!-- Animated Counters -->
-    <section class="stats container">
-      <div class="stat-card glass reveal">
-        <div class="stat-num" data-target="500" data-suffix="+">0</div>
-        <div class="stat-label">Worksheet Formula Functions</div>
-      </div>
-      <div class="stat-card glass reveal delay-1">
-        <div class="stat-num" data-target="187" data-suffix="">0</div>
-        <div class="stat-label">ECMA-376 Preset Geometries</div>
-      </div>
-      <div class="stat-card glass reveal delay-2">
-        <div class="stat-num" data-target="100" data-suffix="%">0</div>
-        <div class="stat-label">Client-Side Privacy (Zero Cloud)</div>
-      </div>
-      <div class="stat-card glass reveal delay-3">
-        <div class="stat-num" data-target="6" data-suffix="">0</div>
-        <div class="stat-label">Native MCP Repair &amp; Audit Tools</div>
-      </div>
-    </section>
-
-    <!-- Interactive Live Browser File Compatibility Inspector -->
-    <section id="inspector" class="section container">
-      <div class="section-head reveal">
-        <span class="tag">LIVE PLAYGROUND · ZERO UPLOAD</span>
-        <h2>Browser Compatibility Inspector</h2>
-        <p>Drop any Office document, legacy binary, RTF, or CSV file to inspect magic bytes, extension mismatches, macro payloads, encoding, and column statistics locally in your browser.</p>
+    <!-- Clean Live Local Compatibility Inspector -->
+    <section id="inspector" class="section-simple">
+      <div class="simple-head fade-up">
+        <h2>Compatibility Inspector</h2>
+        <p>Drop a local document, legacy binary, RTF, or CSV file. Inspected 100% in your browser memory.</p>
       </div>
 
-      <div class="inspector-shell glass reveal delay-1">
-        <div class="sample-bar">
-          <span class="sample-label">Try instant sample:</span>
-          <button class="sample-btn active" data-sample="docx">Securities Report (.docx)</button>
-          <button class="sample-btn" data-sample="xlsx">Sales Model (.xlsx)</button>
-          <button class="sample-btn" data-sample="legacy">Renamed Legacy (.docx)</button>
-          <button class="sample-btn" data-sample="csv">EU Metrics (.csv)</button>
+      <div class="inspector-card fade-up delay">
+        <div class="segmented" role="tablist" aria-label="Sample files">
+          <button class="seg-btn active" data-sample="docx">Word (.docx)</button>
+          <button class="seg-btn" data-sample="xlsx">Excel (.xlsx)</button>
+          <button class="seg-btn" data-sample="legacy">Renamed Legacy</button>
+          <button class="seg-btn" data-sample="csv">CSV Data</button>
         </div>
 
-        <div class="inspector-grid">
-          <label class="dropzone" id="dropzone">
+        <div class="inspector-body">
+          <label class="drop-area" id="dropzone">
             <input type="file" id="file-input" accept=".docx,.docm,.doc,.xlsx,.xlsm,.xlsb,.xls,.pptx,.pptm,.ppt,.rtf,.csv,.tsv,.odt,.ods,.odp,.pdf" hidden />
-            <div class="drop-icon">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <strong>Drop a local file here</strong>
-            <span>or click to browse · processed 100% in memory</span>
+            <strong>Choose or drop a file</strong>
+            <span>Nothing leaves your device.</span>
           </label>
 
-          <div class="diag-panel" id="diag-panel" aria-live="polite">
-            <div class="diag-header">
-              <span class="diag-title" id="diag-name">securities-report.docx</span>
-              <span class="badge badge-ok" id="diag-badge">SEND-SAFE</span>
+          <div class="result-card" aria-live="polite">
+            <div class="result-top">
+              <span id="diag-name">securities-report.docx</span>
+              <span id="diag-badge" class="status ok">Send-Safe</span>
             </div>
-            <div class="diag-rows" id="diag-rows"></div>
+            <dl id="diag-rows" class="result-list"></dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bento Features Grid -->
-    <section id="features" class="section container">
-      <div class="section-head reveal">
-        <span class="tag">ENGINEERED IN RUST</span>
-        <h2>Designed for speed, built for reality.</h2>
-        <p>Solving the hardest cross-version Office problems without sacrificing frame rate or privacy.</p>
-      </div>
-
-      <div class="bento">
-        <article class="bento-card bento-wide glass spotlight reveal">
-          <div class="card-kicker">RIVO-COMPAT</div>
-          <h3>Universal Repair &amp; Normalize Engine</h3>
-          <p>Inspects <code>compatibilityMode</code> 11–16, upgrades deprecated namespaces, strips illegal XML 1.0 control characters, balances truncated tags, prunes orphaned <code>.rels</code>, blocks ZIP-bomb ratios and path traversal, and safely unlocks stale soft-locks.</p>
-          <div class="pill-row">
-            <span>Office 2003–365</span><span>Magic-Byte OLE2</span><span>_xlfn. Repair</span><span>RTF Extractor</span>
-          </div>
-        </article>
-
-        <article class="bento-card glass spotlight reveal delay-1">
-          <div class="card-kicker">TYPOGRAPHY</div>
-          <h3>Cross-OS Font Mapping</h3>
-          <p>Metric-equivalent substitution (<code>Calibri → Carlito</code>, <code>Cambria → Caladea</code>, <code>Arial → Liberation Sans</code>, <code>Aptos → Inter</code>) keeps line and page breaks intact across Windows, macOS, and Linux.</p>
-        </article>
-
-        <article class="bento-card glass spotlight reveal delay-2">
-          <div class="card-kicker">PRIVACY &amp; AUDIT</div>
-          <h3>Send-Safe Preflight</h3>
-          <p>One-click audit &amp; scrub for author names, revision IDs (<code>w:rsid*</code>), comments, track changes, broken links, and macro risks — plus watermarked PDF export (<code>DRAFT</code>, <code>CONFIDENTIAL</code>, <code>INTERNAL</code>).</p>
-        </article>
-
-        <article class="bento-card glass spotlight reveal">
-          <div class="card-kicker">RESILIENCE</div>
-          <h3>Atomic Snapshots Vault</h3>
-          <p>Every save writes via temp-file + <code>sync_all</code> + rename so a crash never corrupts your document. Timestamped local snapshots carry FNV-1a integrity checksums.</p>
-        </article>
-
-        <article class="bento-card glass spotlight reveal delay-1">
-          <div class="card-kicker">ANALYTICS</div>
-          <h3>Streaming Data Profiler</h3>
-          <p>Single-pass CSV/TSV profiling computes nulls, uniques, min/max/mean/median, inferred data types, duplicate counts, one-click deduplication, and JSON preview export.</p>
-        </article>
-
-        <article class="bento-card glass spotlight reveal delay-2">
-          <div class="card-kicker">KEYBOARD FIRST</div>
-          <h3>Instant Command Palette</h3>
-          <p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>⌘K</kbd> to fuzzy-search themes, repair tools, preflight checks, templates, export presets, and MCP actions. Try it live right on this page!</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- MCP Server Section -->
-    <section id="mcp" class="section container">
-      <div class="mcp-grid">
-        <div class="mcp-copy reveal">
-          <span class="tag">AI-NATIVE · LOCAL STDIO &amp; HTTP</span>
-          <h2>Built-in MCP Server</h2>
-          <p>Run <code>rivooffice --mcp</code> so local AI assistants can inspect, repair, profile, and sanitize entire folders with strict traversal guards and zero cloud uploads.</p>
-          <ul class="mcp-list">
-            <li><code>diagnose_compatibility</code> — Magic bytes, macros &amp; ZIP audit</li>
-            <li><code>repair_and_upgrade</code> — Non-destructive XML/CSV/RTF repair</li>
-            <li><code>preflight_report</code> — Fonts, revisions &amp; metadata inspection</li>
-            <li><code>extract_tables_to_json</code> — Column stats + JSON preview</li>
-            <li><code>batch_convert</code> — Recursive folder risk scoring</li>
-            <li><code>sanitize_metadata</code> — Atomic PII &amp; <code>w:rsid*</code> scrubber</li>
-          </ul>
-        </div>
-        <div class="code-card glass reveal delay-1">
-          <div class="code-head">
-            <span>mcp-config.json</span>
-            <button class="copy-btn" id="copy-mcp">Copy JSON</button>
-          </div>
-          <pre><code id="mcp-code">{
-  "mcpServers": {
-    "rivooffice": {
-      "command": "rivooffice",
-      "args": ["--mcp", "--allow-dir", "~/Documents"]
-    }
-  }
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download Matrix -->
-    <section id="downloads" class="section container">
-      <div class="section-head reveal">
-        <span class="tag">CROSS-PLATFORM RELEASES</span>
+    <!-- Downloads -->
+    <section id="downloads" class="section-simple downloads-sec">
+      <div class="simple-head fade-up">
         <h2>Download RivoOffice</h2>
-        <p>Automated GitHub Actions release builds for every major desktop platform and WebAssembly.</p>
+        <p>Native GPU speed across desktop platforms and the web.</p>
       </div>
 
-      <div class="dl-grid">
-        <a class="dl-card glass spotlight reveal" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
-          <div class="dl-os">Windows</div>
-          <div class="dl-meta">Windows 10 / 11 · x64 &amp; ARM64</div>
-          <div class="dl-formats"><span>.zip</span><span>NSIS .exe</span><span>WiX .msi</span></div>
-          <span class="dl-arrow">Download →</span>
+      <div class="dl-row fade-up delay">
+        <a class="dl-item" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
+          <strong>Windows</strong>
+          <span>Windows 10 / 11 · x64 &amp; ARM64</span>
+          <em>Download ›</em>
         </a>
-        <a class="dl-card glass spotlight reveal delay-1" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
-          <div class="dl-os">macOS</div>
-          <div class="dl-meta">macOS 11+ · Apple Silicon &amp; Intel</div>
-          <div class="dl-formats"><span>.dmg</span><span>.zip</span><span>Retina</span></div>
-          <span class="dl-arrow">Download →</span>
+        <a class="dl-item" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
+          <strong>macOS</strong>
+          <span>macOS 11+ · Apple Silicon &amp; Intel</span>
+          <em>Download ›</em>
         </a>
-        <a class="dl-card glass spotlight reveal delay-2" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
-          <div class="dl-os">Linux</div>
-          <div class="dl-meta">x86_64 · Ubuntu, Debian, Fedora, Arch</div>
-          <div class="dl-formats"><span>AppImage</span><span>.deb</span><span>.rpm</span><span>.tar.gz</span></div>
-          <span class="dl-arrow">Download →</span>
+        <a class="dl-item" href="https://github.com/praneethilluru/RivoOffice/releases/latest" target="_blank" rel="noopener">
+          <strong>Linux</strong>
+          <span>.deb, .rpm, .tar.gz · x86_64</span>
+          <em>Download ›</em>
         </a>
-        <a class="dl-card glass spotlight reveal delay-3" href="#inspector">
-          <div class="dl-os">Web / Wasm</div>
-          <div class="dl-meta">Zero install · WebGPU &amp; local memory</div>
-          <div class="dl-formats"><span>In-Browser</span><span>Zero Upload</span></div>
-          <span class="dl-arrow">Launch Inspector →</span>
+        <a class="dl-item" href="#inspector">
+          <strong>Web</strong>
+          <span>In-browser Inspector · Zero install</span>
+          <em>Open ›</em>
         </a>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
+  <!-- Apple-style minimalist footer -->
+  <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="./assets/rivooffice-logo.svg" alt="RivoOffice" width="28" height="28" />
-        <div>
-          <strong>RivoOffice</strong>
-          <small>Created by Praneeth Reddy · Licensed under GNU GPL-3.0</small>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/praneethilluru/RivoOffice" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/praneethilluru/RivoOffice/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/praneethilluru/RivoOffice/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
-        <a href="https://github.com/praneethilluru/RivoOffice/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+      <p class="legal">RivoOffice is an open-source office suite created by Praneeth Reddy. Licensed under GNU GPL-3.0. All file inspection on this page runs locally in your browser.</p>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 Praneeth Reddy</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/praneethilluru/RivoOffice" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/praneethilluru/RivoOffice/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/praneethilluru/RivoOffice/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a>
+          <a href="https://github.com/praneethilluru/RivoOffice/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
       </div>
     </div>
   </footer>
-
-  <!-- Live Command Palette Modal (Ctrl+K / Cmd+K) -->
-  <div class="palette-backdrop" id="palette-backdrop" hidden>
-    <div class="palette-modal glass" role="dialog" aria-modal="true" aria-label="Command Palette">
-      <div class="palette-input-row">
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
-        <input type="text" id="palette-input" placeholder="Search commands, themes, samples, links…" autocomplete="off" />
-        <kbd>ESC</kbd>
-      </div>
-      <ul class="palette-list" id="palette-list"></ul>
-    </div>
-  </div>
 
   <script src="./app.js"></script>
 </body>

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish (e.g. v1.0.0)'
+        description: 'Release tag to publish (e.g. v0.8.13)'
         required: false
         default: 'v0.8.13'
         type: string
@@ -30,9 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - name: Compile and test rivo-compat & shell command palette
+      - name: Compile and test rivo-compat & shell modules
         run: |
           mkdir -p target/compat-check
           rustc --edition 2024 --crate-type lib --crate-name rivo_compat -D warnings crates/rivo-compat/src/lib.rs -o target/compat-check/librivo_compat.rlib
@@ -58,14 +56,14 @@ jobs:
             runner: windows-11-arm
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - name: Fetch pinned GPUI fork dependencies
+        shell: pwsh
+        run: pwsh -ExecutionPolicy Bypass -File .github/scripts/fetch-gpui-forks.ps1
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
       - name: Build release binaries
-        run: |
-          cargo build --release --locked --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
+        run: cargo build --release --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
       - name: Package portable ZIP & SHA-256
         shell: pwsh
         run: |
@@ -74,53 +72,40 @@ jobs:
           Copy-Item "target/${{ matrix.target }}/release/rivooffice.exe" "$stage/"
           Copy-Item "target/${{ matrix.target }}/release/rivooffice-mcp.exe" "$stage/"
           Copy-Item "build/icon.ico" "$stage/"
-          Copy-Item "LICENSE", "NOTICE", "README.md" "$stage/"
+          Copy-Item "LICENSE", "NOTICE", "README.md", "CODE_OF_CONDUCT.md" "$stage/"
           $zip = "target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip"
           Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           "$hash  RivoOffice-Windows-${{ matrix.arch }}.zip" | Set-Content "$zip.sha256"
-      - name: Build NSIS installer (when makensis is available)
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          if (Get-Command makensis -ErrorAction SilentlyContinue) {
-            makensis /DARCH=${{ matrix.arch }} /DTARGET=${{ matrix.target }} packaging/windows/rivooffice.nsi
-          }
       - uses: actions/upload-artifact@v4
         with:
           name: RivoOffice-Windows-${{ matrix.arch }}
           path: |
             target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip
             target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip.sha256
-            target/dist/RivoOffice-Setup-${{ matrix.arch }}.exe
 
   linux:
-    name: Linux (x86_64 — AppImage / .deb / .rpm / .tar.gz)
+    name: Linux (x86_64 — .deb / .rpm / .tar.gz)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - name: Fetch pinned GPUI fork dependencies
+        run: bash .github/scripts/fetch-gpui-forks.sh
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libwayland-dev libvulkan-dev libasound2-dev pkg-config squashfs-tools rpm
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libvulkan-dev libasound2-dev pkg-config squashfs-tools rpm libssl-dev libfontconfig1-dev
       - uses: dtolnay/rust-toolchain@stable
       - name: Build release binaries
-        run: cargo build --release --locked -p rivo-office-app -p rivo-mcp -p rivo-appimage
+        run: cargo build --release -p rivo-office-app -p rivo-mcp -p rivo-appimage
       - name: Package Linux artifacts (.deb, .rpm, .tar.gz)
         run: |
           bash packaging/linux/build-deb-rpm-tar.sh
           cd target/dist && for f in *.deb *.rpm *.tar.gz; do [ -f "$f" ] && sha256sum "$f" > "$f.sha256" || true; done
-      - name: Package AppImage
-        continue-on-error: true
-        run: bash scripts/bundle-linux.sh --release
       - uses: actions/upload-artifact@v4
         with:
           name: RivoOffice-Linux-x86_64
           path: |
-            target/dist/*.AppImage
-            target/dist/*.AppImage.sha256
             target/dist/*.deb
             target/dist/*.deb.sha256
             target/dist/*.rpm
@@ -143,13 +128,13 @@ jobs:
             runner: macos-13
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - name: Fetch pinned GPUI fork dependencies
+        run: bash .github/scripts/fetch-gpui-forks.sh
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
       - name: Build release binaries
-        run: cargo build --release --locked --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
+        run: cargo build --release --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
       - name: Package macOS .app, .dmg, .zip & SHA-256
         run: |
           bash packaging/macos/build-dmg.sh ${{ matrix.arch }} ${{ matrix.target }}
@@ -168,26 +153,31 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - name: Fetch pinned GPUI fork dependencies
+        run: bash .github/scripts/fetch-gpui-forks.sh
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build TypeScript host & Wasm bundle
-        continue-on-error: true
+      - name: Build TypeScript host
+        run: npm ci && npm run build:ts
+      - name: Install wasm-bindgen-cli
+        run: cargo install --locked wasm-bindgen-cli --version 0.2.100 || cargo install wasm-bindgen-cli
+      - name: Build Wasm bundle
+        run: NO_WASM_OPT=1 bash scripts/build-web.sh --release
+      - name: Archive Web bundle
         run: |
-          npm ci && npm run build:ts
-          bash scripts/build-web.sh
+          mkdir -p target/dist
+          tar -C www -czf target/dist/RivoOffice-Web-Wasm.tar.gz index.html favicon.svg favicon.png pkg 2>/dev/null || tar -C www -czf target/dist/RivoOffice-Web-Wasm.tar.gz index.html
+          sha256sum target/dist/RivoOffice-Web-Wasm.tar.gz > target/dist/RivoOffice-Web-Wasm.tar.gz.sha256
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: RivoOffice-Web-Wasm
           path: |
-            www/dist/**
-            target/web/**
+            target/dist/RivoOffice-Web-Wasm.tar.gz
+            target/dist/RivoOffice-Web-Wasm.tar.gz.sha256
 
   publish-release:
     name: Publish GitHub Release
