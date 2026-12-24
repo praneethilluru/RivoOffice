@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RivoOffice Tray">
+  <title>RivoOffice</title>
+  <defs><clipPath id="rp-clip"><rect x="126.10" y="315.12" width="171.28" height="106.40"/></clipPath></defs>
+  <rect x="136.10" y="325.12" width="322.56" height="86.40" rx="34.56" ry="34.56" transform="rotate(0.00 297.38 368.32)" fill="currentColor"/>
+  <rect x="149.78" y="171.74" width="322.56" height="86.40" rx="34.56" ry="34.56" transform="rotate(240.00 311.06 214.94)" fill="currentColor"/>
+  <rect x="10.11" y="236.58" width="322.56" height="86.40" rx="34.56" ry="34.56" transform="rotate(120.00 171.39 279.78)" fill="currentColor"/>
+  <rect x="136.10" y="325.12" width="322.56" height="86.40" rx="34.56" ry="34.56" transform="rotate(0.00 297.38 368.32)" fill="currentColor" clip-path="url(#rp-clip)"/>
+</svg>

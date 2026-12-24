@@ -1,0 +1,2235 @@
+# RivoOffice UI text (English): 共通（shell）。キー<TAB>文字（shell/i18n.rs）。
+menu.file	File
+menu.edit	Edit
+menu.view	View
+menu.insert	Insert
+menu.format	Format
+menu.data	Data
+menu.slide	Slide
+menu.arrange	Arrange
+menu.tools	Tools
+menu.help	Help
+slideshow.from-start	Play from Start
+slideshow.from-current	Play from Current Slide
+slideshow.presenter	Presenter View
+slideshow.settings	Set Up Slide Show…
+slideshow.custom-shows	Custom Slide Shows
+slideshow.rehearse-timings	Rehearse Timings
+slideshow.rehearsal.prompt	The total time for your slide show was {time}. Do you want to save the new slide timings to use when you view the slide show?
+slideshow.rehearsal.yes	Yes
+slideshow.rehearsal.no	No
+slideshow.rehearsal.repeat	Repeat
+slideshow.rehearsal.pause	Pause
+slideshow.rehearsal.resume	Resume
+file.recent.none	No Recent Files
+view.sidebar	Show Sidebar
+view.menus	Hide Menus
+view.zoom-100	100%
+tools.dictionary	Dictionary
+tools.word-count	Word Count…
+compare.law-command	Create Statute Comparison…
+compare.pick-baseline	Choose the current statute (law XML, Lawtext, or law Markdown)
+compare.failed	Could Not Compare Documents
+compare.different-laws	The two documents have different statute numbers.
+compare.current	Current
+compare.amended	Amended
+compare.open-result	Open as Document
+compare.swap	Swap Versions
+compare.law-preview	Create Statute Comparison
+compare.law-result	Statute Comparison
+compare.no-law-body	The current document has no main provisions, supplementary provisions or appended tables to compare.
+tools.accessibility	Accessibility
+tools.settings	Settings…
+help.search	Search Menus
+help.help	Help
+help.shortcuts	Keyboard Shortcuts
+help.source-code	Source Code (AGPL)…
+help.about	About RivoOffice
+file.new.document	Document (.docx)
+file.new.workbook	Spreadsheet (.xlsx)
+file.new.presentation	Presentation (.pptx)
+file.new.diagram	Drawing (.vsdx)
+file.open	Open…
+file.save	Save
+file.save-as	Save As…
+file.copy	Make a Copy…
+file.export.pdf	PDF (.pdf)
+file.export.png	PNG Image (.png)
+file.export.gif	Animated GIF (.gif)
+file.export.svg	SVG Image (.svg)
+file.export.odp	OpenDocument Presentation (.odp)
+file.export.thmx	Office Theme (.thmx)
+file.print	Print…
+file.info	File Info
+file.language	Language
+file.page-setup	Page Setup…
+file.close	Close
+file.back	Back
+file.quit	Exit
+edit.undo	Undo
+edit.redo	Redo
+edit.cut	Cut
+edit.copy	Copy
+edit.paste	Paste
+edit.paste-plain	Paste as Plain Text
+edit.paste-match	Paste and Match Style
+edit.copy-format	Copy Formatting
+edit.paste-format	Paste Formatting
+edit.select-all	Select All
+edit.delete	Delete
+edit.duplicate	Duplicate
+edit.find-replace	Find and Replace…
+edit.replace-fonts	Replace Fonts…
+view.slideshow	Slide Show
+view.zoom-in	Zoom In
+view.zoom-out	Zoom Out
+view.zoom-400	400%
+view.zoom-200	200%
+view.zoom-66	66%
+view.zoom-50	50%
+view.zoom-33	33%
+view.zoom-fit	Fit to Window
+view.zoom-dialog	Zoom…
+view.zoom-menu	Zoom Levels
+view.zoom-custom	Custom
+view.window	Window
+window.new-window	New Window
+window.arrange-all	Arrange All
+window.cascade	Cascade
+window.split	Split
+zoom.dialog.title	Zoom
+zoom.dialog.percent	Percent
+zoom.dialog.fit	Fit to Window
+zoom.dialog.presets	Presets
+view.fullscreen	Full Screen
+insert.text-box	Text Box
+insert.video	Video…
+insert.audio	Audio…
+insert.equation	Equation
+insert.symbol	Symbol…
+insert.link	Link
+insert.comment	Comment
+review.new-comment	New Comment
+review.comments	Comments
+format.options	Format Options
+format.clear	Clear Formatting
+tools.spelling	Spelling
+file.start-window	Start Window
+file.new	New
+file.recent	Open Recent
+file.export	Export
+view.zoom	Zoom
+insert.image	Picture
+insert.shape	Shape
+insert.table	Table
+insert.chart	Chart
+insert.smartart	SmartArt
+format.text	Text
+format.align	Align & Indent
+format.spacing	Line & Paragraph Spacing
+format.lists	Bullets & Numbering
+format.borders	Borders & Lines
+settings.title	Settings
+settings.general	General
+settings.language	Language
+settings.language.system	Use System Setting
+settings.language.note	The language of the menus, toolbars and panes. It changes at once.
+app.quit	Quit RivoOffice
+app.file.new	New Document
+app.file.open	Open…
+app.file.save	Save
+app.file.save-as	Save As…
+app.file.close	Close
+_shell.top	Top
+_shell.right	Right
+_shell.bottom	Bottom
+_shell.left	Left
+_shell.black	Black
+_shell.red	Red
+_shell.blue	Blue
+_shell.green	Green
+_shell.reply	Reply
+_shell.resolved	(Resolved)
+pptx.comments.reopen	Reopen
+_shell.resolve	Resolve
+_shell.find-what	Find what
+_shell.replace-with	Replace with
+_shell.previous	Previous
+_shell.next	Next
+_shell.find-and-replace	Find and Replace
+_shell.font	Font
+_shell.remove-link	Remove Link
+_shell.thick	Thick
+_shell.double	Double
+_shell.dotted	Dotted
+_shell.dashed	Dashed
+_shell.dash-dot	Dash-Dot
+_shell.dash-dot-dot	Dash-Dot-Dot
+_shell.wave	Wave
+_shell.light-blue	Light Blue
+_shell.light-green	Light Green
+_shell.light-yellow	Light Yellow
+_shell.gray	Gray
+_shell.at-least	At Least
+_shell.size	Size
+_shell.bold	Bold
+_shell.center	Center
+_shell.auto	Auto
+_shell.normal	Normal
+_shell.title	Title
+_shell.dark-red	Dark Red
+_shell.orange	Orange
+_shell.yellow	Yellow
+_shell.dark-blue	Dark Blue
+_shell.purple	Purple
+_shell.light-blue-2	Light Blue
+_shell.white	White
+_shell.header	Header
+_shell.footer	Footer
+_shell.styles	Styles
+_shell.bold-b	Bold (⌘B)
+_shell.italic-i	Italic (⌘I)
+_shell.underline-u	Underline (⌘U)
+_shell.font-color	Font Color
+_shell.insert-picture	Insert Picture
+_shell.distributed	Distributed
+_shell.bullets	Bullets
+_shell.numbering	Numbering
+_shell.decrease-indent	Decrease Indent
+_shell.increase-indent	Increase Indent
+_shell.vertical-alignment	Vertical Alignment
+_shell.align-left	Align Left
+_shell.center-2	Center
+_shell.align-right	Align Right
+_shell.justify	Justify
+_shell.picture-fill-for-shape	Picture Fill for Shape
+_shell.horizontal	Horizontal
+_shell.vertical	Vertical
+_shell.rotate-right-90	Rotate Right 90°
+_shell.rotate-left-90	Rotate Left 90°
+_shell.text-zoom-100	Text Zoom 100%
+_shell.text-zoom-80	Text Zoom 80%
+_shell.text-zoom-50	Text Zoom 50%
+_shell.crop-10-from-left	Crop 10% from Left
+_shell.crop-10-from-right	Crop 10% from Right
+_shell.crop-10-from-top	Crop 10% from Top
+_shell.crop-10-from-bottom	Crop 10% from Bottom
+_shell.crop-10-from-all-sides	Crop 10% from All Sides
+_shell.align-center	Align Center
+_shell.no-outer-shadow	No Outer Shadow
+_shell.right-4-pt	Right · 4 pt
+_shell.bottom-right-4-pt	Bottom Right · 4 pt
+_shell.bottom-right-blur-4-pt	Bottom Right · Blur 4 pt
+_shell.no-glow	No Glow
+_shell.blue-5-pt	Blue · 5 pt
+_shell.blue-10-pt	Blue · 10 pt
+_shell.yellow-10-pt	Yellow · 10 pt
+_shell.blue-to-white-0	Blue to White · 0°
+_shell.blue-to-white-90	Blue to White · 90°
+_shell.blue-to-white-180	Blue to White · 180°
+_shell.blue-to-white-270	Blue to White · 270°
+_shell.center-blue-to-white-radial	Center Blue to White · Radial
+_shell.center-blue-to-white-rectangular	Center Blue to White · Rectangular
+_shell.center-blue-to-white-path	Center Blue to White · Path
+_shell.2-rows-2-columns	2 rows × 2 columns
+_shell.3-rows-3-columns	3 rows × 3 columns
+_shell.3-rows-4-columns	3 rows × 4 columns
+_shell.4-rows-4-columns	4 rows × 4 columns
+_shell.5-rows-5-columns	5 rows × 5 columns
+_shell.6-rows-4-columns	6 rows × 4 columns
+_shell.cut	Cut
+_shell.fade	Fade
+_shell.push	Push
+_shell.wipe	Wipe
+_shell.split	Split
+_shell.cover	Cover
+_shell.uncover	Uncover
+_shell.random-bars	Random Bars
+_shell.dissolve	Dissolve
+_shell.swirl	Swirl
+_shell.ripple	Ripple
+_shell.glitter	Glitter
+_shell.wheel	Wheel
+_shell.duration-0-5-s	Duration 0.5 s
+_shell.duration-1-s	Duration 1 s
+_shell.duration-2-s	Duration 2 s
+_shell.do-not-advance-automatically	Do not advance automatically
+_shell.advance-after-0-s	Advance after 0 s
+_shell.advance-after-1-s	Advance after 1 s
+_shell.advance-after-5-s	Advance after 5 s
+_shell.advance-after-10-s	Advance after 10 s
+_shell.border-color	Border Color
+_shell.flat	Flat
+_shell.round	Round
+_shell.single	Single
+_shell.thick-thin	Thick-Thin
+_shell.thin-thick	Thin-Thick
+_shell.triangle	Triangle
+_shell.open-arrow	Open Arrow
+_shell.sharp-arrow	Sharp Arrow
+_shell.diamond	Diamond
+_shell.width	Width
+_shell.length	Length
+_shell.small	Small
+_shell.medium	Medium
+_shell.large	Large
+_shell.select-esc	Select (Esc)
+_shell.background	Background
+_shell.layout	Layout
+_shell.theme	Theme
+_shell.transitions	Transitions
+_shell.line	Line
+_shell.size-rotation	Size & Rotation
+_shell.height	Height
+_shell.position	Position
+_shell.custom	Custom
+_shell.rectangle	Rectangle
+_shell.rounded-rectangle	Rounded Rectangle
+_shell.oval	Oval
+_shell.isosceles-triangle	Isosceles Triangle
+_shell.right-triangle	Right Triangle
+_shell.pentagon	Pentagon
+_shell.hexagon	Hexagon
+_shell.right-arrow	Right Arrow
+_shell.left-arrow	Left Arrow
+_shell.up-arrow	Up Arrow
+_shell.down-arrow	Down Arrow
+_shell.5-point-star	5-Point Star
+_shell.speech-bubble-rectangle	Speech Bubble (Rectangle)
+_shell.cloud	Cloud
+_shell.heart	Heart
+_shell.dark-gray	Dark Gray
+_shell.accent-1-blue	Accent 1 (Blue)
+_shell.press-esc-to-finish-editing	Press Esc to finish editing
+_shell.name	Name
+_shell.chart-not-supported	Chart (not supported)
+_shell.table-not-supported	Table (not supported)
+_shell.emf-picture-not-supported	EMF Picture (not supported)
+_shell.wmf-picture-not-supported	WMF Picture (not supported)
+_shell.picture-not-supported	Picture (not supported)
+_shell.open	Open
+_shell.hide-comments	Hide Comments
+_shell.hide-ink-panel	Close Ink Panel
+_shell.hide-sidebar	Hide Sidebar
+_shell.undo-z	Undo (⌘Z)
+_shell.redo-z	Redo (⇧⌘Z)
+_shell.play-from-current-slide	Play from Current Slide (⌘↩)
+_shell.choose-how-to-start	Choose how to start
+_shell.more	More
+_shell.show-menu-f	Show Menu (⌃⇧F)
+_shell.hide-menu-f	Hide Menu (⌃⇧F)
+_shell.decrease-font-size	Decrease Font Size
+_shell.increase-font-size	Increase Font Size
+_shell.search-menus	Search Menus (⌥/)
+_shell.new-slide-m	New Slide (⌘M)
+_shell.spelling-and-grammar	Spelling and Grammar
+_shell.fill-color	Fill Color
+_shell.accounting-number-format	Accounting Number Format
+_shell.percent-style	Percent Style
+_shell.decrease-decimal	Decrease Decimal
+_shell.increase-decimal	Increase Decimal
+_shell.more-number-formats	More Number Formats
+_shell.horizontal-alignment	Horizontal Alignment
+_shell.wrap-text	Wrap Text
+_shell.text-rotation	Text Rotation
+_shell.insert-link	Insert Link
+_shell.insert-chart	Insert Chart
+_shell.functions	Functions
+_shell.chart-editor	Chart Editor
+_shell.macros-in-this-file-will-not-run-they-are-preser	Macros in this file will not run (they are preserved when you save)
+_shell.loading	Loading...
+_shell.document-1-docx	Document1.docx
+_shell.presentation-1-pptx	Presentation1.pptx
+_shell.this-file-cannot-be-saved-yet	This file cannot be saved yet
+_shell.copy-saved	Copy saved
+_shell.saving-is-not-yet-available-in-the-browser-versi	Saving is not yet available in the browser version
+_shell.could-not-create-the-pdf	Could not create the PDF
+_shell.exporting-to-pdf	Exporting to PDF…
+_shell.exporting-is-not-yet-available-in-the-browser-ve	Exporting is not yet available in the browser version
+_shell.preparing-to-print	Preparing to print…
+_shell.print-dialog-opened	Print dialog opened
+_shell.printing-is-not-yet-available-in-this-environmen	Printing is not yet available in this environment
+_shell.saving-new-documents-is-not-yet-supported	Saving new documents is not yet supported
+_shell.saved	Saved
+_shell.click-or-drag-on-the-slide-to-place-a-text-box	Click or drag on the slide to place a text box
+_shell.zoom-levels	Zoom Levels
+_shell.custom-2	Custom
+_shell.fit-to-screen	Fit to Screen
+_shell.range	Range
+_shell.paper-size	Paper Size
+_shell.margins	Margins
+_shell.items-comma-separated	Items (comma-separated)
+_shell.list-in-selection	List (in selection)
+_shell.clear-validation	Clear Validation
+_shell.file	File
+_shell.view	View
+_shell.insert	Insert
+_shell.format	Format
+_shell.slide	Slide
+_shell.alignment	Alignment
+_shell.tools	Tools
+_shell.help	Help
+_shell.no-borders	No Borders
+_shell.diagonal-border-for-selected-cells	Diagonal Border for Selected Cells ↘
+_shell.diagonal-border-for-selected-cells-2	Diagonal Border for Selected Cells ↗
+_shell.apply-border-to-edge-of-selected-cells	Apply Border to Edge of Selected Cells
+_shell.borders-for-selected-cells	Borders for Selected Cells
+_shell.line-weight-for-selected-cells	Line Weight for Selected Cells
+_shell.line-color-for-selected-cells	Line Color for Selected Cells
+_shell.none	None
+_shell.apply-border-to-edge	Apply Border to Edge
+_shell.paragraph-shading	Paragraph Shading
+_shell.border-style	Border Style
+_shell.border-weight	Border Weight
+_shell.border-color-2	Border Color
+_shell.modify-style	Modify Style…
+_shell.latin-and-asian-fonts	Latin and Asian Fonts…
+_shell.more-colors	More Colors…
+_shell.paragraph-details	Paragraph Details…
+_shell.add-space-before-paragraph-12-pt	Add Space Before Paragraph (12 pt)
+_shell.remove-space-after-paragraph	Remove Space After Paragraph
+_shell.align-top	Align Top
+_shell.align-center-vertically	Align Center Vertically
+_shell.align-bottom	Align Bottom
+_shell.apply-copied-character-formatting	Apply Copied Character Formatting
+_shell.picture-size	Picture Size…
+_shell.lock-aspect-ratio	Lock Aspect Ratio
+_shell.all-caps	All Caps
+_shell.small-caps	Small Caps
+_shell.baseline	Baseline
+_shell.details	Details…
+_shell.update-table-of-contents	Update Table of Contents
+_shell.no-captions-found	No Captions Found
+_shell.caption-figure	Caption (Figure)
+_shell.caption-table	Caption (Table)
+_shell.update-fields	Update Fields
+_shell.convert-footnotes-to-endnotes	Convert Footnotes to Endnotes
+_shell.convert-endnotes-to-footnotes	Convert Endnotes to Footnotes
+_shell.update-automatically	Update Automatically
+_shell.track-changes	Track Changes
+_shell.show-markup-off-shows-final-document	Show Markup (Off Shows Final Document)
+_shell.accept-selected-change	Accept Selected Change
+_shell.reject-selected-change	Reject Selected Change
+_shell.accept-all-changes	Accept All Changes
+_shell.reject-all-changes	Reject All Changes
+_shell.show-comments	Show Comments
+_shell.show-ink-panel	Open Ink Panel
+_shell.section-break-next-page	Section Break (Next Page)
+_shell.section-break-continuous	Section Break (Continuous)
+_shell.section-break-odd-page	Section Break (Odd Page)
+_shell.section-break-even-page	Section Break (Even Page)
+_shell.from-file	From File…
+_shell.merge-with-right-cell	Merge with Right Cell
+_shell.split-cells-by-grid-column	Split Cells by Grid Column
+_shell.repeat-header-rows	Repeat Header Rows
+_shell.don-t-allow-row-to-break-across-pages	Don't Allow Row to Break Across Pages
+_shell.column-width-and-row-height	Column Width and Row Height…
+_shell.number-headings-1-1-1-1-1-1	Number Headings (1 / 1.1 / 1.1.1)
+_shell.margins-normal	Margins: Normal
+_shell.margins-narrow	Margins: Narrow
+_shell.margins-wide	Margins: Wide
+_shell.different-first-page	Different First Page
+_shell.different-odd-even-pages	Different Odd & Even Pages
+_shell.restart-page-numbering-at-1	Restart Page Numbering at 1
+_shell.character-scaling	Character Scaling
+_shell.character-spacing	Character Spacing
+_shell.levels-shown-in-table-of-contents	Levels Shown in Table of Contents
+_shell.cross-reference	Cross-reference
+_shell.date-time	Date & Time
+_shell.restart-numbering	Restart Numbering
+_shell.line-and-page-breaks	Line and Page Breaks
+_shell.page-setup	Page Setup
+_shell.wrap-text-in-shape	Wrap Text in Shape
+_shell.no-internal-margins	No Internal Margins
+_shell.default-internal-margins	Default Internal Margins
+_shell.internal-margins-and-text-scale	Internal Margins and Text Scale…
+_shell.copy-paragraph-format	Copy Paragraph Format
+_shell.paste-paragraph-format	Paste Paragraph Format
+_shell.copy-text-format	Copy Text Format
+_shell.paste-text-format	Paste Text Format
+_shell.crop-mode	Crop
+_shell.crop-settings	Crop Settings…
+_shell.upload-from-computer	Upload from Computer
+_shell.line-2	Line
+_shell.arrow	Arrow
+_shell.apply	Apply
+_shell.cancel	Cancel
+_shell.delete-first-stop	Delete First Stop
+_shell.delete-last-stop	Delete Last Stop
+_shell.automatically	Automatically
+_shell.on-click	On Click
+_shell.black-1-pt	Black, 1 pt
+_shell.no-outline	No Outline
+_shell.size-position	Size & Position…
+_shell.line-and-paragraph-spacing-options	Line and Paragraph Spacing Options…
+_shell.default	Default
+_shell.multiple	Multiple
+_shell.match-case	Match Case
+_shell.find-previous	Find Previous
+_shell.replace	Replace
+_shell.replace-all	Replace All
+_shell.align-center-2	Align Center
+_shell.align-middle	Align Middle
+_shell.distribute-horizontally	Distribute Horizontally
+_shell.distribute-vertically	Distribute Vertically
+_shell.character-spacing-tight	Character Spacing: Tight
+_shell.character-spacing-normal	Character Spacing: Normal
+_shell.character-spacing-loose	Character Spacing: Loose
+_shell.linear-gradient-options	Linear Gradient Options…
+_shell.background-linear-gradient-options	Background Linear Gradient Options…
+_shell.path-gradient-options	Path Gradient Options…
+_shell.background-path-gradient-options	Background Path Gradient Options…
+_shell.pattern-options	Pattern Options…
+_shell.background-pattern-options	Background Pattern Options…
+_shell.glow-options	Glow Options…
+_shell.shadow-options	Shadow Options…
+_shell.reset-picture-color-effects	Reset Picture Color Effects
+_shell.reset-placeholder-position	Reset Placeholder Position
+_shell.add-section	Add Section…
+_shell.rename	Rename…
+_shell.collapse-expand	Collapse/Expand
+_shell.move-section-up	Move Section Up
+_shell.move-section-down	Move Section Down
+_shell.remove-section	Remove Section
+_shell.custom-slide-size	Custom Slide Size…
+_shell.reset-to-theme	Reset to Theme
+_shell.merge-cells-cells-selected-with-shift-click	Merge Cells (Cells Selected with Shift+Click)
+_shell.split-cells	Split Cells
+_shell.on-mouse-click	On Mouse Click
+_shell.timing-options	Timing Options…
+_shell.apply-to-all-slides	Apply to All Slides
+_shell.section-input	Section Input
+_shell.slide-size-input	Slide Size Input
+_shell.internal-margins-input	Internal Margins Input
+_shell.size-position-input	Size & Position Input
+_shell.crop-input	Crop Input
+_shell.glow-input	Glow Input
+_shell.shadow-input	Shadow Input
+_shell.timing-input	Timing Input
+_shell.text-outline	Text Outline
+_shell.paragraph-spacing-input	Paragraph Spacing Input
+_shell.font-size-alignment	Font Size Alignment
+_shell.find-and-replace-actions	Find and Replace Actions
+_shell.copy-paste-formatting	Copy/Paste Formatting
+_shell.text-box	Text Box
+_shell.outer-shadow	Outer Shadow
+_shell.glow	Glow
+_shell.slide-size-keep-shape-size	Slide Size (Keep Shape Size)
+_shell.new-slide-with-layout	New Slide with Layout
+_shell.cap-type	Cap Type
+_shell.compound-type	Compound Type
+_shell.sort-range	Sort Range
+_shell.play-from-start	Play from Start
+_shell.play-from-current-slide-2	Play from Current Slide
+_shell.presenter-view	Presenter View
+_shell.show-sidebar	Show Sidebar
+_shell.hide-menus	Hide Menus
+_shell.new-slide	New Slide
+_shell.dictionary	Dictionary
+_shell.accessibility	Accessibility
+_shell.settings	Settings…
+_shell.search-menus-2	Search Menus
+_shell.keyboard-shortcuts	Keyboard Shortcuts
+_shell.about-rivooffice	About RivoOffice
+_shell.document	Document
+_shell.spreadsheet	Spreadsheet
+_shell.presentation	Presentation
+_shell.open-2	Open…
+_shell.save	Save
+_shell.save-as	Save As…
+_shell.make-a-copy	Make a Copy…
+_shell.pdf-pdf	PDF (.pdf)
+_shell.png-image-png	PNG Image (.png)
+_shell.svg-image-svg	SVG Image (.svg)
+_shell.print	Print…
+_shell.file-info	File Info
+_shell.language	Language
+_shell.page-setup-2	Page Setup…
+_shell.close	Close
+_shell.minimize	Minimize
+_shell.maximize	Maximize
+_shell.restore	Restore
+_shell.undo	Undo
+_shell.redo	Redo
+_shell.copy	Copy
+_shell.paste-as-plain-text	Paste as Plain Text
+_shell.delete	Delete
+_shell.duplicate	Duplicate
+_shell.find-and-replace-2	Find and Replace…
+_shell.delete-cells	Delete Cells…
+_shell.rename-sheet	Rename Sheet…
+_shell.duplicate-sheet	Duplicate Sheet
+_shell.hide-sheet	Hide Sheet
+_shell.delete-sheet	Delete Sheet
+_shell.slide-show	Slide Show
+_shell.motion	Motion
+_shell.grid-view	Grid View
+_shell.show-speaker-notes	Show Speaker Notes
+_shell.freeze	Freeze
+_shell.show-gridlines	Show Gridlines
+_shell.show-formula-bar	Show Formula Bar
+_shell.print-layout	Print Layout
+_shell.zoom-in	Zoom In
+_shell.zoom-out	Zoom Out
+_shell.fit-to-window	Fit to Window
+_shell.full-screen	Full Screen
+_shell.insert-row-above	Insert Row Above
+_shell.insert-row-below	Insert Row Below
+_shell.insert-column-left	Insert Column Left
+_shell.insert-column-right	Insert Column Right
+_shell.insert-cells	Insert Cells…
+_shell.new-sheet	New Sheet
+_shell.table	Table…
+_shell.header-footer	Header & Footer
+_shell.table-of-contents	Table of Contents
+_shell.video	Video…
+_shell.audio	Audio…
+_shell.symbol	Symbol…
+_shell.link	Link
+_shell.comment	Comment
+_shell.format-options	Format Options
+_shell.clear-formatting	Clear Formatting
+_shell.create-filter	Create Filter
+_shell.protect-sheet-and-ranges	Protect Sheet and Ranges
+_shell.named-ranges	Named Ranges
+_shell.data-validation	Data Validation
+_shell.split-text-to-columns	Split Text to Columns
+_shell.duplicate-slide	Duplicate Slide
+_shell.delete-slide	Delete Slide
+_shell.hide-slide	Hide Slide
+_shell.change-transition	Change Transition
+_shell.change-background	Change Background
+_shell.change-theme	Change Theme
+_shell.edit-theme	Edit Theme
+_shell.bring-to-front	Bring to Front
+_shell.bring-forward	Bring Forward
+_shell.send-backward	Send Backward
+_shell.send-to-back	Send to Back
+_shell.rotate-right-90-2	Rotate Right 90°
+_shell.rotate-left-90-2	Rotate Left 90°
+_shell.flip-horizontal	Flip Horizontal
+_shell.flip-vertical	Flip Vertical
+_shell.group	Group
+_shell.ungroup	Ungroup
+_shell.spelling	Spelling
+_shell.new	New
+_shell.open-recent	Open Recent
+_shell.export	Export
+_shell.zoom	Zoom
+_shell.shape	Shape
+_shell.chart	Chart
+_shell.text	Text
+_shell.line-paragraph-spacing	Line & Paragraph Spacing
+_shell.bullets-numbering	Bullets & Numbering
+_shell.borders-lines	Borders & Lines
+_shell.apply-layout	Apply Layout
+_shell.distribute	Distribute
+_shell.center-on-page	Center on Page
+_shell.rotate	Rotate
+_shell.cell-styles	Cell Styles
+_shell.clear-contents	Clear Contents
+_shell.no-fill	No Fill
+_shell.custom-3	Custom…
+_shell.merge-center	Merge & Center
+_shell.merge-across	Merge Across
+_shell.merge-cells	Merge Cells
+_shell.unmerge-cells	Unmerge Cells
+_shell.shrink-to-fit	Shrink to Fit
+_shell.unhide-sheet	Unhide Sheet
+_shell.move-sheet-left	Move Sheet Left
+_shell.move-sheet-right	Move Sheet Right
+_shell.split-2	Split
+_shell.sort-options	Sort Options…
+_shell.remove-duplicates	Remove Duplicates…
+_shell.go-to-special	Go To Special…
+_shell.text-to-columns	Text to Columns…
+_shell.sort-range-descending	Sort Range (Descending)
+_shell.csv-csv-current-sheet	CSV (.csv, Current Sheet)
+_shell.insert-cells-shift-cells-right	Insert Cells (Shift Cells Right)
+_shell.delete-cells-shift-cells-left	Delete Cells (Shift Cells Left)
+_shell.hide-detail	Hide Detail
+_shell.show-detail	Show Detail
+_shell.skip-blanks	Skip Blanks
+_shell.tab-color	Tab Color
+_shell.calculation-compatibility-version	Calculation Compatibility Version
+_shell.paste-special	Paste Special
+_shell.general	General
+_shell.use-system-setting	Use System Setting
+_shell.the-language-of-the-menus-toolbars-and-panes-it	The language of the menus, toolbars and panes. It changes at once.
+_shell.quit-rivooffice	Quit RivoOffice
+_shell.new-document	New Document
+_shell.legend	Legend
+file.cannot-write	Can't write to {path}: {error}
+file.save-failed	Couldn't save: {error}
+file.save-failed-dialog	Failed to save the file.
+file.save-failed-detail	Details: {error}
+file.export-failed	Couldn't export: {error}
+file.new-failed	Couldn't create a new file: {error}
+file.copy-name	{name} copy.{ext}
+file.copy-failed	Couldn't save the copy: {error}
+file.pdf-exit	Couldn't make the PDF (exit code {status})
+file.pdf-failed	Couldn't export to PDF: {error}
+file.pdf-done	Exported to PDF: {path}
+file.png-exit	Couldn't make the PNG (exit code {status})
+file.png-failed	Couldn't export to PNG: {error}
+file.png-done	Exported to PNG: {path}
+file.odp-failed	Couldn't export to OpenDocument Presentation: {error}
+file.odp-done	Exported to OpenDocument Presentation: {path}
+file.gif-failed	Couldn't export to GIF: {error}
+file.gif-done	Exported to GIF: {path}
+file.ppsx-done	Exported to slide show: {path}
+file.potx-done	Exported to template: {path}
+file.thmx-done	Exported theme: {path}
+file.xltx-done	Exported to Excel template: {path}
+file.new-from-template-done	Created new document from template
+file.print-failed	Couldn't print: {error}
+file.print-exit	Couldn't print with Preview (exit code {status})
+file.pick-failed	Couldn't choose a file: {error}
+file.opening	Opening {name}…
+file.saving-progress	Saving {name}…
+file.exporting-progress	Exporting {name}…
+file.open-failed	Couldn't open {name}: {error}
+file.unsupported-format	This file format is not supported. Please choose a supported format such as Word, Excel, PowerPoint, OpenDocument, PDF, Markdown, or CSV.
+file.read-crashed	This file's contents could not be read (internal error)
+align.left	Align Left
+align.center	Align Center
+align.right	Align Right
+align.justify	Justify
+status.hint.textbox	Click or drag on the slide to place a text box
+status.hint.esc	Press Esc to finish editing
+status.hint.shape	Click or drag to place the shape (Esc to cancel)
+_shell.chart-styles	Chart Styles
+file.protect	Protect with Password…
+_shell.password	Password
+_shell.enter-password	Enter Password
+_shell.protect-with-password	Protect with Password
+_shell.confirm-password	Confirm Password
+_shell.the-password-is-not-correct	The password is not correct
+_shell.enter-a-password	Enter a password
+_shell.the-passwords-do-not-match	The passwords do not match
+_shell.remove-password	&Remove Password
+OK	OK
+_shell.a-forgotten-password-cannot-be-recovered	A forgotten password cannot be recovered.
+_shell.password-required-to-open-the-file	Password required to open the file
+_shell.this-file-is-protected-with-a-password	This file is protected with a password
+_shell.passwords-cannot-be-set-in-this-environment	Passwords cannot be set in this environment
+_shell.the-password-is-applied-when-you-save-the-file	The password is applied when you save the file
+_shell.saved-with-the-password	Saved with the password
+_shell.saved-without-a-password	Saved without a password
+_shell.not-available-in-the-browser-version-yet	Not available in the browser version yet
+shell.read-stopped	Loading stopped
+start.new	New
+start.select	Select
+start.open	Open…
+start.recent	Recent Files
+start.recent-none	No Recent Files
+start.request	We Need Your Help
+start.request-body	RivoOffice is a free office suite. Its goal is complete accuracy with Word, Excel and PowerPoint files, both in the layout of what it draws and in the compatibility of the file structure.
+start.request-more	Show more
+start.request-less	Collapse
+start.request-report	If you find a bug or have a request, we would be grateful if you could report it on {link}.
+start.request-link	GitHub Issues
+_shell.stem-slide-slide-index-png	{stem}-Slide{slide_index}.png
+_app.cannot-write-the-pdf-error	Cannot write the PDF: {error}
+_render.period-point-moving-average	{period}-Point Moving Average
+_shell.opened-the-print-dialog	Opened the print dialog
+_shell.saved-with-password	Saved with password
+_shell.saved-without-password	Saved without password
+_shell.show-menus-f	Show Menus (⌃⇧F)
+_shell.hide-menus-f	Hide Menus (⌃⇧F)
+_shell.currency-symbols	Currency Symbols
+_shell.arrows	Arrows
+_shell.normal-text	Normal Text
+_shell.style	Style
+_render.chart-unsupported	Chart (Unsupported)
+_render.table-unsupported	Table (Unsupported)
+_render.emf-image-unsupported	EMF Image (Unsupported)
+_render.wmf-image-unsupported	WMF Image (Unsupported)
+_render.image-unsupported	Image (Unsupported)
+_shell.password-required-to-open-the-file-2	Password Required to Open the File
+_shell.this-file-is-protected-by-a-password	This File Is Protected by a Password
+_shell.could-not-create-the-png	Could not create the PNG.
+_shell.close-slide-master-view-and-notes-formatting-bef	Close Slide Master View and notes formatting before saving.
+_shell.could-not-create-the-gif	Could not create the GIF.
+_shell.exporting-png	Exporting PNG…
+_shell.exporting-gif	Exporting GIF…
+shell.autorecover.settings-title	AutoRecover Settings
+shell.autorecover.enable	Save AutoRecover information regularly
+shell.autorecover.minutes	Save every (minutes, 1-120)
+shell.autorecover.keep	Keep the last AutoRecovered version when closing without saving
+shell.autorecover.location	AutoRecover file location
+shell.autorecover.reset-location	Reset to Default Location
+shell.autorecover.disable-file	Turn off AutoRecover for this file
+shell.autorecover.save-now	Save Now
+shell.autorecover.save	Save Settings
+shell.autorecover.saved	Settings saved
+shell.autorecover.error-interval	Enter an interval of 1 to 120 minutes
+shell.autorecover.error-path	The folder cannot be created
+shell.autorecover.now-done	AutoRecover information saved
+shell.autorecover.now-failed	Could not save
+shell.autorecover.wasm	Not available in the browser edition
+shell.autorecover.banner	This file was opened from AutoRecover. Save it under a name
+shell.autorecover.save-as	Save As
+shell.autorecover.discard	Discard
+shell.autorecover.recover-title	Recover Unsaved Files
+shell.autorecover.refresh	Refresh
+shell.autorecover.empty	There are no files to recover
+shell.autorecover.open	Open
+shell.autorecover.deleted	Deleted
+shell.autorecover.open-failed	Could not open
+shell.autorecover.opened	Opened the AutoRecover file. Save it under a name
+shell.autorecover.recovered-name	[Recovered] {file_name}
+file.without-macros-done	Exported without macros: {path}
+settings.save	Save
+settings.trust	Trust Center
+settings.qat	Customize Toolbar
+settings.cmyk	CMYK Profile
+settings.save.autorecover	Save AutoRecover information every
+settings.save.interval	Interval
+settings.save.minutes	minutes
+settings.save.export-resolution	Resolution of exported pictures (PNG and others)
+settings.save.dpi	dpi
+settings.save.export-resolution-note	A picture is the page's size in inches times this resolution. A larger value makes a bigger picture and a slower export.
+settings.save.keep-unsaved	Keep the last autosaved version if I close without saving
+settings.save.backup	Always create a backup copy when saving over a workbook
+settings.save.note	The AutoRecover location and the backup format and location are in the File menu: AutoRecover Settings and Save Settings.
+settings.save.web	In the browser, the browser keeps what you save.
+settings.trust.links-warning	Show a warning bar when I open a workbook that links to other workbooks
+settings.trust.links-note	The values of the links stay as last saved. Update them with the bar or with Data > Workbook Links.
+settings.trust.macros	Macros
+settings.trust.macros-note	VBA macros are not run. A file with macros (.xlsm and the like) is saved with its macros as they are.
+settings.qat.note	Choose the commands to put in the title row above the toolbar, beside undo and redo. The same for the three formats; a command a document does not have is not shown in it.
+settings.qat.order	Selected Commands (Order)
+settings.qat.add	Add
+settings.qat.remove	Remove
+settings.qat.empty	Choose commands with Add.
+settings.qat.reset	Reset to Defaults
+autocorrect.spell-ignore-upper	Skip words in UPPERCASE
+autocorrect.spell-ignore-numbers	Skip words with numbers
+autocorrect.spell-ignore-internet	Skip Internet and file addresses
+autocorrect.spell-language	Proofing language
+autocorrect.lang.auto	Auto
+autocorrect.lang.ja-JP	Japanese
+autocorrect.lang.en-US	English (US)
+autocorrect.lang.en-GB	English (UK)
+autocorrect.lang.fr-FR	Français
+autocorrect.lang.de-DE	Deutsch
+autocorrect.lang.es-ES	Español
+autocorrect.lang.it-IT	Italiano
+autocorrect.lang.ko-KR	한국어
+autocorrect.lang.zh-CN	Chinese (Simplified)
+autocorrect.smart-quotes	Replace straight quotes with smart quotes
+autocorrect.auto-lists	Make paragraphs that start with * or 1. into lists
+autocorrect.auto-borders	Turn a paragraph of --- or === into a border line with Enter
+_shell.hide-notes-pane	Hide Notes
+_shell.show-notes-pane	Show Notes
+_shell.hide-thumbnails-pane	Hide Thumbnails
+_shell.show-thumbnails-pane	Show Thumbnails
+_shell.hide-navigation-pane	Hide Navigation Pane
+_shell.show-navigation-pane	Show Navigation Pane
+shell.linux-desktop.ask	Add RivoOffice to your list of apps?
+shell.linux-desktop.ask.detail	You can then start it from the list of apps, and it appears under "Open With Other Application" for documents, workbooks and presentations (.docx, .xlsx, .pptx and others). Without it, the dock may show no icon for RivoOffice. Only your home folder is changed, and you can do this later from Help > Add to List of Apps.
+shell.linux-desktop.yes	Add
+shell.linux-desktop.no	Don't Add
+_shell.comma-style	Comma Style
+_shell.font-recent	Recent Fonts
+_shell.font-system	System Fonts
+_shell.font-used	Used in this file
+_shell.font-all	All
+grammar.repeated-word	Repeated word
+grammar.repeated-punctuation	Repeated punctuation
+grammar.missing-space	Missing space
+grammar.multiple-spaces	Multiple spaces
+grammar.capitalization	Capitalization
+editor.csv.loading-first	Loading CSV... (100,000 rows loaded)
+editor.csv.loaded#one	CSV loaded ({rows} row)
+editor.csv.loaded#other	CSV loaded ({rows} rows)
+editor.csv.loading#one	Loading CSV... ({rows} row loaded)
+editor.csv.loading#other	Loading CSV... ({rows} rows loaded)
+shell.embed.download	Download
+shell.embed.close	Close
+settings.view.scrollbars-always	Always show scroll bars
+file.save-format.docx	Word Document (.docx)
+file.save-format.dotx	Word Template (.dotx)
+file.save-format.odt	OpenDocument Text (.odt)
+file.save-format.md	Markdown Document (.md)
+file.save-format.lawtext	Lawtext Statute (.lawtext)
+file.save-format.lawxml	Japanese Standard Law XML (.xml)
+file.save-format.xlsx	Excel Workbook (.xlsx)
+file.save-format.xltx	Excel Template (.xltx)
+file.save-format.xls	Excel 97-2003 Workbook (.xls)
+file.save-format.ods	OpenDocument Spreadsheet (.ods)
+file.save-format.csv	CSV UTF-8 (.csv)
+file.save-format.tsv	Text (Tab-delimited) (.tsv)
+file.save-format.pptx	PowerPoint Presentation (.pptx)
+file.save-format.ppsx	PowerPoint Show (.ppsx)
+file.save-format.potx	PowerPoint Template (.potx)
+file.save-format.odp	OpenDocument Presentation (.odp)
+file.print-opened-pdf	Opened PDF in default application
+menu.window	Window
+window.open-in-word	Open in Word
+window.open-in-excel	Open in Excel
+window.open-in-powerpoint	Open in PowerPoint
+window.open-in-office.confirm-title	Confirm
+window.open-in-office.specify-path	Please specify the path to {app}.
+
+_shell.find	Find
+
+ui.custom	Custom
+ui.caption-label	Label
+ui.merge-row	Edit recipient
+ui.add	Add
+
+ui.tab-duplicate	A tab stop already exists at this position. Choose another position.
+ui.merge-add-column	Add a column (merge field)
+ui.merge-csv	Load CSV file
+ui.merge-manual	Manual input
+ui.merge-recipient	Recipient
+
+field.browse	Browse…
+field.minutes	min
+
+autocorrect.entry-title	Edit replacement
+autocorrect.entry-required	Enter the text to replace.
+autocorrect.entry-duplicate	This replacement already exists. Edit the existing rule.
+
+hyperlink.menu	Hyperlink
+hyperlink.open	Open Link
+hyperlink.edit	Edit Link…
+hyperlink.remove	Remove Link
+
+autocorrect.tab.settings	Settings
+autocorrect.tab.dictionary	Replacement dictionary
+theme.custom-editor	Edit Custom Colors
+theme.palette-list	Color Schemes
+math.editor.title	Equation
+math.editor.hint	Enter an equation in UnicodeMath or LaTeX
+ink.panel.title	Drawing (Ink)
+ink.panel.tools	Drawing tool
+ink.panel.width	Width
+ink.panel.color	Color
+ink.panel.effects	Ink effect
+theme.custom-scheme	Custom Colors
+ink.panel.mouse	Draw with mouse
+
+shell.action.ok	OK
+shell.action.yes	Yes
+shell.action.no	No
+
+start.recent.remove	Remove from list
+shell.row.actions	More actions
+
+color.palette.more	More Colors...
+color.dialog.title	Color Picker
+color.dialog.invalid	Enter a six-digit hexadecimal color.
+
+shell.start-window	Start Window
+shell.file-changed.message	The file was changed by another app. Do you want to reload it?
+shell.file-changed.yes	Yes
+shell.file-changed.no	No
+shell.file-changed.discard	Discard My Changes and Reload
+shell.file-changed.save-as	Save As and Open
+shell.save-failed.title	Could not save
+shell.comments.post	Post
+shell.comments.post-tip-mac	Post (⌘Enter)
+shell.comments.post-tip-other	Post (Ctrl+Enter)
+shell.comments.save-tip-mac	Save (⌘Enter)
+shell.comments.save-tip-other	Save (Ctrl+Enter)
+shell.comments.cancel	Cancel
+shell.comments.reply	Reply
+shell.comments.edit	Edit
+shell.comments.resolve	Resolve
+shell.comments.reopen	Reopen
+shell.comments.delete	Delete
+shell.comments.resolved	Resolved
+shell.comments.reply-prompt	Reply
+shell.comments.edit-prompt	Edit comment
+shell.comments.empty	There are no comments
+shell.comments.delete-title	Delete comment
+shell.comments.delete-message	Delete this comment? All replies are deleted too.
+shell.comments.new-cell	Comment on cell {cell}
+shell.comments.new-selection	Comment on the selection
+shell.comments.new-shape	Comment on the selected shape
+shell.comments.new-slide	Comment on the slide
+shell.comments.hint-select-text	Select text, then Insert > Comment
+shell.comments.hint-insert	Insert > Comment adds a new comment
+shell.comments.no-selection	Nothing is selected. Select a word or sentence first, then add the comment.
+shell.comments.title	Comment
+shell.comments.placeholder	Enter a comment
+shell.comments.save-hint-mac	+Enter to save
+shell.comments.save-hint-other	Ctrl+Enter to save
+shell.menu-search.history	History
+shell.menu-search.commands	Commands
+file.modify-locked-no-overwrite	This file needs its password to modify, so it cannot be overwritten. Use Save As
+start.update	Update RivoOffice
+start.version	ver.{version}
+shell.open-failed.title	Could not open the file
+shell.file-name-menu.tooltip	File name menu
+shell.file-name-menu.copy-name	Copy File Name
+shell.file-name-menu.copy-path	Copy File Path
+shell.file-name-menu.rename	Rename File…
+shell.file-name-menu.name-copied	Copied the file name
+shell.file-name-menu.path-copied	Copied the file path
+shell.file-name-menu.path-copy-failed	Could not copy (no permission for the clipboard)
+shell.file-name-menu.renamed	Renamed the file
+shell.rename-file.title	Rename File
+shell.rename-file.name	File name
+shell.rename-file.extension-note	The extension "{extension}" cannot be changed
+shell.rename-file.apply	Rename
+shell.rename-file.error-title	Could not rename the file
+shell.rename-file.error-empty	Enter a file name
+shell.rename-file.error-char	A file name cannot contain this character: {char}
+shell.rename-file.error-end	A file name cannot end with a period or a space
+shell.rename-file.error-reserved	"{name}" is a name the system reserves
+shell.rename-file.error-long	The file name is too long (255 bytes at most, with the extension)
+shell.rename-file.error-missing	The file was not found. It may have been moved or deleted: {path}
+shell.rename-file.error-exists	A file with the same name already exists (it is not overwritten): {name}
+shell.rename-file.error-permission	You do not have permission to rename this file: {path}
+shell.rename-file.error-readonly	The file is in a read-only location and cannot be renamed: {path}
+shell.rename-file.error-in-use	Another app is using the file, so it cannot be renamed: {path}
+shell.rename-file.error-other	Could not rename the file: {error}
+menu.design	Design
+menu.layout	Layout
+menu.references	References
+menu.mailings	Mailings
+menu.review	Review
+menu.page-layout	Page Layout
+menu.formulas	Formulas
+menu.transitions	Transitions
+menu.animations	Animations
+menu.slide-show	Slide Show
+menu.window.sidebar	Sidebar
+menu.group.add-text	Add Text
+menu.group.advanced-filter	Advanced Filter
+menu.group.arrange-windows	Arrange Windows
+menu.group.autosum	AutoSum
+menu.group.breaks	Breaks
+menu.group.changes	Changes
+menu.group.compare	Compare
+menu.group.content-controls	Content Controls
+menu.group.control-actions	Control Actions
+menu.group.controls	Controls
+menu.group.asian-layout	Asian Layout
+menu.group.copy	Copy
+menu.group.delete-cells	Delete Cells
+menu.group.display-for-review	Display for Review
+menu.group.document-options	Document Options
+menu.group.finish-merge	Finish & Merge
+menu.group.function-library	Function Library
+menu.group.gridlines	Gridlines
+menu.group.headings	Headings
+menu.group.insert-cells	Insert Cells
+menu.group.insert-citation	Insert Citation
+menu.group.legacy-forms	Legacy Forms
+menu.group.margins	Margins
+menu.group.text-direction	Text Direction
+menu.group.master-views	Master Views
+menu.group.media	Media
+menu.group.orientation	Orientation
+menu.group.page-breaks	Breaks
+menu.group.pages	Pages
+menu.group.paste-special	Paste Special
+menu.group.presentation-options	Presentation Options
+menu.group.protect	Protect
+menu.group.protect-document	Protect Document
+menu.group.protect-presentation	Protect Presentation
+menu.group.rows-columns	Rows and Columns
+menu.group.select	Select
+menu.group.sheets	Sheets
+menu.group.outline-settings	Outline Settings
+menu.group.show-detail	Show/Hide Detail
+menu.group.size	Size
+menu.group.slides	Slides
+menu.group.smartart	SmartArt
+menu.group.snap	Snap
+menu.group.table-of-authorities	Table of Authorities
+menu.group.what-if	What-If Analysis
+menu.group.workbook-options	Workbook Options
+menu.group.add-chart-element	Add Chart Element
+menu.group.adjust	Adjust
+menu.group.align	Align
+menu.group.axes	Axes
+menu.group.borders	Borders
+menu.group.calculations	Calculations
+menu.group.change-shape	Change Shape
+menu.group.chart-elements	Chart Elements
+menu.group.convert	Convert
+menu.group.crop	Crop
+menu.group.edit-data	Edit Data
+menu.group.export	Export
+menu.group.group	Group
+menu.group.position	Position
+menu.group.refresh	Refresh
+menu.group.rotate	Rotate
+menu.group.same-size	Make Same Size
+menu.group.show	Show
+menu.group.symbols	Symbols
+menu.group.wordart-styles	WordArt Styles
+menu.context.table-design	Table Design
+menu.context.table-layout	Table Layout
+menu.context.shape-format	Shape Format
+menu.context.picture-format	Picture Format
+menu.context.chart-design	Chart Design
+menu.context.chart-format	Chart Format
+menu.context.equation	Equation
+menu.context.header-footer	Header & Footer
+menu.context.outline	Outline
+menu.context.pivot-analyze	PivotTable Analyze
+menu.context.pivot-design	PivotTable Design
+menu.context.sparkline	Sparkline
+menu.context.slicer	Slicer
+menu.context.smartart-design	SmartArt Design
+menu.context.smartart-format	SmartArt Format
+menu.context.video-format	Video Format
+menu.context.video-playback	Video Playback
+menu.context.slide-master	Slide Master
+menu.context.empty	No items for this menu yet
+menu.context.gone	The menu was closed because its target is gone
+menu.overflow	More menus
+window.list	Window List…
+window.next	Next Window
+window.previous	Previous Window
+window.current	Current window
+window.more	More Windows ({n})…
+sidebar.navigation	Navigation Pane
+sidebar.thumbnails	Slide Thumbnails and Outline
+sidebar.notes	Notes Pane
+sidebar.format	Format
+sidebar.cell-format	Format Cells
+sidebar.picture	Picture Settings
+sidebar.text-box	Text Box Settings
+sidebar.chart	Format Chart
+sidebar.frame	Format Shape
+sidebar.table-design	Table Design
+sidebar.pivot-fields	PivotTable Fields
+sidebar.tabs	Tabs and Leaders
+sidebar.3d-model	3D Model Settings
+sidebar.smartart-text	SmartArt Text Pane
+sidebar.master	Slide Master
+sidebar.notes-format	Notes Format
+sidebar.master-doc	Master Document
+sidebar.header-footer	Header and Footer
+sidebar.comments	Comments
+sidebar.form-fill	Form Input
+sidebar.find	Find and Replace
+sidebar.selection	Selection Pane
+sidebar.reading-order	Reading Order Pane
+sidebar.animation	Animation Pane
+sidebar.quick-parts	Quick Parts
+sidebar.merge	Mail Merge
+sidebar.names	Name Manager
+sidebar.watch	Watch Window
+sidebar.xml-source	XML Source
+sidebar.record-preview	Recording Preview
+sidebar.spelling	Spelling and Grammar
+sidebar.thesaurus	Thesaurus
+sidebar.word-count	Word Count
+sidebar.accessibility	Accessibility Checker
+sidebar.machine-readability	Digital Agency: Machine Readability Check
+sidebar.filter	Filter
+sidebar.screen-reader	Screen Reader Navigation
+sidebar.read-aloud	Read Aloud
+sidebar.ink	Ink
+sidebar.sort	Sort
+sidebar.edit-basics	Editing Basics
+sidebar.heading.left	Left pane
+sidebar.heading.bottom	Bottom pane
+sidebar.heading.right	Right pane
+sidebar.reason.picture	Select a picture to use it
+sidebar.reason.shape	Select a text box or shape to use it
+sidebar.reason.frame	Select a shape or picture to use it
+sidebar.reason.chart	Select a chart to use it
+sidebar.reason.sheet-table	Select a cell in a table to use it
+sidebar.reason.pivot	Select a cell in a PivotTable to use it
+sidebar.reason.outline	Available in Outline view
+sidebar.reason.smartart	Select a SmartArt graphic to use it
+sidebar.reason.master	Available in Master view
+sidebar.reason.automatic	Opens by itself when you select
+sidebar.reason.unavailable	Not available now
+menu.search.where-toolbar	Home ▸ Toolbar
+menu.search.where-other	Command search
+menu.group.text	Text
+menu.draw	Draw
+draw.select	Select
+draw.lasso	Lasso Select
+draw.pen	Pens
+draw.pen.black	Pen (Black, 0.5 mm)
+draw.pen.pencil	Pencil
+draw.pen.highlighter	Highlighter
+draw.pen.add	Add Pen…
+draw.eraser	Eraser
+draw.ruler	Ruler
+draw.to-shape	Convert Ink to Shape
+draw.to-math	Convert Ink to Math
+draw.canvas	Drawing Canvas
+draw.replay	Ink Replay
+draw.hide-ink	Hide Ink
+draw.ink-panel	Open Ink Panel…
+draw.reason.not-yet	Not available yet
+draw.reason.ink	Select ink to use it
+draw.reason.document-only	Available in the document screen only
+window.tile-side-by-side	Tile Side by Side
+window.tile-stacked	Tile Top to Bottom
+window.bring-all-front	Bring All to Front
+window.close-all	Close All Documents
+shell.infobar.cmyk.title	CMYK
+shell.infobar.cmyk.hint.message	To show colors close to print, choose a profile (ICC). A simple conversion is being used now.
+shell.infobar.cmyk.missing.message	This file uses {name}. It was not found.
+shell.infobar.cmyk.choose	Choose Profile
+shell.infobar.cmyk.choose-short	Choose
+shell.infobar.cmyk.source	Open Download Page
+shell.infobar.cmyk.later	Later
+shell.infobar.cmyk.simple	Continue with Simple Conversion
+shell.infobar.cjk-font.title	Fonts
+shell.infobar.cjk-font.message	This PDF uses Japanese, Chinese or Korean fonts it does not embed, and this PC has none of them. Download a font to show the text.
+shell.infobar.cjk-font.download	Download Fonts
+shell.cmyk.profile.title	CMYK Profile
+shell.cmyk.profile.simple	Simple conversion (no profile)
+shell.cmyk.profile.choose-file	Choose File…
+shell.cmyk.profile.not-cmyk	The file you chose is not a CMYK ICC profile.
+shell.cmyk.profile.in-use	In use: {name}
+shell.cmyk.profile.steps	Download a profile (ICC file) from the download page, then choose that file with “Choose File…”. Profiles already on this computer appear in the list below.
+shell.cmyk.profile.reset	Reset to Default
+shell.cmyk.profile.found	{count} CMYK profile(s) found on this computer (searched: {places}).
+shell.cmyk.profile.none-found	No CMYK profile found on this computer (searched: {places}). Choose a file instead.
+shell.cmyk.profile.web-note	The browser cannot look for profiles on this computer. The file you choose is kept in this browser.
+shell.action.cancel	Cancel
+shell.rivo-ext.title	RivoOffice feature
+shell.rivo-ext.message	This feature is not in Microsoft Office. Do you want to turn it on?
+view.print-colors	Show in Print Colors
+shell.print.cmyk-heading	Colour (CMYK)
+shell.print.cmyk-mode	CMYK mode (print gamut)
+shell.print.cmyk-note	The screen shows colours as they look when printed. The printer driver does the conversion to CMYK.
+shell.print.save-settings	Save settings
+shell.find.previous-tip	Previous
+shell.find.next-tip	Next
+shell.find.all-tip	Find All
+shell.find.with-key	{name} ({key})
+settings.spreadsheet	Spreadsheet
+settings.spreadsheet.formula-bar-font	Formula bar font for letters and digits
+settings.spreadsheet.formula-bar-font-note	The font for letters and digits in the formula bar, for example one that tells a full stop from a comma. Characters the chosen font lacks, such as Japanese, are shown in the usual font.
+settings.spreadsheet.formula-bar-font-default	Default (the app font)
+settings.spreadsheet.csv	When opening CSV, TSV and text files
+settings.spreadsheet.csv-font	Display font
+settings.spreadsheet.csv-font-default	Default (Yu Gothic)
+settings.spreadsheet.csv-font-size	Font size
+settings.spreadsheet.csv-font-size-unit	pt
+settings.spreadsheet.csv-note	The font and size the cells are shown in when a CSV (csv, tsv, txt) file is opened. Files already open do not change.
+settings.spreadsheet.csv-excel-compat	Convert values the way Excel does (dates, numbers, formulas)
+settings.spreadsheet.csv-excel-compat-note	Off (default): every field stays exactly as the file has it, so the file can be edited as plain CSV. On: `12/31` becomes a date, `=A1+B1` a formula and `007` the number 7, as in Excel. Applies to CSV, TSV and text files opened from now on; files already open do not change.
+shell.font-setup.title	Setup
+shell.font-setup.heading	Download Fonts
+shell.font-setup.col.name	Font Name
+shell.font-setup.col.size	Size
+shell.font-setup.col.license	License
+shell.font-setup.license-file	License file
+shell.font-setup.select-all	Select all
+shell.font-setup.install	Install
+shell.font-setup.skip	Don't Install
+shell.font-setup.cancel	Cancel
+shell.font-setup.loading	Loading the font list.
+shell.font-setup.empty	There are no fonts to download (all are installed).
+shell.font-setup.list-failed	The font list could not be loaded. Check your network connection. ({error})
+shell.font-setup.progress	Downloading {name} ({index}/{count}, {received} / {total})
+shell.font-setup.failed	{name} could not be installed ({count} failed). {error}
+shell.font-setup.cancelled	Cancelled.
+shell.font-setup.done	Installed. The fonts are in the font lists now.
+shell.font-setup.done-dictionary	Installed. RIVO.FIELDMATCH uses the variant dictionary from the next calculation (F9).
+shell.panel-message.title	Message
+shell.host.saving	Saving…
+shell.host.text-save-values-only	Saved. A CSV or TSV file holds only the values of the sheet shown (other sheets and formatting are not saved).
+shell.host.exported	Exported
+shell.host.error-title	Could not save
+shell.host.error-save-as	Could not save. Please use Save As.
+shell.host.error-network	Cannot communicate with the server. Please try saving again when the connection is back.
+shell.host.error-network-status	Cannot communicate with the server. Please try saving again when the connection is back.
+shell.host.error-unauthorized	Your sign-in has expired. Please sign in again and then save.
+shell.host.error-exists	A file with the same name already exists. Please change the name.
+shell.host.error-too-large	The file is too large to save.
+shell.host.error-other	Could not save.
+shell.host-file.title-open	Open
+shell.host-file.title-save-as	Save As
+shell.host-file.title-copy	Save a Copy
+shell.host-file.title-export	Export
+shell.host-file.more	Show more…
+shell.host-file.deferred	Show the rest
+shell.host-file.deferred-loading	Fetching...
+shell.host-file.deferred-empty	There were no other joined folders.
+shell.host-file.loading	Loading…
+shell.host-file.empty	No files
+shell.host-file.col.folders	Folders
+shell.host-file.col.name	Name
+shell.host-file.col.updated	Date modified
+shell.host-file.col.size	Size
+shell.host-file.file-name	File name
+shell.host-file.file-type	File type
+shell.host-file.type-docx	Word Document (*.docx)
+shell.host-file.type-xlsx	Excel Workbook (*.xlsx)
+shell.host-file.type-pptx	PowerPoint Presentation (*.pptx)
+shell.host-file.open	Open
+shell.host-file.opening	Opening…
+shell.host-file.save	Save
+shell.host-file.export	Export
+shell.host-file.open-local	Open from local storage
+shell.host-file.save-local	Save to local (download)
+shell.host-file.error-empty	Enter a file name
+shell.host-file.error-char	The file name has a character that cannot be used: {char}
+shell.host-file.error-end	A file name cannot start with a space or end with a period
+shell.host-file.error-long	The file name is too long
+shell.host-file.error-list	Could not get the list
+shell.host-file.error-open-title	Could not open
+shell.host-file.error-open	Could not open the file.
+shell.host-file.error-no-permission	Cannot save in this folder (no permission to write)
+shell.host-file.overwrite-title	Confirm overwrite
+shell.host-file.overwrite	{name} already exists. Do you want to replace it?
+shell.file-name-menu.get-path	Get Path
+shell.host-file.error-rename	Could not rename the file.
+shell.host-file.error-path-title	Cannot get the path
+shell.host-file.error-path	Could not get the path.
+shell.infobar.host.readonly.title	Read-only
+shell.infobar.host.readonly.message	This document is read-only.
+shell.infobar.host.save-as	Save As
+shell.infobar.host.notice.title	Notice
+shell.infobar.host.notice.message	A notice from the host.
+shell.infobar.host.notice.error	Error
+shell.infobar.host.notice.warn	Warning
+shell.infobar.host.notice.info	Notice
+shell.web-pdf.making	Making the PDF…
+shell.web-pdf.exported	Exported to PDF
+shell.web-pdf.print-opened	The PDF was opened in a new tab. Print it from the browser
+shell.web-pdf.pictures-skipped	In the browser version the print settings for colour, frame, handouts, notes and outline do not apply to the PDF. The pages were made as they are
+shell.web-pdf.missing-glyphs#one	Could not get the font data, so {count} character is missing from the PDF
+shell.web-pdf.missing-glyphs#other	Could not get the font data, so {count} characters are missing from the PDF
+shell.host.export-not-allowed	Exporting in this format is turned off.
+shell.host.local-save-refused	The file was not saved to this computer.
+shell.infobar.signature.title	Digital Signature
+shell.infobar.signature.message	This document has digital signatures. Editing and saving it will remove them.
+shell.infobar.signature.inspect	Check Signatures…
+shell.signature.confirm.title	Digital Signature
+shell.signature.confirm.save	This document has digital signatures. Saving will remove the digital signatures. Do you want to continue?
+shell.signature.confirm.export	This document has digital signatures. A file you export or save in another format will not carry them. Do you want to continue?
+shell.signature.report.title	Check Digital Signatures
+shell.signature.report.none	This file has no digital signatures.
+shell.signature.report.broken	The digital signatures are stored incorrectly ({reason}).
+shell.signature.report.head	Signature {n} ({part}): {result}
+shell.signature.report.signer	  Signer (name written in the certificate): {name}
+shell.signature.report.value	  Signature value: {state}
+shell.signature.report.trust	  Certificate: {state}
+shell.signature.trust.checking	checking...
+shell.signature.trust.trusted	trusted (checked with the OS trust store; no problem with the chain, revocation or validity period)
+shell.signature.trust.revocation-unknown	the chain is trusted, but revocation could not be checked
+shell.signature.trust.expired	outside its validity period (expired or not yet valid)
+shell.signature.trust.partial-chain	the issuer cannot be reached (an intermediate certificate is missing)
+shell.signature.trust.untrusted-root	not trusted (the issuer is not a root the OS trusts)
+shell.signature.trust.revoked	revoked
+shell.signature.trust.not-checked	trust cannot be checked in this environment
+shell.signature.trust.failed	the check failed
+shell.signature.report.digests	  Digests of the signed parts: {matched} of {total} match
+shell.signature.report.detail	  - {what}: {state}
+shell.signature.report.more	  - and {count} more
+shell.signature.report.uncovered	  Parts the signature does not list: {count} (Microsoft Office still calls such a file valid)
+shell.signature.report.uncovered-item	  - {what}
+shell.signature.report.content-type-changed	  Parts whose content type is not the signed one: {count}
+shell.signature.report.unlisted-relationships	  Relationships added after the signing: {count} (Microsoft Office calls such a file invalid)
+shell.signature.report.duplicate-names	  The file has two parts whose names differ only in case (not valid in a package): which of them is signed is not checked
+shell.signature.report.uncovered-by-all	Parts no signature of the file lists: {count}
+shell.signature.report.notice	What was checked: the signature value, the digests of the parts the signature covers, and the trust of the signing certificate (chain, revocation and validity period, judged by the OS trust store). Time stamps and whether the signature covers the whole document were not checked, so this is not a judgment that the signature is valid. To check the document after editing, save it and open the saved file again.
+shell.signature.result.consistent	the signature value and digests match
+shell.signature.result.mismatch	something does not match (the file may have been changed after it was signed)
+shell.signature.result.unsupported	an algorithm or transform is not supported, so some parts could not be checked
+shell.signature.result.uninspectable	some parts could not be checked
+shell.signature.result.malformed	the signature is malformed ({reason})
+shell.signature.check.match	matches
+shell.signature.check.mismatch	does not match
+shell.signature.check.part-missing	the part is missing
+shell.signature.check.unsupported	not supported ({what})
+shell.signature.check.uninspectable	cannot be checked ({reason})
+shell.signature.reason.external	it points outside the file; it is not fetched
+shell.signature.reason.no-key	the signature has no certificate or key
+shell.signature.reason.bad-key	the certificate cannot be read
+shell.signature.reason.target-missing	the target does not exist
+shell.signature.reason.not-xml	it is not XML
+shell.signature.malformed.relationships	a relationships part cannot be read
+shell.signature.malformed.origin-missing	there are signature parts but no relationship to the signature origin
+shell.signature.malformed.origin-part-missing	the signature origin part is missing
+shell.signature.malformed.signature-part-missing	a signature part is missing
+shell.signature.malformed.unreadable	the signature part cannot be read
+shell.signature.malformed.xml	the signature is not well-formed XML
+shell.signature.malformed.not-signature	the root is not a Signature element
+shell.signature.malformed.no-signed-info	SignedInfo is missing
+shell.signature.malformed.no-signature-value	SignatureValue is missing
+shell.signature.malformed.no-reference	there is no Reference
+shell.signature.malformed.bad-reference	a Reference has no DigestMethod or DigestValue
+shell.signature.malformed.bad-base64	the signature value or a digest is not base64
+shell.infobar.signature.message-viewer	This file has digital signatures. It is shown as it is and is not changed here.
+shell.signature.report.pdf-signer	  Signer (name written in the signature field): {name}
+shell.signature.report.pdf-reason	  Reason: {reason}
+shell.signature.report.pdf-format	  Signature format: {name}
+shell.signature.report.pdf-notice	Only the structure was compared: whether the byte range the signature covers fits the file and whether the file was added to after it was signed. The signature value (the certificate's signature), the certificate's trust and revocation, and time stamps were not checked, so this is not a judgment that the signature is valid.
+shell.signature.report.xps-count#one	This file has {count} digital signature. Its value and digest were not compared.
+shell.signature.report.xps-count#other	This file has {count} digital signatures. Their values and digests were not compared.
+shell.signature.result.pdf-whole	the signed range covers the whole file
+shell.signature.result.pdf-later#one	the file was added to after it was signed (revision {revision}, {count} object changed)
+shell.signature.result.pdf-later#other	the file was added to after it was signed (revision {revision}, {count} objects changed)
+shell.signature.result.pdf-invalid	the signed range is malformed or does not fit the file
+shell.signature.report.ofd-algorithms	  Algorithms: signature {sig}, digest {check}
+toolbar.scene.doc.none	None
+toolbar.scene.doc.table	Table
+toolbar.scene.doc.image	Picture
+toolbar.scene.sheet.cell	Cells
+toolbar.scene.slide.none	None
+toolbar.scene.slide.shape	Shape
+toolbar.scene.slide.image	Picture
+toolbar.scene.slide.video	Video
+toolbar.scene.slide.line	Line
+toolbar.scene.slide.table	Table
+settings.document	Document
+settings.presentation	Presentation
+settings.toolbar	Toolbar
+settings.toolbar.note	Choose and reorder the buttons on the toolbar of this kind of file, for each context.
+settings.toolbar.customize	Customize Toolbar
+settings.toolbar.default	Default
+settings.toolbar.customized	Customized
+toolbar.customize.context	Context
+toolbar.customize.font-size	Font Size
+toolbar.customize.commands	Commands
+toolbar.customize.search	Search commands
+toolbar.customize.count	{n} found
+toolbar.customize.order	Toolbar Order
+toolbar.customize.add-separator	Add Separator
+toolbar.customize.separator	Separator
+toolbar.customize.reset	Reset
+toolbar.customize.reset-scene	Reset This Context
+toolbar.customize.reset-all	Reset All Contexts
+toolbar.customize.undo	Undo
+toolbar.customize.redo	Redo
+toolbar.customize.add	Add
+toolbar.customize.remove	Remove
+toolbar.customize.added	Added
+toolbar.customize.hide-added	Hide added commands
+toolbar.customize.preview	Preview
+toolbar.customize.changed	Modified
+toolbar.customize.empty	Add commands from the list on the left.
+toolbar.customize.no-hit	No command matches "{q}".
+toolbar.customize.menu-button	Placed as a menu button (▼) that opens the submenu
+toolbar.customize.toolbar-buttons	Toolbar Buttons
+toolbar.customize.unknown-default	The default order of this context is known once a document in that state has been open.
+toolbar.customize.popular	Common Commands
+toolbar.customize.set.align-h	Horizontal Alignment (left, centre, right and ▼)
+toolbar.customize.set.align-v	Vertical Alignment (top, middle, bottom and ▼)
+toolbar.customize.all-scenes	Add to all contexts
+settings.qat.customize	Customize Toolbar
+review.accessibility-check	Check Accessibility…
+review.compatibility-check	Check Compatibility…
+review.pii-check	Check for Leftover Personal Information…
+pii.clean	No leftover personal information (hidden slides or sheets, notes, comments, numbers that look like an Individual Number or a patient ID) was found.
+pii.found#one	{count} place needs a look.
+pii.found#other	{count} places need a look.
+pii.more	{count} more
+insert.medical-image	Medical Image (DICOM)…
+dicom.insert.title	Anonymize and Insert Medical Image (DICOM)
+dicom.insert.not-dicom	The chosen file is not a DICOM file.
+dicom.insert.no-image	No picture could be taken out of this DICOM file.\n{reason}
+dicom.insert.read-failed	The file could not be read: {error}
+dicom.insert.burned-in	This image is marked (BurnedInAnnotation) as having the patient's name, ID or dates burned into its pixels. Drag over those parts of the picture on the left to black them out before you insert it.
+dicom.insert.hint	Drag over the picture to add an area to black out. Drag an area to move it.
+dicom.insert.hint-select	{key}+click adds an area to the selection or removes it. Right-click to delete the selected areas.
+dicom.insert.strip-dates	Remove dates (study, series, acquisition and content dates)
+dicom.insert.extra-tags	More tags to remove
+dicom.tags.open	Choose tags...
+dicom.tags.chosen	Tags chosen: {count} (the patient name, ID, birth date, institution and the like are always removed)
+dicom.tags.title	More tags to remove
+dicom.tags.hint	The checked tags are removed. Grey, checked rows are always removed. A mark (*) shows a tag that may identify someone.
+dicom.tags.search	Search (tag, name, VR, value, kind)
+dicom.tags.all	Select all / clear all
+dicom.tags.col.tag	Tag
+dicom.tags.col.name	Name
+dicom.tags.col.vr	VR
+dicom.tags.col.value	Value
+dicom.tags.col.kind	Kind
+dicom.tags.category.patient	Patient
+dicom.tags.category.institution	Institution
+dicom.tags.category.date	Date
+dicom.tags.category.device	Device
+dicom.tags.category.other	Other
+dicom.insert.size#one	Picture size: {width} × {height} pixel
+dicom.insert.size#other	Picture size: {width} × {height} pixels
+dicom.insert.note	For conference talks, case reports and research material. Not for diagnosis. Blacked-out areas are gone from the pixels; the original pixels are not kept in the document.
+dicom.insert.apply	Insert
+dicom.insert.inserted	Inserted the anonymized medical image ({count} blacked-out areas).
+edit.go-to	Go To…
+page.paper-a3	A3 (297 x 420 mm)
+page.paper-a4	A4 (210 x 297 mm)
+page.paper-b5	B5 (182 x 257 mm)
+arrange.send-to-back	Send to Back
+arrange.send-backward	Send Backward
+arrange.bring-forward	Bring Forward
+arrange.bring-to-front	Bring to Front
+insert.signature-line	Signature Line…
+table.banded-columns	Banded Columns
+table.first-column	First Column
+table.header-row	Header Row
+table.last-column	Last Column
+table.total-row	Total Row
+table.banded-rows	Banded Rows
+view.side-by-side	View Side by Side
+arrange.align-bottom	Align Bottom
+arrange.align-center	Align Center
+arrange.align-left	Align Left
+arrange.align-middle	Align Middle
+arrange.align-right	Align Right
+arrange.align-top	Align Top
+shell.pdf.signatures	Signatures: {count}
+shell.pdf.signatures-mismatch	Signatures: {count} (altered or mismatched)
+shell.pdf.signatures-verified	Signatures: {count} (verified with SM3 and SM2)
+shell.pdf.signatures-digests	Signatures: {count} (SM3 digests match)
+window.open-pdf-in-preview	Open in Preview
+window.open-pdf-in-edge	Open in Microsoft Edge
+shell.pdf.page-number	Page number
+shell.pdf.page-of	/ {total}
+shell.pdf.go	Go
+file.new-document	New Document
+file.new-workbook	New Spreadsheet
+file.new-presentation	New Presentation
+file.new-drawing	New Drawing
+file.close-window	Close Window
+window.minimize	Minimize
+app.services	Services
+app.hide	Hide RivoOffice
+file.copy-download	Save a Copy (Download)
+shell.action.close	Close
+pii.remove	Remove…
+pii.remove.what	To be removed: {slides}, {sheets}, {notes}, {comments}.
+pii.remove.confirm	They are removed from the document. You can undo it. Continue?
+vsdx.read-only	Visio drawings are read-only.
+vsdx.preview	Visio preview · Read-only
+vsdx.page-error	This Visio page could not be displayed.
+vsdx.draft-unsupported	Visio export supports one page of rectangles, rounded rectangles, ellipses, diamonds, parallelograms, and straight connectors attached at both ends.
+vsdx.export-extension	Use the .vsdx file extension.
+edit.set-shape-label	Edit Diagram Labels…
+vsdx.no-editable-labels	This page has no editable plain-text labels.
+vsdx.edit-formatted-run	Edit within one formatting run
+vsdx.label-number	Page {page} · Label {n} / {total}
+vsdx.save-label-copy	Save VSDX Copy
+vsdx.keep-original	Choose a different path to preserve the original diagram.
+vsdx.label-copy-saved	Saved the updated VSDX copy.
+arrange.move-diagram-shapes	Move or reconnect shapes…
+vsdx.geometry-command-help	Page {page} · Use shape IDs (parent coordinates, inches, positive upward)
+vsdx.geometry-command-error	Enter move SHAPE DX DY or connect CONNECTOR begin/end TARGET.
+vsdx.close-geometry-first	Close the geometry editor before editing labels.
+vsdx.close-label-first	Close the label editor before editing geometry.
+vsdx.geometry-mode	Drawing editing mode
+vsdx.geometry-apply	Apply
+vsdx.geometry-applied	The preview has been updated. Save a copy to keep the changes.
+vsdx.geometry-discard	Discard changes
+vsdx.geometry-drop-target	Drag the endpoint onto a target shape.
+vsdx.geometry-drag-help	Drag a shape or a blue endpoint
+vsdx.hover-move	Drag to move this shape
+vsdx.hover-endpoint	Drag to reconnect this endpoint
+vsdx.hover-formula	A formula fixes this shape’s position
+vsdx.hover-connections	Moving this shape would break an unsupported connection
+vsdx.hover-unsupported	This shape cannot be dragged
+vsdx.stencil.title	Stencils
+vsdx.stencil.subtitle	Click to place & connect
+vsdx.stencil.section.shapes	Basic Flowchart
+vsdx.stencil.section.connectors	Connectors & Select
+vsdx.stencil.section.colors	Quick Fill
+vsdx.stencil.section.templates	Starter Templates
+vsdx.stencil.section.page	Page Size
+vsdx.page.paper.a3	A3
+vsdx.page.paper.a4	A4
+vsdx.page.paper.a5	A5
+vsdx.page.paper.b4	B4
+vsdx.page.paper.b5	B5
+vsdx.page.paper.letter	Letter
+vsdx.page.paper.legal	Legal
+vsdx.page.landscape	Landscape
+vsdx.page.portrait	Portrait
+vsdx.page.paper.custom	Custom
+vsdx.page-setup.title	Page Setup
+vsdx.page-setup.paper	Paper
+vsdx.page-setup.orientation	Orientation
+vsdx.page-setup.width	Width
+vsdx.page-setup.height	Height
+vsdx.page-setup.unit	mm
+vsdx.page-setup.open	Page Setup…
+vsdx.stencil.process	Process
+vsdx.stencil.decision	Decision
+vsdx.stencil.terminator	Start / End
+vsdx.stencil.rounded	Rounded Process
+vsdx.stencil.data	Data / I/O
+vsdx.stencil.box	Box
+vsdx.stencil.default.process	Process
+vsdx.stencil.default.decision	Decision
+vsdx.stencil.default.start	Start
+vsdx.stencil.default.end	End
+vsdx.stencil.default.rounded	Subprocess
+vsdx.stencil.default.data	Data
+vsdx.stencil.default.box	Item
+vsdx.stencil.auto-connect	Auto-connect
+vsdx.stencil.tool.select	Select Tool
+vsdx.stencil.tool.arrow	Arrow Connector
+vsdx.stencil.tool.double-arrow	Double-Arrow Connector
+vsdx.stencil.tool.line	Line Connector
+vsdx.template.basic-flow	Basic Flow (4 steps)
+vsdx.template.decision-flow	Decision Flow
+vsdx.template.step1	Step 1
+vsdx.template.step2	Step 2
+vsdx.template.approve	Approve
+vsdx.template.revise	Revise
+vsdx.guide.title	Create a Drawing
+vsdx.guide.step1	Click a stencil on the left to place a shape
+vsdx.guide.step2	Double-click any shape to edit its label
+vsdx.guide.step3	Connect shapes with connectors and save as .vsdx
+vsdx.drawing-1	Drawing 1
+_shell.drawing-1-vsdx	Drawing1.vsdx
+vsdx.page	Page
+file.save-format.vsdx	Drawing (.vsdx)
+xdw.read-only	DocuWorks documents are read-only.
+xdw.preview	DocuWorks preview · Read-only
+xdw.page-error	This DocuWorks page could not be displayed.
+xdw.error.invalid	This file cannot be read as a DocuWorks document.
+xdw.error.protected	This DocuWorks document is protected and cannot be opened.
+xdw.error.binder	This DocuWorks binder (.xbd) has no page to show.
+xdw.error.unsupported-drawing	The page has a drawing that is not supported.
+xdw.error.limit	This DocuWorks document is over the limits for reading.
+settings.document.marks	Formatting marks
+settings.document.marks-note	Choose the formatting marks a document window always shows. The ¶ button shows all of them, the ones not chosen here too.
+settings.spreadsheet.sheet-list	Sheet list
+settings.spreadsheet.sheet-list-search-min	Show the search box from this many sheets
+settings.spreadsheet.sheet-list-search-min-unit	sheets
+settings.spreadsheet.sheet-list-note	When the sheet list has its search box: with this many sheets or more (1 shows it always). The search does not tell full-width and half-width letters and digits, or upper and lower case, apart.
+settings.spreadsheet.grid	Grid
+settings.spreadsheet.limited-grid	Limited grid
+settings.shapes.snap-to-grid	Snap shapes to the grid (the arrow keys move a selected shape to the next grid line)
+settings.spreadsheet.limited-grid-note	Shows a grid of a size of its own (5 columns and 10 rows for a new sheet) in place of the whole sheet. The + after the last column and below the last row makes it larger; pasting data larger than it does too. The size is kept in the file. Off shows the whole grid, as before.
+settings.spreadsheet.grid-default-columns	Columns of a new sheet
+settings.spreadsheet.grid-default-columns-unit	columns
+settings.spreadsheet.grid-default-rows	Rows of a new sheet
+settings.spreadsheet.grid-default-rows-unit	rows
+shell.back-to-start.label	Back to start
+shell.keyboard-toolbar.hide	Hide keyboard
+shell.keyboard-toolbar.undo	Undo
+shell.keyboard-toolbar.caret-left	Move cursor left
+shell.keyboard-toolbar.caret-right	Move cursor right
+shell.keyboard-toolbar.bold	Bold
+shell.keyboard-toolbar.bullets	Bullets
+shell.keyboard-toolbar.previous-cell	Previous cell
+shell.keyboard-toolbar.next-cell	Next cell
+shell.keyboard-toolbar.lower-level	Demote
+shell.keyboard-toolbar.raise-level	Promote
+shell.keyboard-toolbar.commit-down	Enter and move down
+shell.keyboard-toolbar.commit-right	Enter and move right
+shell.keyboard-toolbar.open-paren	Open parenthesis
+shell.keyboard-toolbar.close-paren	Close parenthesis
+shell.keyboard-toolbar.range-colon	Range colon
+shell.keyboard-toolbar.insert-function	Insert function
+shell.keyboard-toolbar.toggle-reference	Toggle absolute and relative reference
+shell.keyboard-toolbar.previous-field	Previous field
+shell.keyboard-toolbar.next-field	Next field
+shell.keyboard-toolbar.find-previous	Find previous
+shell.keyboard-toolbar.find-next	Find next
+view.jtd-read-only-notice	Ichitaro: Read-only preview with limited vertical text, ruby and tables. Table borders are approximate; formatting and images are omitted.
+view.jtd-gallery-heading	Some unplaced embedded images (original pages, position, size, and order are not reproduced; rendering is approximate).
+view.jtd-gallery-item	Embedded item {index}
+view.jtd-gallery-count	Showing {displayed} of {candidates} inspected image candidates. Other embedded content may not be included.
+view.jtd-gallery-notice	Some embedded images are shown as an unplaced list, not as the original document.
+view.jtd-gallery-unavailable	No displayable body text or embedded images were found.
+file.jtd-gallery-export-disabled	This reference view is not the original document and cannot be converted to a document (DOCX).
+view.show-jtd-thumbnail	Show saved Ichitaro thumbnail
+view.hide-jtd-thumbnail	Return to previous preview
+view.jtd-thumbnail-loading	Loading saved thumbnail…
+view.jtd-thumbnail-unavailable	No displayable saved thumbnail was found. The current view is unchanged.
+view.jtd-thumbnail-heading	Saved thumbnail (it may be outdated and is not a reconstruction of the current document).
+view.jtd-thumbnail-notice	This saved thumbnail may be outdated or show only part of the document.
+view.show-jtd-images	Show Ichitaro embedded images
+view.show-jtd-body	Return to Ichitaro body preview
+view.jtd-gallery-loading	Loading embedded images…
+view.jtd-no-embedded-images	No displayable embedded images were found. The body preview is unchanged.
+view.jtd-omitted-sheets#one	 {count} additional sheet is not displayed or converted.
+view.jtd-omitted-sheets#other	 {count} additional sheets are not displayed or converted.
+view.jtd-omitted-objects	 {count} embedded-object storage(s) are not displayed or converted.
+view.jtd-omitted-frames#one	 The position of {count} frame is not restored (its text follows the body).
+view.jtd-omitted-frames#other	 The positions of {count} frames are not restored (their text follows the body).
+file.jtd-read-only	Ichitaro documents are read-only
+file.edit-as-docx	Convert to a document (DOCX) and edit
+file.edit-as-docx-done	Converted to a document (DOCX). Unsupported formatting, images and some table lines are omitted. Save separately from the original Ichitaro file.
+file.save-extension-not-written	Saving as .{ext} is not supported. Save in another format (such as .docx).
+file.jtd-source-protected	Saving as an Ichitaro file is not supported. Save separately from the original file.
+file.export.docx	Document (DOCX) (preview; partial lines omitted)
+file.docx-done	Converted to a document (DOCX). Partial table lines, unsupported formatting and images are omitted.
+file.export.html	HTML (preview; partial lines omitted)
+file.html-done	Converted to HTML. Partial table lines, unsupported formatting and images are omitted.
+settings.ai	AI
+settings.associations	File associations
+settings.assoc.note	The files of the checked extensions are listed under "Open with RivoOffice", and Explorer shows their thumbnails (large icons) and previews drawn by RivoOffice. Unchecking one takes all of it away and gives back what another program (Office) had.
+settings.assoc.default-apps	Set default apps...
+settings.assoc.default-apps-note	The program a file opens with by default is chosen in Windows settings (RivoOffice cannot change it itself).
+settings.assoc.explorer	Explorer
+settings.assoc.thumbnail	Show thumbnails
+settings.assoc.preview	Show in the preview pane
+settings.assoc.formats	File formats and extensions
+settings.assoc.other	another program has it
+settings.assoc.windows-only	This page is for Windows.
+settings.assoc.docx	Document (Word format)
+settings.assoc.odt	Document (OpenDocument)
+settings.assoc.rtf	Rich text
+settings.assoc.markdown	Markdown
+settings.assoc.text	Text
+settings.assoc.xlsx	Spreadsheet (Excel format)
+settings.assoc.ods	Spreadsheet (OpenDocument)
+settings.assoc.csv	CSV, TSV
+settings.assoc.pptx	Presentation (PowerPoint format)
+settings.assoc.odp	Presentation (OpenDocument)
+settings.assoc.pdf	PDF
+settings.assoc.xps	XPS
+settings.assoc.ofd	OFD
+settings.assoc.xdw	DocuWorks
+settings.assoc.hangul	Hangul (hwp, hwpx)
+settings.assoc.epub	EPUB
+settings.assoc.ichitaro	Ichitaro (jtd, jtt, jttc)
+settings.assoc.oasys	OASYS (oas, oa2)
+settings.assoc.visio	Visio (vsdx)
+settings.assoc.table-note	For each format, choose whether RivoOffice is listed under "Open with" in Explorer, and whether the thumbnails and the preview pane show what RivoOffice draws. A change takes effect at once. The app that opens a file by double-click (the default app) is chosen in Windows' settings.
+settings.assoc.col-format	Format
+settings.assoc.col-current	Current default
+settings.assoc.col-actions	Actions
+settings.assoc.col-open	Open with
+settings.assoc.col-thumbnail	Thumbnail
+settings.assoc.col-preview	Preview
+settings.assoc.all	All
+settings.assoc.footnote	* Another app's (Microsoft Office, for example) thumbnails and previews are registered, so they are off by default. Turning them on replaces them with RivoOffice's; turning them off puts the other app's back.
+settings.assoc.aria-open	List RivoOffice under Open with for {format}
+settings.assoc.aria-thumbnail	Thumbnail of {format}
+settings.assoc.aria-preview	Preview of {format}
+settings.assoc.aria-all-open	List RivoOffice under Open with for all formats
+settings.assoc.aria-all-thumbnail	Thumbnails of all formats
+settings.assoc.aria-all-preview	Previews of all formats
+settings.assoc.mac-note	You can make RivoOffice the default app for opening the formats listed here in the Finder. macOS asks you to confirm. To put it back, select a file in the Finder, choose Get Info, and pick the app again under "Open with".
+settings.assoc.mac-old-os	On this Mac (macOS 11) an app cannot change the default app. Change it in the Finder: Get Info, "Open with".
+settings.assoc.mac-current	Default: 
+settings.assoc.mac-none	Default: none
+settings.assoc.mac-set-default	Make RivoOffice the default
+settings.assoc.mac-restore	Put back
+settings.assoc.mac-quicklook	Open System Settings for Quick Look
+settings.assoc.mac-quicklook-note	Quick Look previews and thumbnails of RivoOffice files are turned on in System Settings > General > Login Items & Extensions (Quick Look). RivoOffice only opens that page; it does not change the setting.
+settings.assoc.android-note	On Android the system decides which app opens a format. Formats that RivoOffice has become the default of are undone on this screen ("Open by default").
+settings.assoc.android-open	Open "Open by default" settings
+shell.ai.settings.connections	AI connections
+shell.ai.settings.add	Add
+shell.ai.settings.empty	There are no AI connections. Add one to use the AI Assistant.
+shell.ai.table.name	Name
+shell.ai.table.service	Service
+shell.ai.table.status	Status
+shell.ai.table.delete	Delete
+shell.ai.status.connected	Connected
+shell.ai.status.untested	Not tested
+shell.ai.status.failed	Connection error
+shell.ai.status.no-variable	No variable
+shell.ai.service.openai	OpenAI
+shell.ai.service.claude	Claude
+shell.ai.service.gemini	Gemini
+shell.ai.service.compat	OpenAI-compatible
+shell.ai.service.env	Read from an environment variable
+shell.ai.apply.heading	When the AI changes the text
+shell.ai.send.heading	Send
+shell.ai.apply.ask	Show the changes and press Apply
+shell.ai.apply.auto	Apply without asking
+shell.ai.log.heading	Send log
+shell.ai.log.record	Record a send log
+shell.ai.log.open	Open the log
+shell.ai.log.folder-mac	Show in Finder
+shell.ai.log.folder-windows	Show in File Explorer
+shell.ai.log.folder-other	Open the folder
+shell.ai.log.delete	Delete the log
+shell.ai.log.note	Only when, where to, how many characters and which range were sent is kept. The contents of the document and the key are not.
+shell.ai.log.delete.title	Delete the send log
+shell.ai.log.delete.question	Delete the send log?
+shell.ai.log.delete.files	Log files: {count}, {size}
+shell.ai.log.delete.warning	This cannot be undone.
+shell.ai.delete.title	Delete the AI connection
+shell.ai.delete.message	Delete "{name}"? The key kept for it is removed too.
+shell.ai.dialog.title	Edit AI connection
+shell.ai.dialog.service	Service
+shell.ai.dialog.env	Variable
+shell.ai.dialog.name	Name
+shell.ai.dialog.url	URL
+shell.ai.dialog.key	API key
+shell.ai.dialog.model	Model
+shell.ai.dialog.model-candidates	Model choices
+shell.ai.dialog.model-choose	Choose from the list
+shell.ai.dialog.test	Test connection
+shell.ai.dialog.save	Save
+shell.ai.dialog.key-session	The key could not be saved on this PC, so it is remembered only until this app is closed.
+shell.ai.dialog.key-lost	The saved key cannot be opened (its seal file is missing or was changed). Type the key again.
+shell.ai.dialog.key-unset	The key is not set. Type the key.
+shell.ai.dialog.key-optional	The key may be empty.
+shell.ai.dialog.key-env-set	{name} is set (its value is not shown)
+shell.ai.dialog.key-env-unset	{name} is not set
+shell.ai.url-note	Only https:// or http://localhost on this PC can be used.
+shell.ai.url-note.private	This is an address on a private network. Check where it sends to.
+shell.ai.url-error.empty	Enter a URL.
+shell.ai.url-error.scheme	The URL must start with https://.
+shell.ai.url-error.no-host	The URL has no destination.
+shell.ai.url-error.credentials	A URL with a user name or password cannot be used.
+shell.ai.url-error.plain-http	http:// can only be used for a destination on this PC (localhost).
+shell.ai.url-error.malformed	The URL is not well formed.
+shell.ai.test.title	Test connection
+shell.ai.test.running	Checking the connection...
+shell.ai.test.ok	Connected ({model}, {millis} ms)
+shell.ai.test.ok-no-model	Connected ({millis} ms)
+shell.ai.test.ok-models#one	Connected ({count} model, {millis} ms)
+shell.ai.test.ok-models#other	Connected ({count} models, {millis} ms)
+shell.ai.test.ok-unlisted	Connected ({model}, {millis} ms). The model is not in the service's list.
+shell.ai.save.question	There is a connection error. Save anyway?
+shell.ai.error.detail	Details: {detail}
+shell.ai.error.key	Cannot connect. The API key seems to be wrong.
+shell.ai.error.key-lost	The saved key cannot be opened. Type the key again in the connection settings.
+shell.ai.error.key-unset	The key is not set. Type the key in the connection settings.
+shell.ai.error.unreachable	Cannot connect. The destination cannot be reached.
+shell.ai.error.timeout	Cannot connect. There was no answer.
+shell.ai.error.tls	Cannot connect. A secure connection cannot be made.
+shell.ai.error.network	Cannot connect.
+shell.ai.error.not-found	Cannot connect. The destination or the model name was not found.
+shell.ai.error.model-not-found	Cannot connect. The model was not found. Choose one from the list of models the service has.
+shell.ai.error.model-not-found-detail	{model}: the service has {models}
+shell.ai.error.model-unusable	Cannot use this model. Choose another model.
+shell.ai.error.rate-limit	Cannot connect. There are too many requests. Try again later.
+shell.ai.error.busy	Cannot connect. The service is busy. Wait a little, or choose another model.
+shell.ai.error.server	Cannot connect. The service has an error.
+shell.ai.error.redirect	Cannot connect. Forwarding to another place is not accepted.
+shell.ai.error.other	Cannot connect.
+shell.ai.error.address	Cannot connect. The address cannot be used.
+shell.ai.error.no-variable	Cannot connect. The environment variable is not set.
+shell.ai.error.code	 ({code})
+xlsx.refresh-sbom-review	Refresh vulnerability review…
+xlsx.refresh-sbom-review-failed	Could not refresh vulnerability review: {error}
+xlsx.show-sbom-actions	Show findings requiring action…
+xlsx.show-sbom-actions-failed	Could not open the vulnerability action queue: {error}
+sidebar.ai-assistant	AI Assistant
+shell.ai.title-button	AI Assistant
+shell.ai.panel.empty-title	To use the AI Assistant
+shell.ai.panel.empty-note	Add an AI connection.
+shell.ai.panel.connect	Connection settings
+shell.ai.panel.connection-settings	Connection settings
+shell.ai.panel.empty-chat	Type a message.
+shell.ai.panel.placeholder	Type what you want the AI to do
+shell.ai.panel.send-key	{keys} to send
+shell.ai.panel.newline-key	{keys} for a new line
+shell.ai.panel.model-loading	Reading the models…
+shell.ai.panel.model-other	Type another model name…
+shell.ai.panel.model-placeholder	Model name, then Enter
+shell.ai.panel.model-list-failed	The service's model list could not be read: these are the usual models, or type another name.
+shell.ai.panel.send	Send
+shell.ai.dialog.key-show	Show the key
+shell.ai.dialog.key-hide	Hide the key
+shell.ai.panel.waiting	...
+shell.ai.panel.retry	Try again
+shell.ai.panel.stop	Stop
+shell.ai.error.too-long	Cannot send. There is too much to send. Narrow the range.
+shell.ai.error.too-long-detail#one	{characters} character (the limit is {limit})
+shell.ai.error.too-long-detail#other	{characters} characters (the limit is {limit})
+shell.ai.error.service	The AI service returned an error.
+shell.ai.note.applied	Applied: {tool}
+shell.ai.note.read	Read: {what}
+shell.ai.note.working	Reading the document...
+shell.ai.proposal.title	Proposed changes ({count})
+shell.ai.proposal.apply	Apply
+shell.ai.proposal.reject	Discard
+shell.ai.proposal.undo-note	After applying, Undo takes them back.
+shell.ai.error.tool-limit	Stopped: the AI reached the limit of tool rounds.
+shell.ai.error.tool-limit-detail#one	Up to {rounds} round
+shell.ai.error.tool-limit-detail#other	Up to {rounds} rounds
+shell.ai.proposal.now	Now: {value}
+shell.ai.file-access.title	Allow the AI Assistant to read files in the folder {folder}?
+shell.ai.file-access.note	The answer is kept until you quit RivoOffice.
+shell.ai.file-access.allow	Allow
+shell.ai.file-access.deny	Don't allow
+shell.ai.web-search.label	Let the AI use web search
+shell.ai.web-search.note	Web search may be charged by the AI service.
+shell.ai.send-limit.label	Most characters of one send
+shell.ai.send-limit.host-note	The host service decides this limit.
+shell.ai.tool-limit.label	Most tool rounds per turn
+shell.ai.panel.shortened	The send was too long, so older turns were sent shorter.
+shell.ai.panel.attach	Attach
+shell.ai.panel.new-session	New session
+shell.ai.panel.models	Model
+shell.ai.web-unavailable	The AI Assistant is not available in the browser version.
+shell.ai.service.bedrock	Amazon Bedrock
+shell.ai.dialog.region	Region
+shell.ai.dialog.aws-note	The AWS credentials are read when the connection is used, from the environment (AWS_ACCESS_KEY_ID and so on), the profile (AWS_PROFILE) or the aws sso login sign-in. They are not kept.
+shell.ai.error.aws-credentials	Cannot connect. The AWS credentials were not found.
+shell.ai.error.aws-sso-login	Cannot connect. Sign in to AWS (aws sso login).
+shell.ai.error.no-model	Cannot connect. Enter a model.
+settings.xml-views	XML view definitions
+settings.xml-views.note	Add .view.json files to this folder, then reopen the XML to apply a matching definition.
+settings.xml-views.open	Open View Definitions Folder
+settings.xml-views.unavailable	The application data folder is unavailable.
+settings.xml-views.failure	Could not open the view definitions folder ({error})
+xml-preview.definition-conflict	Shared XML view definitions conflict ({files}). Remove the extra definitions from the shared folder, then reopen the XML.
+xml-preview.title	XML preview
+xml-preview.read-only	Read-only preview
+xml-preview.close	Close
+shell.ai.panel.no-variable	{label} (no variable)
+shell.ai.dialog.format	API format
+shell.ai.dialog.effort	Reasoning effort
+shell.ai.format.auto	Auto
+shell.ai.format.chat	Chat Completions
+shell.ai.format.responses	Responses
+shell.ai.effort.none	Not specified
+settings.assoc.linux-note	Makes files of the formats you check open with RivoOffice. It writes rivooffice.desktop in ~/.local/share/applications and the added associations of ~/.config/mimeapps.list (it does not change the default application; unchecking takes RivoOffice out of that type; other programs' settings are not touched).
+settings.assoc.file-manager	File manager
+settings.assoc.thumbnail-linux	Show RivoOffice thumbnails in the file manager
+settings.assoc.thumbnail-linux-note	Writes rivooffice.thumbnailer in ~/.local/share/thumbnailers (read by Files, Nautilus, Nemo, Thunar and others). A thumbnail is a picture of the first page.
+settings.assoc.linux-failure	Could not write the associations ({error})
+settings.assoc.footnote-linux	* Another app's (LibreOffice, for example) thumbnailer already draws this format, so its thumbnail is off by default. Turning it on puts RivoOffice's thumbnailer in ~/.local/share/thumbnailers, which is read first; turning it off gives the other app's back.
+settings.region	Regional settings (reading numbers and dates)
+settings.region.system	Use System Setting
+settings.region.note	The decimal and thousands separators and the order of the date, for text read as a number or a date (typed text, CSV, VALUE, DATEVALUE and the like). As Excel does, it follows the computer's regional settings by default.
+settings.touch-mode	Touch operation
+settings.touch-mode.auto	Automatic (now: {now})
+settings.touch-mode.touch	Touch
+settings.touch-mode.mouse	Mouse
+settings.touch-mode.now-touch	touch
+settings.touch-mode.now-mouse	mouse
+settings.touch-mode.note	Whether the buttons and bars are made for fingers or for a mouse. Automatic follows the machine (a phone or tablet, the browser's main pointer, Windows' tablet mode) and what was used last: a finger turns it to touch once it is lifted, a mouse turns it back. Touch or Mouse fixes it.
+shell.ai.error.host-disabled	Cannot connect. Your administrator has not allowed the AI.
+shell.ai.error.host-unauthorized	Cannot connect. You are not allowed to use the AI.
+shell.ai.host-managed	Your administrator decides whether the AI Assistant can be used.
+shell.ai.panel.host-label	AI
+jtd.error.no-body	No Ichitaro body text was found (the document may have only pictures, or be in an unsupported form).
+jtd.error.not-container	This is not an Ichitaro file.
+pdf.page-error	This page could not be displayed.
+pdf.error.page-panic	An unexpected problem happened while reading the page.
+image.out-of-memory	Out of memory
+shell.save-loss.title	Confirm save
+shell.save-loss.message	An .{ext} file does not keep: {list}. Save as .{ext} anyway?
+shell.save-loss.continue	Continue
+shell.marp-loss.title	Edits Markdown cannot keep
+shell.marp-loss.message	These edits cannot be written in Marp Markdown (.md) and are lost if you save as .md:
+shell.marp-loss.hint	Save as .pptx to keep them.
+shell.marp-loss.line	Slide {slide}: {what}
+shell.marp-loss.more#one	and {count} more slide
+shell.marp-loss.more#other	and {count} more slides
+shell.marp-loss.save-pptx	Save as .pptx
+shell.marp-loss.save-markdown	Save as .md and lose them
+shell.marp-loss.shapes	shapes added or removed
+shell.marp-loss.position	position or size
+shell.marp-loss.text-format	text format (alignment, size, colour)
+shell.marp-loss.shape-format	shape format (fill, line)
+shell.marp-loss.slide-settings	slide settings (background, transition, animation)
+shell.marp-loss.slides	slide order
+shell.infobar.marp-held.title	AutoSave paused
+shell.infobar.marp-held.message	These edits would be lost in Markdown (.md), so they were not saved automatically. Save as .pptx to keep them.
+pdf.copy-not-allowed	This PDF does not allow copying (open it with the owner password to copy).
+pdf.print-not-allowed	This PDF does not allow printing (open it with the owner password to print).
+_shell.odf-protected-unsupported	Password-protected OpenDocument files are not supported.
+_shell.hwp-protected-unsupported	Encrypted, distribution-only and DRM-protected HWP 5.0 files are not supported.
+_shell.epub-fixed-layout	Fixed-layout EPUB books cannot be opened. Only reflowable EPUB books can be opened.
+_shell.epub-encrypted	This EPUB book is encrypted (DRM) and cannot be opened.
+_shell.ppt-protected	This PowerPoint 97-2003 (.ppt) presentation is protected with a password.
+_shell.xls-protected	This Excel 97-2003 (.xls) workbook is protected with a password.
+_shell.encryption-unsupported	This file's encryption ({what}) is not supported.
+_shell.encryption-damaged	The encrypted file cannot be read ({what}).
+settings.momentum	Coasting and bounce (for tuning)
+settings.momentum.note	The numbers of the movement after a flick and of the bounce at an end (a temporary setting for tuning; it is removed when the tuning is done). They take effect at once.
+settings.momentum.rubber-band	Rubber band coefficient (pull past an end)
+settings.momentum.deceleration	Deceleration (left per millisecond; smaller stops sooner)
+settings.momentum.fling-speed	Fastest fling (px/s)
+settings.momentum.cap-time	Time to slow to the fastest (s)
+settings.momentum.boost-ratio	Share of the fastest that arms the boost
+settings.momentum.boost-factor	Factor of the fastest for a boosted fling
+settings.momentum.spring-period	Period of the spring back (s)
+settings.momentum.reset	Reset to the defaults
+settings.momentum.release-limit	Limit of the speed at release (times the fastest)
+_shell.left-to-right-text-direction	Left-to-Right Text Direction
+_shell.right-to-left-text-direction	Right-to-Left Text Direction
+toolbar.customize.set.reading-order	Reading Order (left to right, right to left)
+shell.ai.verb.set	Changed: {object}
+shell.ai.verb.insert	Inserted: {object}
+shell.ai.verb.delete	Deleted: {object}
+shell.ai.verb.add	Added: {object}
+shell.ai.verb.copy	Copied: {object}
+shell.ai.verb.move	Moved: {object}
+shell.ai.verb.replace	Replaced: {object}
+shell.ai.verb.show	Shown: {object}
+shell.ai.verb.hide	Hidden: {object}
+shell.ai.verb.merge	Merged: {object}
+shell.ai.verb.apply	Applied: {object}
+shell.ai.object.sheet	sheet
+shell.ai.object.cells	cells
+shell.ai.object.text	text
+shell.ai.object.comment	comment
+shell.ai.object.chart	chart
+shell.ai.object.table	table
+shell.ai.object.slide	slide
+shell.ai.object.shape	shape
+shell.ai.object.rows	rows
+shell.ai.object.columns	columns
+shell.ai.object.table_cell	table cell
+shell.ai.object.document_properties	document properties
+shell.ai.object.picture	picture
+shell.ai.object.format	formatting
+shell.ai.object.page_setup	page setup
+shell.ai.object.name	name
+shell.ai.object.hyperlink	hyperlink
+shell.ai.object.conditional_format	conditional formatting
+shell.ai.object.animation	animation
+shell.ai.object.header_footer	header or footer
+shell.ai.object.text_box	text box
+shell.ai.object.watermark	watermark
+shell.ai.object.validation	data validation
+shell.ai.object.transition	transition
+shell.ai.object.notes	notes
+shell.ai.object.line	line
+shell.ai.object.fill	fill
+shell.ai.object.sql_query	SQL query
+shell.ai.did.other	Changed the document
+shell.ai.panel.to-bottom	Go to the latest message
+shell.ai.panel.copy-selection	Copy
+shell.ai.doing.set	Changing: {object}
+shell.ai.doing.insert	Inserting: {object}
+shell.ai.doing.delete	Deleting: {object}
+shell.ai.doing.add	Adding: {object}
+shell.ai.doing.copy	Copying: {object}
+shell.ai.doing.move	Moving: {object}
+shell.ai.doing.replace	Replacing: {object}
+shell.ai.doing.show	Showing: {object}
+shell.ai.doing.hide	Hiding: {object}
+shell.ai.doing.merge	Merging: {object}
+shell.ai.doing.apply	Applying: {object}
+shell.ai.doing.read	Reading: {object}
+shell.ai.doing.other	Working on the document
+shell.ai.progress.n	Processing {n}…
+theme-colors.office	Office
+theme-colors.office_2013_2022	Office 2013 - 2022
+theme-colors.office_2007_2010	Office 2007 - 2010
+theme-colors.grayscale	Grayscale
+theme-colors.blue_warm	Blue Warm
+theme-colors.blue	Blue
+theme-colors.blue_ii	Blue II
+theme-colors.blue_green	Blue Green
+theme-colors.green	Green
+theme-colors.green_yellow	Green Yellow
+theme-colors.yellow	Yellow
+theme-colors.yellow_orange	Yellow Orange
+theme-colors.orange	Orange
+theme-colors.orange_red	Orange Red
+theme-colors.red_orange	Red Orange
+theme-colors.red	Red
+theme-colors.red_violet	Red Violet
+theme-colors.violet	Violet
+theme-colors.violet_ii	Violet II
+theme-colors.median	Median
+theme-colors.paper	Paper
+theme-colors.marquee	Marquee
+theme-colors.slipstream	Slipstream
+theme-colors.aspect	Aspect
+shape.gradient-stop-transparency	Transparency
+shape.kind.shape	Shape
+shape.kind.picture	Picture
+shell.open-original-unreadable	The original file could not be read. It may have been moved or deleted, or the permission to read it may have been lost. Open it again with Open.
+shell.pick-image.title	Choose a picture from
+shell.pick-image.photos	Photos
+shell.pick-image.files	Files
+view.oasys-read-only-notice	OASYS: read-only preview of the text only. Formatting, pictures, frame placement and vertical writing are omitted.
+view.oasys-read-only-notice-unsupported#one	OASYS: read-only preview of the text only. Formatting, pictures, frame placement and vertical writing are omitted. {count} character cannot be shown and appears as �.
+view.oasys-read-only-notice-unsupported#other	OASYS: read-only preview of the text only. Formatting, pictures, frame placement and vertical writing are omitted. {count} characters cannot be shown and appear as �.
+file.oasys-read-only	OASYS documents are read-only
+file.oasys-not-oasys	This is not an OASYS document, or it is a version of OASYS that cannot be opened (OASYS online files and OASYS/Win .oa2 files can be opened)
+file.oasys-damaged	The OASYS document is damaged and cannot be opened
+file.oasys-too-large	The OASYS document is too large to open
+sidebar.verifiable-credentials	Verifiable Credentials
+sidebar.marp-theme	Marp Theme
+sidebar.reason.marp	Available in a Marp .md deck
+sidebar.borders-shading	Borders and Shading
+count.rows#one	{n} row
+count.rows#other	{n} rows
+count.columns#one	{n} column
+count.columns#other	{n} columns
+count.errors#one	{n} error
+count.errors#other	{n} errors
+count.warnings#one	{n} warning
+count.warnings#other	{n} warnings
+count.hints#one	{n} hint
+count.hints#other	{n} hints
+count.records#one	{n} record
+count.records#other	{n} records
+count.fields#one	{n} field
+count.fields#other	{n} fields
+count.hidden-slides#one	{n} hidden slide
+count.hidden-slides#other	{n} hidden slides
+count.hidden-sheets#one	{n} hidden sheet
+count.hidden-sheets#other	{n} hidden sheets
+count.notes#one	{n} note
+count.notes#other	{n} notes
+count.comments#one	{n} comment
+count.comments#other	{n} comments
+count.copies#one	{n} copy
+count.copies#other	{n} copies
+dedupe.unique-left#one	{n} unique value remains.
+dedupe.unique-left#other	{n} unique values remain.
+_shell.live-update	Live Update
+file.save-as-new-format.title	Save in another format
+file.save-as-new-format.message	{name} cannot be saved as {from}. It will be saved as {ext}.
+file.open-filter.all-supported	All supported files
+file.open-filter.all-files	All files
+file.open-filter.document	Document (Word, OpenDocument)
+file.open-filter.spreadsheet	Spreadsheet (Excel, OpenDocument)
+file.open-filter.csv	CSV / TSV text table
+file.open-filter.presentation	Presentation (PowerPoint, OpenDocument)
+file.open-filter.markdown	Markdown document
+file.open-filter.hangul	Hangul document
+file.open-filter.epub	EPUB book
+file.open-filter.ichitaro	Ichitaro document
+file.open-filter.oasys	OASYS document
+file.open-filter.pdf	PDF document
+file.open-filter.ofd	OFD document
+file.open-filter.xps	XPS document
+file.open-filter.xdw	DocuWorks document
+file.open-filter.xbd	DocuWorks binder
+file.open-filter.vsdx	Visio drawing
+file.open-filter.subset.mail-merge	Mail merge data
+file.open-filter.subset.external-links	Excel workbook
+file.open-filter.subset.delimited-text	Delimited text
+file.open-filter.subset.ooxml-documents	Word document
+file.open-filter.subset.ooxml-workbooks	Excel workbook
+file.open-filter.subset.document-templates	Document template
+file.open-filter.subset.presentation-compare	PowerPoint presentation
+file.open-filter.subset.compare-text	Text document
+file.open-filter.subset.sql-data	Data source files
+file.open-filter.subset.icc	ICC color profile
+file.open-filter.subset.json	JSON file
+file.open-filter.subset.parquet	Parquet file
+file.open-filter.subset.sqlite	SQLite database
+file.open-filter.subset.jsonl	JSON Lines file
+file.open-filter.subset.arrow	Apache Arrow file
+file.open-filter.subset.avro	Apache Avro file
+file.open-filter.subset.application	Application
+file.open-filter.subset.3d-model	3D model
+vsdx.picture.file	From File…
+vsdx.picture.converted-to-png	Converted image to PNG and inserted.
+vsdx.picture.insert-failed	Could not insert the image.
+vsdx.picture.limit-exceeded	The image exceeds the drawing size limit.
+settings.multiple-files	Multiple files
+settings.multiple-files.tab	Tabs
+settings.multiple-files.window	Separate windows
+settings.multiple-files.note	Choose whether multiple files open as tabs in the same window or in separate windows. Changes apply to files opened next.
+tab.new	New Tab
+tab.new-menu	New Tab by Type
+tab.close	Close Tab
+tab.move-left	Move Left
+tab.move-right	Move Right
+tab.close-others	Close Other Tabs
+tab.unsaved-proposal-note	This tab has pending AI change proposals.
+window.merge-all-windows	Merge All Windows into Tabs
+window.move-tab-to-new-window	Move Tab to New Window
+tab.move-to-window	Move to "{name}" Window
+tab.drag-new-window	Open in New Window
+tab.drag-move-window	Move Window
+tab.transfer-proposal-confirm.title	Pending AI Change Proposals
+tab.transfer-proposal-confirm.message	This window has unapplied AI change proposals. Moving this tab will close the window and discard those pending proposals. Continue?
+tab.transfer-proposal-confirm.move	Move and Close
+settings.assoc.wordperfect	WordPerfect (wpd, wp6)
+file.open-filter.wordperfect	WordPerfect document
+_shell.wpd-encrypted	Encrypted WordPerfect documents cannot be opened.
+_shell.wpd-unsupported-version	This WordPerfect version is not supported (WordPerfect 6.x or later is required).
+_shell.import-notice-unmapped-chars	Unmapped characters replaced: {count}
+_shell.import-notice-skipped-images	Embedded images that could not be imported: {count}
+_shell.import-notice-skipped-features	Skipped unsupported items: {items}
+tools.redact-pdf	Redact…
+pdf.redact.title	PDF Redaction
+pdf.redact.presets	Detection Presets
+pdf.redact.preset.my-number	My Number
+pdf.redact.preset.corporate-number	Corporate Number
+pdf.redact.preset.phone	Phone Number
+pdf.redact.preset.email	Email Address
+pdf.redact.preset.postal-code	Postal Code
+pdf.redact.preset.bank-account	Bank Account
+pdf.redact.preset.name-address	Name / Address
+pdf.redact.add-phrase	Add Phrase
+pdf.redact.phrase-placeholder	Enter phrase to redact
+pdf.redact.add	Add
+pdf.redact.candidates	Redaction Candidates
+pdf.redact.candidates-empty	No candidates found. Add a phrase or draw a box on the page.
+pdf.redact.reason	Exemption Reason
+pdf.redact.reason-placeholder	e.g. Personal Info
+pdf.redact.apply-reason	Update Reason
+pdf.redact.drag-rect	Draw Box on Page
+pdf.redact.drag-rect-active	Finish Drawing Box
+pdf.redact.drag-hint	Drag on the PDF page to add a redaction box.
+pdf.redact.write-audit	Also save audit certificate (*.audit.json)
+pdf.redact.saved	Saved redacted PDF copy
+pdf.redact.no-selection	No redaction candidates are enabled.
+pdf.redact.keep-original	Cannot overwrite the original PDF. Choose a different file name.
+pdf.redact.extension	File name must end with .pdf.
+pdf.redact.manual-box	Manual box (p.{page})
+shell.ai.note.unused-file-kept	The empty file "{name}" remains in the folder.
+file.open-filter.eml	Email message
+settings.assoc.eml	Email message (.eml)
+shell.infobar.external-resources.title	External Resources
+shell.infobar.external-resources.message	External images and resources are blocked for your security.
+shell.infobar.external-resources.load	Load Resources
+shell.infobar.external-resources.loaded	External resources loaded
+shell.infobar.external-resources.partial-failed	Some external resources could not be loaded
+shell.infobar.external-resources.failed	Could not load external resources
+shell.toast.copied	Copied.
+a11y.severity.error	Error
+a11y.severity.warning	Warning
+a11y.severity.notice	Tip
+a11y.truncated	Showing the first issues because the document is large.
+a11y.fix.contrast	Fix contrast
+a11y.rule.missing-alt-text.title	Missing alternative text
+a11y.rule.missing-alt-text.desc	Add alternative text or mark this object as decorative so screen readers can convey its purpose.
+a11y.rule.placeholder-alt-text.title	Placeholder alternative text
+a11y.rule.placeholder-alt-text.desc	Replace file names or generic numbered labels with meaningful alternative text.
+a11y.rule.missing-h1.title	Document starts without Heading 1
+a11y.rule.missing-h1.desc	Start the document heading hierarchy with Heading 1 before using lower heading levels.
+a11y.rule.skipped-heading-level.title	Skipped heading level
+a11y.rule.skipped-heading-level.desc	Use sequential heading levels without skipping levels.
+a11y.rule.missing-slide-title.title	Missing slide title
+a11y.rule.missing-slide-title.desc	Give each slide a title so screen reader users can navigate slides.
+a11y.rule.duplicate-slide-title.title	Duplicate slide title
+a11y.rule.duplicate-slide-title.desc	Give each slide a unique title so screen reader users can distinguish slides.
+a11y.rule.default-sheet-name.title	Default sheet name
+a11y.rule.default-sheet-name.desc	Rename the worksheet to a descriptive name that explains its contents.
+a11y.rule.ambiguous-link-text.title	Ambiguous link text
+a11y.rule.ambiguous-link-text.desc	Use descriptive link text that explains the destination instead of generic phrases.
+a11y.rule.raw-url-link.title	Raw URL as link text
+a11y.rule.raw-url-link.desc	Replace raw URL text with a meaningful description of the link destination.
+a11y.rule.color-only-link.title	Link relies on color alone
+a11y.rule.color-only-link.desc	Add an underline or another non-color visual cue to distinguish the hyperlink (WCAG 1.4.1).
+a11y.rule.missing-table-header.title	Table has no header row
+a11y.rule.missing-table-header.desc	Mark the first row as a header row so screen readers can announce column headers.
+a11y.rule.complex-table.title	Complex table structure
+a11y.rule.complex-table.desc	Avoid merged cells or nested tables so screen readers can follow row and column order.
+a11y.rule.insufficient-contrast.title	Insufficient text contrast
+a11y.rule.insufficient-contrast.desc	Increase contrast between text and background (at least 4.5:1 for normal text, 3.0:1 for large text; WCAG 1.4.3).
+a11y.rule.insufficient-non-text-contrast.title	Insufficient graphic or border contrast
+a11y.rule.insufficient-non-text-contrast.desc	Increase contrast of graphical borders or strokes against the background to at least 3.0:1 (WCAG 1.4.11).
+a11y.rule.consecutive-empty-paragraphs.title	Consecutive empty paragraphs
+a11y.rule.consecutive-empty-paragraphs.desc	Use paragraph spacing instead of multiple empty paragraphs for visual whitespace.
+a11y.rule.missing-document-title.title	Missing document title
+a11y.rule.missing-document-title.desc	Set a document title in document properties so assistive technology can identify the document (WCAG 2.4.2).
+a11y.rule.missing-document-language.title	Missing document language
+a11y.rule.missing-document-language.desc	Specify the primary document language so screen readers pronounce text accurately (WCAG 3.1.1).
+a11y.rule.missing-media-captions.title	Media is missing captions
+a11y.rule.missing-media-captions.desc	Add closed captions so people who are deaf or hard of hearing can access the media (WCAG 1.2.2).
+a11y.rule.check-reading-order.title	Check reading order
+a11y.rule.check-reading-order.desc	Verify the reading order of objects matches the intended logical flow (WCAG 1.3.2).
+settings.save.pdf-standard	PDF export standard
+settings.save.pdf-standard-note	Choose the standard used by Export to PDF. PDF/UA-1 and PDF/A-2a write tagged accessible PDFs and fail if required title, language, or alternative text is missing.
+settings.save.pdf-standard.pdf	Standard PDF
+settings.save.pdf-standard.pdf-ua-1	PDF/UA-1 (Accessible tagged PDF)
+settings.save.pdf-standard.pdfa-2a	PDF/A-2a + PDF/UA-1 (Archival & accessible)
+settings.save.pdf-standard.pdfa-2b	PDF/A-2b (Long-term archiving)
+settings.save.pdf-standard.pdfa-3b	PDF/A-3b (Archiving with source file)
+a11y.target.document-properties	Document properties
+a11y.target.empty-paragraphs#one	{n} empty paragraph
+a11y.target.empty-paragraphs#other	{n} empty paragraphs
+a11y.target.table-size	Table ({rows}×{cols})
+a11y.target.slide	Slide {n}
+a11y.target.picture	Picture
+a11y.target.shape	Shape
+a11y.target.chart	Chart
+quicklook.table-preview-limit	The preview shows at most 1000 rows.

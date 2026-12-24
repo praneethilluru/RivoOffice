@@ -1,0 +1,15 @@
+{
+  "name": "rivo-office-web",
+  "private": true,
+  "description": "Build tooling for the browser version of RivoOffice (www/).",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build:ts": "tsc -p www"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "puppeteer-core": "25.18.1",
+    "typescript": "7.0.2"
+  }
+}

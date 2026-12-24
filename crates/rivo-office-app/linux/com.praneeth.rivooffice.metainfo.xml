@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.praneeth.rivooffice</id>
+  <name>RivoOffice</name>
+  <summary>Open and edit Word, Excel and PowerPoint documents</summary>
+  <summary xml:lang="ja">Word・Excel・PowerPoint の文書を開いて編集する</summary>
+  <summary xml:lang="pl">Otwieraj i edytuj dokumenty Word, Excel i PowerPoint</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <developer id="com.praneeth">
+    <name>Praneeth Reddy</name>
+  </developer>
+  <description>
+    <p>
+      RivoOffice is an office suite for viewing, editing and saving Word (.docx),
+      Excel (.xlsx) and PowerPoint (.pptx) documents, written in Rust and drawn on the GPU.
+    </p>
+    <p xml:lang="ja">
+      RivoOffice は、Word（.docx）・Excel（.xlsx）・PowerPoint（.pptx）の文書を表示・編集・保存するための、Rust と GPU で作られたオフィス スイートです。
+    </p>
+    <p xml:lang="pl">
+      RivoOffice to pakiet biurowy napisany w języku Rust z renderowaniem na GPU, służący do przeglądania, edytowania i zapisywania dokumentów Word (.docx), Excel (.xlsx) i PowerPoint (.pptx).
+    </p>
+  </description>
+  <launchable type="desktop-id">com.praneeth.rivooffice.desktop</launchable>
+  <url type="homepage">https://github.com/praneethilluru/RivoOffice</url>
+  <url type="bugtracker">https://github.com/praneethilluru/RivoOffice/issues</url>
+  <content_rating type="oars-1.1" />
+  <provides>
+    <binary>rivooffice</binary>
+  </provides>
+</component>

@@ -1,0 +1,33 @@
+[package]
+name = "rivo-quicklook"
+description = "The Quick Look extensions' entry (K0068 iOS, K0069 Mac): a small static library with a C interface that makes the first page of a file RivoOffice can read into a PDF for the OS to show. It links no GPUI window, UI or shell, bounds its input (so the extension stays under the system's memory limit) and does not read the downloaded fonts."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+# The content streams of a PDF are read to count what is painted (already in the tree).
+miniz_oxide = "0.8"
+# The text of the PDF a first page makes, to see that the string the sample holds is in it.
+rivo-office-pdf = { path = "../rivo-office-pdf" }
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# Single extension table (K0189 T21).
+rivo-doc-model = { path = "../rivo-doc-model" }
+# The memory the extension may still use (`rivo_ooxml::memory_guard`): the readers and the layout ask it; the samples of the fixed layout formats are written by the tests (a ZIP of a page each) with the same crate.
+rivo-ooxml = { path = "../rivo-ooxml" }
+
+# The drawing is the app's own export (`--export pdf --range 1`): the lib is linked as it is (design decision of 2026-11-28: the footprint of the existing executable,
+# which links the whole window, was measured at 55-90 MB for these formats without the downloaded fonts; the size of the link does not decide the resident memory).
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+rivo-office-app = { path = "../rivo-office-app" }
+# The clock (`rivo_office_base::clock`, the one place that reads the time; ql_render's --probe measures with it).
+rivo-office-base = { path = "../rivo-office-base" }
+
+# iOS: the same, with the app's iOS-only `quicklook-export` (the PDF drawn headless, with the platform's text system and no renderer).
+[target.'cfg(target_os = "ios")'.dependencies]
+rivo-office-app = { path = "../rivo-office-app", default-features = false, features = ["quicklook-export"] }

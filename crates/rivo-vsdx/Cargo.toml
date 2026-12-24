@@ -1,0 +1,21 @@
+[package]
+name = "rivo-vsdx"
+description = "Read-only Visio VSDX page adapter"
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+rivo-formats.workspace = true
+rivo-doc-model.workspace = true
+rivo-ooxml.workspace = true
+rivo-pdf = { path = "../rivo-pdf" }
+roxmltree = "0.21"
+unicode-linebreak = "0.1.5"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+tiny-skia = { version = "0.11", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+# The tests say what a picture's matrix places (`picture_turn`).
+rivo-pixels = { path = "../rivo-pixels" }

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="RivoOffice"
+           Manufacturer="Praneeth Reddy"
+           Version="0.8.13.0"
+           UpgradeCode="E4E9A120-58B7-4F4B-9C4D-7F1A2B3C4D5E"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of RivoOffice is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="RivoIcon" SourceFile="..\..\build\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="RivoIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="RivoOffice">
+        <Component Id="MainExecutable" Guid="B81D3A21-6B4C-4891-A7E2-918273645501">
+          <File Id="RivoOfficeExe" Source="..\..\target\release\rivooffice.exe" KeyPath="yes">
+            <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="RivoOffice" Icon="RivoIcon" Advertise="yes" />
+          </File>
+          <File Id="RivoMcpExe" Source="..\..\target\release\rivooffice-mcp.exe" />
+          <File Id="LicenseFile" Source="..\..\LICENSE" />
+          <File Id="NoticeFile" Source="..\..\NOTICE" />
+          <!-- File associations -->
+          <ProgId Id="RivoOffice.Document" Description="RivoOffice Document" Icon="RivoOfficeExe">
+            <Extension Id="docx" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="doc" ContentType="application/msword">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="rtf" ContentType="application/rtf">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="odt" ContentType="application/vnd.oasis.opendocument.text">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+          </ProgId>
+          <ProgId Id="RivoOffice.Spreadsheet" Description="RivoOffice Spreadsheet" Icon="RivoOfficeExe">
+            <Extension Id="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="xls" ContentType="application/vnd.ms-excel">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="ods" ContentType="application/vnd.oasis.opendocument.spreadsheet">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="csv" ContentType="text/csv">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="tsv" ContentType="text/tab-separated-values">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+          </ProgId>
+          <ProgId Id="RivoOffice.Presentation" Description="RivoOffice Presentation" Icon="RivoOfficeExe">
+            <Extension Id="pptx" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="ppt" ContentType="application/vnd.ms-powerpoint">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="odp" ContentType="application/vnd.oasis.opendocument.presentation">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+            <Extension Id="pdf" ContentType="application/pdf">
+              <Verb Id="open" Command="Open" TargetFile="RivoOfficeExe" Argument='"%1"' />
+            </Extension>
+          </ProgId>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="RivoOffice" Level="1">
+      <ComponentRef Id="MainExecutable" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,24 @@
+[package]
+name = "rivo-calc"
+description = "Spreadsheet formulas and number formats for RivoOffice: parsing, calculation and display (UI-independent)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+encoding_rs = "0.8"
+regex = "1.13"
+fancy-regex = "0.17"
+
+# The readings of Japanese text from the system's IME (`text_order::japanese_reading`, IFELanguage: GitHub issue #380, D16).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Input_Ime"] }
+
+[[bin]]
+name = "rivo-numfmt-check"
+path = "src/bin/numfmt_check.rs"
+
+[[bin]]
+name = "rivo-region-read"
+path = "src/bin/region_read.rs"

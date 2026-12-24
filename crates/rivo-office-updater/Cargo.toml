@@ -1,0 +1,22 @@
+[package]
+name = "rivo-office-updater"
+description = "rivooffice-updater: replaces a running RivoOffice with the version downloaded, and the code the app shares with it (log, paths, versions)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Only std: this runs while RivoOffice is not running, and ships in its bundle.
+
+[lib]
+name = "rivo_office_updater"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rivooffice-updater"
+path = "src/bin/rivooffice-updater.rs"
+
+[[test]]
+name = "issue433_e2e"
+path = "tests/issue433_e2e.rs"
+harness = false

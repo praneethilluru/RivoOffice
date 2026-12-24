@@ -1,0 +1,41 @@
+[package]
+name = "rivo-office-docx"
+description = "The document screen (DOCX) of RivoOffice: laying a flowing document out into pages, drawing the pages and the ruler, and the editing of the document, on the shared editor window (rivo-office-shell)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rivo-office-base.workspace = true
+rivo-office-render.workspace = true
+rivo-office-shell.workspace = true
+# `#[editor_ext]`: the methods this crate writes for the editor become extension traits (tasks/doc/crate-split-plan.md, 10).
+rivo-office-macros.workspace = true
+rivo-doc-model.workspace = true
+rivo-calc.workspace = true
+rivo-formats.workspace = true
+rivo-ooxml.workspace = true
+rivo-odf.workspace = true
+rivo-emf.workspace = true
+gpui-kit.workspace = true
+log = "0.4"
+
+# The pictures the checks make and read (src/tests/): the same declaration as rivo-office-app's.
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg", "tiff"], optional = true }
+
+# The art borders' pictures fetched in the browser (art_border.rs): as rivo-office-app's.
+[target.'cfg(target_family = "wasm")'.dependencies]
+futures = { version = "0.3", default-features = false, features = ["std"] }
+wasm-bindgen-futures = "0.4"
+
+[features]
+# As rivo-office-shell's: the code that reads and writes pictures through the export's libraries (compress_panel.rs).
+default = ["export"]
+export = ["rivo-office-shell/export", "rivo-office-render/export"]
+# The scenario tests (src/tests/) and the driver they run on (rivo-office-shell's `scenario.rs`); rivo-office-app's `scenarios` turns it on.
+scenarios = ["dep:image", "rivo-office-shell/scenarios", "rivo-office-base/scenarios", "rivo-office-render/scenarios"]
+
+[dev-dependencies]
+rivo-office-base = { workspace = true, features = ["test-user-data"] }

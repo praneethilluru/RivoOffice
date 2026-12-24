@@ -1,0 +1,19 @@
+# The files RivoOffice's Windows zip has ever put in the install folder (relative to it, one per line, `/` between folders).
+# rivooffice-updater embeds this list: an update replaces every file of the new version, removes the files of this list that the new
+# version no longer has, and never touches a file that is not here (a user's own file next to rivooffice.exe: GitHub issue #136).
+# When a version adds or renames a file in scripts/bundle-windows.ps1, add the path here under that version (bundle-windows.ps1 fails
+# if the zip has a file this list lacks). Never remove a line: an older version may still be installed.
+
+# 0.8.0 to 0.8.6 (checked against the Windows zips of 0.8.1, 0.8.3, 0.8.4, 0.8.5 and 0.8.6)
+rivooffice.exe
+rivooffice-updater.exe
+Resources/artborders/ECMA-NOTICE.txt
+Resources/artborders/OfficeOpenXML-WordprocessingMLArtBorders.zip
+Resources/Licenses/Carlito-OFL.txt
+Resources/Licenses/license.md
+
+# 0.8.7: the MCP server (GitHub issue #159), next to rivooffice.exe
+rivooffice-mcp.exe
+
+# 0.8.11: the Explorer thumbnail and preview handlers (K0106), in bin/ (K0112; never shipped beside rivooffice.exe)
+bin/rivo_office_shellext.dll

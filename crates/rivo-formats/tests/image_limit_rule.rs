@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) Praneeth Reddy
+//! image-limit L02 and L04 (`tasks/doc/test-design/image-limit-per-side.md`): the size limit of a picture is one function (`rivo_formats::image_limit`), judged per side with no
+//! product, and every file of the workspace that decodes a picture either asks it or is on the list of the roads that wait for the user's decision (section 9 of the design). A
+//! new caller that is on neither list fails this test.
+use std::path::{Path, PathBuf};
+
+fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            if !matches!(path.file_name().and_then(|n| n.to_str()), Some("tests" | "target" | "forks")) {
+                rust_files(&path, out);
+            }
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            out.push(path);
+        }
+    }
+}
+
+/// The code of a file before its test module, with line comments taken off.
+fn code_of(path: &Path) -> String {
+    let src = std::fs::read_to_string(path).unwrap();
+    let src = src.split("#[cfg(test)]").next().unwrap().split("#[cfg(all(test").next().unwrap().to_string();
+    src.lines().map(|l| l.split("//").next().unwrap_or("")).collect::<Vec<_>>().join("\n")
+}
+
+/// L02: the judgement compares the sides one by one; there is no area constant and no product in it.
+#[test]
+fn l02_the_limit_has_no_area() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let limit = code_of(&root.join("../rivo-ooxml/src/image_limit.rs"));
+    let within = limit.split("pub fn within").nth(1).unwrap().split("\n}").next().unwrap();
+    assert!(!within.contains('*'), "within() has no product: {within}");
+    assert!(within.contains("MAX_SIDE"));
+    let mut files = Vec::new();
+    rust_files(&root.join(".."), &mut files);
+    for f in &files {
+        let code = code_of(f);
+        assert!(!code.contains("MAX_IMAGE_PIXELS"), "{}: the area limit is gone", f.display());
+    }
+}
+
+/// The roads that decode a picture and do not ask `image_limit` yet: each waits for a decision of the user (design section 9) or for a layering decision (the crate cannot
+/// reach `rivo-formats`), with the reason.
+const WAITING: &[(&str, &str)] = &[
+    ("rivo-office-shell/src/linux_desktop.rs", "decodes the app's own PNG icon"),
+    ("rivo-office-shell/src/file_actions.rs", "puts the app's own exported page images together as a GIF, not an input"),
+    ("rivo-imgdiff/src/grid_main.rs", "a development tool for comparing images"),
+    ("rivo-imgdiff/src/sidebyside_main.rs", "a development tool"),
+    ("rivo-imgdiff/src/main.rs", "a development tool"),
+    ("rivo-imgdiff/examples/crop_compare.rs", "a development tool"),
+    ("rivo-imgdiff/examples/page_ink.rs", "a development tool"),
+    ("rivo-imgdiff/examples/side_by_side.rs", "a development tool"),
+    ("rivo-imgdiff/examples/inspect_crop.rs", "a development tool"),
+];
+
+/// L04: a file that calls a decoder either contains `image_limit` or is on `WAITING`, and `WAITING` holds no stale entries.
+#[test]
+fn l04_every_decoding_file_asks_the_one_limit_or_waits() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let mut files = Vec::new();
+    rust_files(&root, &mut files);
+    let decoders = [
+        "load_from_memory",
+        "image::open(",
+        "to_releasable_image_data",
+        "to_image_data",
+        "jpeg_decoder::Decoder",
+        "png::Decoder",
+        "zune_jpeg",
+        "GifDecoder",
+        "ImageReader",
+        ".decode()",
+    ];
+    let mut unknown = Vec::new();
+    let mut active_waiting = std::collections::BTreeSet::new();
+    for f in &files {
+        let rel = f.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+        if rel.ends_with("rivo-ooxml/src/image_limit.rs") || rel.ends_with("rivo-formats/src/image_limit.rs") {
+            continue;
+        }
+        let code = code_of(f);
+        if !decoders.iter().any(|d| code.contains(d)) {
+            continue;
+        }
+        if code.contains("image_limit") {
+            continue;
+        }
+        if WAITING.iter().any(|(p, _)| rel == *p) {
+            active_waiting.insert(rel);
+            continue;
+        }
+        unknown.push(rel);
+    }
+    let stale: Vec<&str> = WAITING.iter().map(|(p, _)| *p).filter(|p| !active_waiting.contains(*p)).collect();
+    assert!(unknown.is_empty(), "files that decode a picture without the one limit (ask `image_limit`, or add to WAITING with a reason): {unknown:?}");
+    assert!(stale.is_empty(), "stale WAITING entries that no longer decode without `image_limit` (remove them): {stale:?}");
+}

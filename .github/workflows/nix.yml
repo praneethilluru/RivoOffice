@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) Praneeth Reddy
+name: Nix (flake build and startup test)
+
+# By hand only, like the other workflows (gh workflow run nix.yml --ref main -f release_tag=v0.8.10).
+# It builds the flake (flake.nix, package.nix) and starts what it built, so a release is known to build
+# with Nix before the release is announced. Nothing is attached to the release.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag whose version the build uses (e.g. v0.8.10); empty builds the checked-out tree as it is'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  nix:
+    name: nix build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64-linux
+            runner: ubuntu-24.04
+          - arch: aarch64-linux
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository and submodules
+        timeout-minutes: 10
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: recursive
+
+      # Only GitHub's own actions are allowed in this repository: Nix comes from its official installer,
+      # a fixed version of it (the one the flake was tried with).
+      - name: Install Nix
+        timeout-minutes: 10
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSfL https://releases.nixos.org/nix/nix-2.36.0/install -o "$RUNNER_TEMP/install-nix"
+          sh "$RUNNER_TEMP/install-nix" --daemon --yes
+          sudo tee -a /etc/nix/nix.conf <<'CONF'
+          experimental-features = nix-command flakes
+          CONF
+          sudo systemctl restart nix-daemon
+          echo "/nix/var/nix/profiles/default/bin" >> "$GITHUB_PATH"
+
+      # The version is read from crates/build-version.txt, which a release's source carries. Tags made
+      # before it existed have an older one, so write it from the tag (v0.8.10 -> 0.8.10).
+      - name: Use the release tag's version
+        if: inputs.release_tag != ''
+        env:
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          v="${TAG#v}"
+          printf 'Windows\t%s\nmacOS\t%s\nwasm\t%s\nLinux\t%s\n' "$v" "$v" "$v" "$v" > crates/build-version.txt
+          git add -f crates/build-version.txt
+          cat crates/build-version.txt
+
+      - name: Flake check
+        timeout-minutes: 10
+        run: nix flake check --no-build
+
+      - name: Build
+        timeout-minutes: 120
+        run: nix build .#default -L --print-out-paths
+
+      # The program starts: the MCP server answers, a document becomes a PDF, and the window opens (a software
+      # Vulkan, lavapipe from the same nixpkgs as the build, and a 24-bit virtual display stand in for the GPU
+      # and the screen; Ubuntu's mesa-vulkan-drivers uses a relative `libvulkan_lvp.so` against system glibc
+      # that the Nix vulkan-loader cannot load, causing `Failed to create surface for any enabled backend: {}`).
+      - name: Start the built RivoOffice
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          pkg=$(readlink -f result)
+          bin="$pkg/bin/RivoOffice"
+          # Keep the shipped package clean: no software-rendering or Ubuntu-specific paths in the wrapper (K0244 R4).
+          if grep -Eq 'lvp_icd|LIBGL_ALWAYS_SOFTWARE|/usr/share/vulkan|VK_ICD_FILENAMES|VK_DRIVER_FILES' "$bin"; then
+            echo "unexpected software/host graphics setting in shipped wrapper: $bin" >&2
+            cat "$bin" >&2
+            exit 1
+          fi
+          test -f "$pkg/share/applications/rivooffice.desktop"
+          test -f "$pkg/share/icons/hicolor/256x256/apps/rivooffice.png"
+          test -f "$pkg/share/RivoOffice/artborders/OfficeOpenXML-WordprocessingMLArtBorders.zip"
+          test -f "$pkg/share/doc/RivoOffice/LICENSE"
+          out=$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' | timeout 60 "$bin" --mcp)
+          echo "$out"
+          echo "$out" | grep -q '"result"'
+          export RIVO_NO_SINGLE_INSTANCE=1
+          mkdir -p "$RUNNER_TEMP/out"
+          timeout 120 "$bin" --export pdf --out-dir "$RUNNER_TEMP/out" test/benchmark/securities-registration-statement.docx
+          ls -l "$RUNNER_TEMP/out"
+          test -s "$RUNNER_TEMP/out"/*.pdf
+          mesa=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa)
+          icd=$(ls "$mesa"/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          test -f "$icd"
+          egl=$(ls "$mesa"/share/glvnd/egl_vendor.d/*.json | tr '\n' ':' | sed 's/:$//')
+          export VK_DRIVER_FILES="$icd"
+          export VK_ICD_FILENAMES="$icd"
+          export VK_ADD_IMPLICIT_LAYER_PATH="$mesa/share/vulkan/implicit_layer.d"
+          export __EGL_VENDOR_LIBRARY_FILENAMES="$egl"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export VK_LOADER_DEBUG=error,warn
+          timeout 120 xvfb-run -a -s "-screen 0 1280x800x24" "$bin" --quit-after-first-frame test/benchmark/securities-registration-statement.docx
+          timeout 120 xvfb-run -a -s "-screen 0 1280x800x24" "$bin" --quit-after-first-frame

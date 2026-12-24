@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) Praneeth Reddy
+#
+# Flatpak manifest for RivoOffice.
+# Stages only the pre-built RivoOffice binary, icons, desktop/metainfo files,
+# ECMA-376 art borders data, and third-party license notices into /app.
+# No external shared libraries (.so) are bundled inside the Flatpak.
+id: com.praneeth.rivooffice
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: rivooffice
+
+finish-args:
+  # The network: the update check, the fonts' download, AI (a local server on 127.0.0.1 too) and IMAGE() run `curl` (GitHub issue #391).
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=host
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.portal.Documents
+  - --talk-name=org.freedesktop.portal.FileChooser
+  - --talk-name=org.freedesktop.portal.OpenURI
+
+modules:
+  - name: rivooffice
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 staged/bin/RivoOffice /app/bin/RivoOffice
+      - install -Dm644 staged/share/applications/com.praneeth.rivooffice.desktop /app/share/applications/com.praneeth.rivooffice.desktop
+      - install -Dm644 staged/share/metainfo/com.praneeth.rivooffice.metainfo.xml /app/share/metainfo/com.praneeth.rivooffice.metainfo.xml
+      - install -Dm644 staged/share/mime/packages/com.praneeth.rivooffice.xml /app/share/mime/packages/com.praneeth.rivooffice.xml
+      - |
+        for size in 16 24 32 48 256; do
+          install -Dm644 "staged/share/icons/hicolor/${size}x${size}/apps/com.praneeth.rivooffice.png" \
+            "/app/share/icons/hicolor/${size}x${size}/apps/com.praneeth.rivooffice.png"
+        done
+      - install -Dm644 staged/share/RivoOffice/artborders/OfficeOpenXML-WordprocessingMLArtBorders.zip /app/share/RivoOffice/artborders/OfficeOpenXML-WordprocessingMLArtBorders.zip
+      - install -Dm644 staged/share/RivoOffice/artborders/ECMA-NOTICE.txt /app/share/RivoOffice/artborders/ECMA-NOTICE.txt
+      - install -Dm644 staged/share/doc/RivoOffice/LICENSE /app/share/doc/RivoOffice/LICENSE
+      - install -Dm644 staged/share/doc/RivoOffice/LICENSE /app/share/doc/RivoOffice/LICENSE
+      - install -Dm644 staged/share/doc/RivoOffice/NOTICE /app/share/doc/RivoOffice/NOTICE
+      - install -Dm644 staged/share/doc/RivoOffice/third-party-licenses.md /app/share/doc/RivoOffice/third-party-licenses.md
+      - install -Dm644 staged/share/doc/RivoOffice/Carlito-OFL.txt /app/share/doc/RivoOffice/Carlito-OFL.txt
+    sources:
+      - type: dir
+        path: .

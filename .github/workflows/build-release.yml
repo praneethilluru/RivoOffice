@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Praneeth Reddy
+name: Build & Publish RivoOffice Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v1.0.0)'
+        required: false
+        default: 'v0.8.13'
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: RivoOffice
+  BIN_NAME: rivooffice
+  APP_ID: com.praneeth.rivooffice
+  CARGO_TERM_COLOR: always
+
+jobs:
+  compat-tests:
+    name: Pure-Rust Compatibility Engine Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Compile and test rivo-compat & shell command palette
+        run: |
+          mkdir -p target/compat-check
+          rustc --edition 2024 --crate-type lib --crate-name rivo_compat -D warnings crates/rivo-compat/src/lib.rs -o target/compat-check/librivo_compat.rlib
+          rustc --edition 2024 --test crates/rivo-compat/tests/compat_suite.rs --extern rivo_compat=target/compat-check/librivo_compat.rlib -D warnings -o target/compat-check/compat_suite
+          ./target/compat-check/compat_suite
+          rustc --edition 2024 --test crates/rivo-office-shell/src/command_palette.rs -D warnings -o target/compat-check/command_palette_tests
+          ./target/compat-check/command_palette_tests
+          rustc --edition 2024 --test crates/rivo-office-shell/src/rivo_tools.rs -D warnings -o target/compat-check/rivo_tools_tests
+          ./target/compat-check/rivo_tools_tests
+
+  windows:
+    name: Windows (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target: x86_64-pc-windows-msvc
+            runner: windows-latest
+          - arch: arm64
+            target: aarch64-pc-windows-msvc
+            runner: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build release binaries
+        run: |
+          cargo build --release --locked --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
+      - name: Package portable ZIP & SHA-256
+        shell: pwsh
+        run: |
+          $stage = "target/dist/RivoOffice-Windows-${{ matrix.arch }}"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/rivooffice.exe" "$stage/"
+          Copy-Item "target/${{ matrix.target }}/release/rivooffice-mcp.exe" "$stage/"
+          Copy-Item "build/icon.ico" "$stage/"
+          Copy-Item "LICENSE", "NOTICE", "README.md" "$stage/"
+          $zip = "target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip"
+          Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  RivoOffice-Windows-${{ matrix.arch }}.zip" | Set-Content "$zip.sha256"
+      - name: Build NSIS installer (when makensis is available)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          if (Get-Command makensis -ErrorAction SilentlyContinue) {
+            makensis /DARCH=${{ matrix.arch }} /DTARGET=${{ matrix.target }} packaging/windows/rivooffice.nsi
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RivoOffice-Windows-${{ matrix.arch }}
+          path: |
+            target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip
+            target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip.sha256
+            target/dist/RivoOffice-Setup-${{ matrix.arch }}.exe
+
+  linux:
+    name: Linux (x86_64 — AppImage / .deb / .rpm / .tar.gz)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libvulkan-dev libasound2-dev pkg-config squashfs-tools rpm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build release binaries
+        run: cargo build --release --locked -p rivo-office-app -p rivo-mcp -p rivo-appimage
+      - name: Package Linux artifacts (.deb, .rpm, .tar.gz)
+        run: |
+          bash packaging/linux/build-deb-rpm-tar.sh
+          cd target/dist && for f in *.deb *.rpm *.tar.gz; do [ -f "$f" ] && sha256sum "$f" > "$f.sha256" || true; done
+      - name: Package AppImage
+        continue-on-error: true
+        run: bash scripts/bundle-linux.sh --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RivoOffice-Linux-x86_64
+          path: |
+            target/dist/*.AppImage
+            target/dist/*.AppImage.sha256
+            target/dist/*.deb
+            target/dist/*.deb.sha256
+            target/dist/*.rpm
+            target/dist/*.rpm.sha256
+            target/dist/*.tar.gz
+            target/dist/*.tar.gz.sha256
+
+  macos:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            target: aarch64-apple-darwin
+            runner: macos-15
+          - arch: x64
+            target: x86_64-apple-darwin
+            runner: macos-13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build release binaries
+        run: cargo build --release --locked --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
+      - name: Package macOS .app, .dmg, .zip & SHA-256
+        run: |
+          bash packaging/macos/build-dmg.sh ${{ matrix.arch }} ${{ matrix.target }}
+          cd target/dist && for f in *.dmg *.zip; do [ -f "$f" ] && shasum -a 256 "$f" > "$f.sha256" || true; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RivoOffice-macOS-${{ matrix.arch }}
+          path: |
+            target/dist/RivoOffice-macOS-${{ matrix.arch }}.dmg
+            target/dist/RivoOffice-macOS-${{ matrix.arch }}.dmg.sha256
+            target/dist/RivoOffice-macOS-${{ matrix.arch }}.zip
+            target/dist/RivoOffice-macOS-${{ matrix.arch }}.zip.sha256
+
+  wasm:
+    name: WebAssembly (Browser Build)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build TypeScript host & Wasm bundle
+        continue-on-error: true
+        run: |
+          npm ci && npm run build:ts
+          bash scripts/build-web.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RivoOffice-Web-Wasm
+          path: |
+            www/dist/**
+            target/web/**
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [compat-tests, windows, linux, macos, wasm]
+    if: always() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Create & publish release with all platform builds
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
+          name: RivoOffice ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: false
+          files: |
+            release-artifacts/*
+            release-artifacts/**/*

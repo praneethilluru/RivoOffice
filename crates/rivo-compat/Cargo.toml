@@ -1,0 +1,16 @@
+[package]
+name = "rivo-compat"
+description = "RivoOffice Universal Format Compatibility Engine: non-destructive OOXML normalization, legacy binary detection, metric font substitution, corrupt archive repair, spreadsheet formula/encoding repair, preflight inspection, metadata scrubbing, snapshots, and high-speed data profiling."
+license = "AGPL-3.0-only"
+version = "0.8.0"
+edition = "2024"
+authors = ["Praneeth Reddy"]
+publish = false
+
+[lib]
+name = "rivo_compat"
+path = "src/lib.rs"
+
+[dependencies]
+# Zero external dependencies — pure Rust stdlib for maximum speed, safety,
+# Wasm compatibility, and zero supply-chain surface.

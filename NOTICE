@@ -1,0 +1,15 @@
+RivoOffice
+Copyright (c) Praneeth Reddy
+
+RivoOffice is an original Rust + GPU-accelerated office suite created by
+Praneeth Reddy (https://github.com/praneethilluru/RivoOffice).
+
+License
+-------
+See LICENSE for applicable license terms.
+
+Third-Party Components
+----------------------
+Third-party libraries and open-source fonts (including Carlito, IBM Plex Sans,
+and Noto Sans families under SIL OFL-1.1) remain subject to their respective
+licenses. See docs/ and crates/rivo-office-app/fonts/ for details.

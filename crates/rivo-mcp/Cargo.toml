@@ -1,0 +1,32 @@
+[package]
+name = "rivo-mcp"
+description = "The MCP server of RivoOffice (GitHub issue #159): JSON-RPC over stdio in front of rivo-doc-service. `RivoOffice --mcp`, and `rivooffice-mcp` for Windows (whose rivooffice.exe has no standard input and output)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rivooffice-mcp"
+path = "src/main.rs"
+
+[dependencies]
+rivo-compat.workspace = true
+rivo-doc-service.workspace = true
+serde_json = "1"
+# The HTTP transport (`--http <port>`, GitHub issue #231): a small blocking HTTP/1.1 server (MIT OR Apache-2.0; no TLS: it listens on 127.0.0.1 only and the Secure MCP Tunnel carries the HTTPS).
+tiny_http = { version = "0.12", default-features = false }
+
+# The link to the running RivoOffice (live_link.rs): a named pipe with an access list for the user alone (MIT OR Apache-2.0; already in the tree).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Threading"] }
+
+[dev-dependencies]
+rivo-ooxml.workspace = true
+rivo-doc-model.workspace = true
+rivo-formats.workspace = true
+rivo-odf.workspace = true
+
+# The tests of GitHub issue #350 (tests/issue350_undo_memory.rs): a Job Object's memory limit on the service's child process and its memory read (the same crate as above, more of its parts; tests only).
+[target.'cfg(windows)'.dev-dependencies]
+windows = { version = "0.61.3", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_ProcessStatus", "Win32_System_Threading"] }

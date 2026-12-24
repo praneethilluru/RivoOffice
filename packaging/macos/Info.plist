@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>RivoOffice</string>
+  <key>CFBundleDisplayName</key>
+  <string>RivoOffice</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.praneeth.rivooffice</string>
+  <key>CFBundleVersion</key>
+  <string>0.8.13</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.8.13</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleExecutable</key>
+  <string>rivooffice</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key><string>Word Document</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>CFBundleTypeExtensions</key>
+      <array><string>docx</string><string>doc</string><string>docm</string><string>dotx</string><string>rtf</string><string>odt</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Excel Workbook</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>CFBundleTypeExtensions</key>
+      <array><string>xlsx</string><string>xls</string><string>xlsm</string><string>xlsb</string><string>xltx</string><string>ods</string><string>csv</string><string>tsv</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>PowerPoint Presentation</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>CFBundleTypeExtensions</key>
+      <array><string>pptx</string><string>ppt</string><string>pptm</string><string>ppsx</string><string>potx</string><string>odp</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>PDF Document</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>CFBundleTypeExtensions</key>
+      <array><string>pdf</string></array>
+    </dict>
+  </array>
+</dict>
+</plist>

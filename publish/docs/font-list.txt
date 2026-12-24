@@ -1,0 +1,56 @@
+# RivoOffice: the fonts that セットアップ (Help > Setup) offers to download. JSON Lines: one font per line; lines that are empty or
+# begin with # are ignored. The app reads this file at
+# https://raw.githubusercontent.com/praneethilluru/RivoOffice/main/docs/font-list.txt
+# The font files are on GitHub Pages, one folder per font: fonts/<id>/<file>, with its licence file (and README) beside it.
+#
+# keys (name_en, file and url are required):
+#   id           the font's folder name (letters, digits, . _ -); default: the file name without its extension, lower case
+#   name_en      the family name in English
+#   name_ja      the name in Japanese (default: name_en)
+#   file         the font file's name (.ttf, .otf or .ttc)
+#   size         the file's size in bytes (the download is checked against it)
+#   url          the font file's address on Pages (https)
+#   license      the licence's name, shown in the table
+#   license_url  the address of the licence file on Pages (https); it is saved beside the font
+#   sha256       the file's SHA-256 in hex (optional; checked when given)
+#   kind         font (the default) or dictionary: the full edition of the variant dictionary (its file is variant-clusters.zst, kept in
+#                the app's resources/<id>/ folder, or the browser's IndexedDB; RIVO.FIELDMATCH uses it in place of the bundled basic edition)
+#   checked      false: the row is off until the user checks it, and it alone does not open the dialog at a start (default true)
+#   more_urls    the addresses of other files saved beside it (its notice and licences), separated by spaces
+#
+# IPAmj Mincho (IPA Font License v1.0, Ver.006.01, from https://moji.or.jp/): the font file as distributed, not changed, with its LICENSE
+# and README beside it. Add "size" (the file's bytes) and "sha256" of the file put on Pages when it is published.
+{"id":"IPAmjMincho","name_en":"IPAmj Mincho","name_ja":"IPAmj\u660e\u671d","file":"ipamjm.ttf","size":46676744,"sha256":"a3e84f495f3c388db7a1473bf1985c1c076d0c814100f10a027ca6853eb1e8cb","url":"https://praneethilluru.github.io/RivoOffice/fonts/IPAmjMincho/ipamjm.ttf","license":"IPA Font License v1.0","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/IPAmjMincho/LICENSE"}
+#
+# Add Character_GJMincho / 追加文字行政事務標準明朝 (Digital Agency, 2026-08-18; SIL OFL 1.1 chosen of its two licences, from
+# https://www.digital.go.jp/policies/local_governments/character-specification#mincho-font): acgjm.ttf as distributed, not changed,
+# with OFL.txt as LICENSE, Licence.txt and Readme.md beside it. Reserved Font Names: GJMincho, GJ明朝, 追加文字行政事務標準明朝.
+{"id":"ACGJMincho","name_en":"Add Character_GJMincho","name_ja":"\u8ffd\u52a0\u6587\u5b57\u884c\u653f\u4e8b\u52d9\u6a19\u6e96\u660e\u671d","file":"acgjm.ttf","size":5302608,"sha256":"8e660718fb4480a044f0848a83d718d16cd016b53ada4476e587f328ae39dd85","url":"https://praneethilluru.github.io/RivoOffice/fonts/ACGJMincho/acgjm.ttf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/ACGJMincho/LICENSE"}
+#
+# BIZ UDGothic / BIZ UDMincho (Morisawa Inc., SIL OFL 1.1; Version 1.051 / 1.06; from the repository Google Fonts builds them from,
+# https://github.com/googlefonts/morisawa-biz-ud-gothic and -mincho, fonts/ttf/*-Regular.ttf): the file as distributed, not changed, with
+# the repository's OFL.txt as LICENSE and its README beside it. The browser version's PDF takes these as the Japanese fonts when the
+# viewer's PC has none for a character (it fetches the one it needs by this list, id BIZUDGothic / BIZUDMincho); OFL lets the PDF embed a subset.
+{"id":"BIZUDGothic","name_en":"BIZ UDGothic","name_ja":"BIZ UDゴシック","file":"BIZUDGothic-Regular.ttf","size":4667380,"sha256":"7d2b48d84ef4e65c9f85bcf65fb1fb41c92b134be641fab6a7141d597c9a92b0","url":"https://praneethilluru.github.io/RivoOffice/fonts/BIZUDGothic/BIZUDGothic-Regular.ttf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/BIZUDGothic/LICENSE"}
+{"id":"BIZUDMincho","name_en":"BIZ UDMincho","name_ja":"BIZ UD明朝","file":"BIZUDMincho-Regular.ttf","size":6153932,"sha256":"468ee6d9b149ca144809e03841bf18740ecf014e055a00da6ecaf1aaf4165af2","url":"https://praneethilluru.github.io/RivoOffice/fonts/BIZUDMincho/BIZUDMincho-Regular.ttf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/BIZUDMincho/LICENSE"}
+#
+# Noto Sans CJK KR / Noto Serif CJK KR (Google and Adobe, SIL OFL 1.1; Version 2.004 / 2.003; from https://github.com/notofonts/noto-cjk, Sans/OTF/Korean/NotoSansCJKkr-Regular.otf and
+# Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf at commit f8d157532fbfaeda587e826d4cd5b21a49186f7c): the files as distributed, not changed, with the repository's LICENSE (the OFL) beside them.
+# K0136: a Korean face for a PC that has none (#297: a document that names Malgun Gothic, Batang... is drawn with the family downloaded here: `KOREAN_SANS_STAND_INS` / `KOREAN_SERIF_STAND_INS`).
+{"id":"NotoSansCJKkr","name_en":"Noto Sans CJK KR","name_ja":"Noto Sans CJK KR","file":"NotoSansCJKkr-Regular.otf","size":16433112,"sha256":"6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKkr/NotoSansCJKkr-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKkr/LICENSE"}
+{"id":"NotoSerifCJKkr","name_en":"Noto Serif CJK KR","name_ja":"Noto Serif CJK KR","file":"NotoSerifCJKkr-Regular.otf","size":24539640,"sha256":"77b4b741f864d27f15e90f275b17106dde90b2ad28f82bab72dc95805db5fb42","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKkr/NotoSerifCJKkr-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKkr/LICENSE"}
+#
+# Noto Sans CJK JP / SC / TC and Noto Serif CJK JP / SC / TC (Google and Adobe, SIL OFL 1.1; from https://github.com/notofonts/noto-cjk, Sans/OTF/<language>/ and Serif/OTF/<language>/
+# at commit f8d157532fbfaeda587e826d4cd5b21a49186f7c, as the KR ones): the files as distributed, not changed, with the repository's LICENSE (the OFL) beside them. GitHub issue #362: a PDF that draws
+# Japanese, Chinese or Korean in a font it does not embed, on a PC that has none (a Linux PC without Noto CJK), is drawn with these (the viewer's bar opens this list).
+{"id":"NotoSansCJKjp","name_en":"Noto Sans CJK JP","name_ja":"Noto Sans CJK JP","file":"NotoSansCJKjp-Regular.otf","size":16467736,"sha256":"68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKjp/NotoSansCJKjp-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKjp/LICENSE"}
+{"id":"NotoSerifCJKjp","name_en":"Noto Serif CJK JP","name_ja":"Noto Serif CJK JP","file":"NotoSerifCJKjp-Regular.otf","size":24573864,"sha256":"d9854c7a8ef170b5a7932558856fd64eb8de0b007cd823fed6f9f514ad2803d3","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKjp/NotoSerifCJKjp-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKjp/LICENSE"}
+{"id":"NotoSansCJKsc","name_en":"Noto Sans CJK SC","name_ja":"Noto Sans CJK SC","file":"NotoSansCJKsc-Regular.otf","size":16437364,"sha256":"2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKsc/NotoSansCJKsc-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKsc/LICENSE"}
+{"id":"NotoSerifCJKsc","name_en":"Noto Serif CJK SC","name_ja":"Noto Serif CJK SC","file":"NotoSerifCJKsc-Regular.otf","size":24543080,"sha256":"2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKsc/NotoSerifCJKsc-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKsc/LICENSE"}
+{"id":"NotoSansCJKtc","name_en":"Noto Sans CJK TC","name_ja":"Noto Sans CJK TC","file":"NotoSansCJKtc-Regular.otf","size":16435884,"sha256":"dce08bd4fd91aa8aa76ed8fea4b694c2dfb8550f67871e326843212ddbeb88b4","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKtc/NotoSansCJKtc-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSansCJKtc/LICENSE"}
+{"id":"NotoSerifCJKtc","name_en":"Noto Serif CJK TC","name_ja":"Noto Serif CJK TC","file":"NotoSerifCJKtc-Regular.otf","size":24541904,"sha256":"234301038e76e7c35c43113785024700c4e4fe7bdce1d1fbbc42fca7e6683798","url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKtc/NotoSerifCJKtc-Regular.otf","license":"SIL OFL 1.1","license_url":"https://praneethilluru.github.io/RivoOffice/fonts/NotoSerifCJKtc/LICENSE"}
+#
+# The full edition of the variant dictionary for RIVO.FIELDMATCH (GitHub issue #257; the user allowed it 2026-12-18): the basic edition with IPA's
+# "MJ 縮退マップ" (CC BY-SA 2.1 JP), from https://moji.sorane.dev/datasets/variant-clusters/ (dict20261129d/full), the files as distributed, not changed,
+# with its NOTICE.md (the attribution and the licence) and the LICENSE files of the other sources beside it. Off by default: only when the user checks it.
+{"id":"variant-clusters-full","kind":"dictionary","checked":false,"name_en":"Variant dictionary (full)","name_ja":"\u7570\u4f53\u5b57\u306e\u8f9e\u66f8\uff08\u5b8c\u5168\u7248\uff09","file":"variant-clusters.zst","size":170136,"sha256":"ee1db43868ee854988a63a50a16d7537337214b3c669f8f6a2f5c91cb7f5884e","url":"https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/variant-clusters.zst","license":"CC BY-SA 2.1 JP","license_url":"https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/NOTICE.md","more_urls":"https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/LICENSE-Mozc.txt https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/LICENSE-NIJL.txt https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/LICENSE-OpenCC.txt https://praneethilluru.github.io/RivoOffice/resources/variant-clusters-full/LICENSE-Unicode.txt"}

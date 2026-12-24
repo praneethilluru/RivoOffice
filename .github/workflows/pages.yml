@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 Praneeth Reddy
+name: Deploy RivoOffice Website (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site & brand assets
+        run: |
+          mkdir -p _site/assets
+          cp -r site/* _site/
+          cp assets/rivooffice-logo.svg assets/rivooffice-wordmark-dark.svg assets/rivooffice-wordmark-light.svg assets/rivooffice-mark-transparent.svg _site/assets/
+          cp build/icons/256x256.png _site/assets/icon-256.png
+          cp build/icons/512x512.png _site/assets/icon-512.png
+          cp www/favicon.svg _site/favicon.svg
+          cp www/favicon.png _site/favicon.png
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

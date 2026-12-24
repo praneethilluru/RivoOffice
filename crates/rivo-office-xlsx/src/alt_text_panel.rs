@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) Praneeth Reddy
+//! 代替テキスト (Alt Text): the selected shapes' title and description for accessibility (`cNvPr/@descr`, `@title`).
+
+use gpui_kit::component::input::InputState;
+use gpui_kit::component::v_flex;
+use gpui_kit::*;
+use crate::shell::palette::rgb;
+use rivo_doc_model::{AltText, Command, ShapeId, SlideId};
+
+use crate::shell::chrome::SidebarPanel;
+use crate::shell::editor::BaseEditor;
+use crate::ext::*;
+
+pub struct AltTextPanel {
+    pub title_field: Entity<InputState>,
+    pub desc_field: Entity<InputState>,
+    pub(crate) target: (SlideId, ShapeId),
+    pub(crate) initial: AltText,
+}
+
+#[rivo_office_macros::editor_ext(AltTextPanelExt)]
+impl BaseEditor {
+    /// 書式 > 代替テキスト…: open the Alt Text panel in the sidebar for the selected shape or chart.
+    pub fn open_sheet_alt_text_panel(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.commit_cell_edit(cx);
+        let slide = self.current_slide;
+        let Some(shape_id) = self.selected_sheet_shape() else {
+            self.status = Some(crate::shell::i18n::text("_xlsx.select-a-shape-or-chart").into());
+            return cx.notify();
+        };
+        let current_alt = self.slide().shape_alt_texts.get(&shape_id).cloned().unwrap_or_default();
+        let initial = current_alt.clone();
+        let title_field = cx.new(|cx| InputState::new(window, cx).default_value(current_alt.title));
+        let desc_field = cx.new(|cx| InputState::new(window, cx).default_value(current_alt.description));
+
+        let state = self.wb_mut();
+        state.close_settings();
+        state.sort_edit = None;
+        state.conditional_edit = None;
+        state.chart_edit = None;
+        state.panels.alt_text = Some(AltTextPanel {
+            title_field,
+            desc_field: desc_field.clone(),
+            target: (slide, shape_id),
+            initial,
+        });
+        self.sidebar_open = true;
+        desc_field.update(cx, |f, cx| f.focus(window, cx));
+        cx.notify();
+    }
+
+    /// Apply the entered title and description to the shape's alternative text.
+    pub fn apply_sheet_alt_text(&mut self, cx: &mut Context<Self>) {
+        let Some(panel) = self.wb().panels.alt_text.as_ref() else { return };
+        let (slide, shape) = panel.target;
+        let title = panel.title_field.read(cx).value().trim().to_string();
+        let description = panel.desc_field.read(cx).value().trim().to_string();
+        let new_alt = AltText { title, description };
+        if new_alt != panel.initial {
+            self.run_sheet(vec![Command::SetShapeAltText { slide, shape, alt_text: new_alt }], cx);
+        }
+    }
+
+
+    /// Render the Alt Text sidebar panel.
+    pub fn sheet_alt_text_panel(&mut self, cx: &mut Context<Self>) -> Option<SidebarPanel> {
+        let panel = self.wb().panels.alt_text.as_ref()?;
+        let t = crate::shell::i18n::text;
+        let title_field = panel.title_field.clone();
+        let desc_field = panel.desc_field.clone();
+
+        let body = v_flex()
+            .gap_3()
+            .p_3()
+            .p_0().child(
+                div()
+                    .text_sm()
+                    .text_color(rgb(0x5f6368))
+                    .child(t("xlsx.alt-text.hint")),
+            )
+            .child(crate::shell::chrome::text_field_row(t("xlsx.alt-text.title"), crate::shell::chrome::text_field(&title_field).full_width()))
+            .child(crate::shell::chrome::text_field_row(t("xlsx.alt-text.description"), crate::shell::chrome::text_field(&desc_field).full_width()))
+            ;
+        let panel_actions = crate::shell::chrome::action_bar()
+                    .action(
+                        crate::shell::chrome::ActionDefinition::new("alt-text-apply", "", crate::shell::chrome::ActionButtonKind::Primary)
+                            .label(t("xlsx.alt-text.apply"))
+                            .on_click(cx.listener(|this, _, window, cx| {
+                                this.apply_sheet_alt_text(cx);
+                                this.wb_mut().panels.alt_text = None;
+                                this.close_dialog(window, cx);
+                            })),
+                    )
+
+        .action(crate::shell::chrome::dialog_cancel_definition(cx));
+        Some(SidebarPanel::with_footer(t("xlsx.alt-text"), body.into_any_element(), panel_actions))
+    }
+}

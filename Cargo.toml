@@ -1,0 +1,65 @@
+[workspace]
+resolver = "3"
+members = ["crates/rivo-compat", "crates/rivo-calc", "crates/rivo-m-lang", "crates/rivo-office-base", "crates/rivo-office-macros", "crates/rivo-office-render", "crates/rivo-office-shell", "crates/rivo-office-docx", "crates/rivo-office-pptx", "crates/rivo-office-xlsx", "crates/rivo-doc-model", "crates/rivo-vc", "crates/rivo-ooxml", "crates/rivo-pixels", "crates/gpui-ios", "crates/gpui-android", "crates/j2k-rs", "crates/rivo-xps", "crates/rivo-xdw", "crates/rivo-xdw-read", "crates/rivo-vsdx", "crates/rivo-office-vsdx", "crates/rivo-ofd", "crates/rivo-office-pdf", "crates/rivo-pdf", "crates/rivo-emf", "crates/rivo-eot", "crates/rivo-imgdiff", "crates/rivo-formats", "crates/rivo-odf", "crates/rivo-jtd", "crates/rivo-office-updater", "crates/rivo-secret-store", "crates/rivo-appimage", "crates/rivo-quicklook", "crates/rivo-office-app", "crates/rivo-office-shellext", "tools/rivo-bench", "crates/rivo-doc-service", "crates/rivo-mcp", "tools/rivo-font-subsetter"]
+# The GPUI forks under forks/ are separate packages patched in below, not members.
+exclude = ["forks"]
+
+[workspace.package]
+edition = "2024"
+version = "0.8.0"
+publish = false
+
+[workspace.dependencies]
+rivo-compat = { path = "crates/rivo-compat" }
+rivo-calc = { path = "crates/rivo-calc" }
+rivo-m-lang = { path = "crates/rivo-m-lang" }
+rivo-office-base = { path = "crates/rivo-office-base" }
+rivo-office-macros = { path = "crates/rivo-office-macros" }
+rivo-office-render = { path = "crates/rivo-office-render" }
+rivo-office-shell = { path = "crates/rivo-office-shell" }
+rivo-office-docx = { path = "crates/rivo-office-docx" }
+rivo-office-xlsx = { path = "crates/rivo-office-xlsx" }
+rivo-office-pptx = { path = "crates/rivo-office-pptx" }
+rivo-doc-model = { path = "crates/rivo-doc-model" }
+rivo-formats = { path = "crates/rivo-formats" }
+rivo-odf = { path = "crates/rivo-odf" }
+rivo-jtd = { path = "crates/rivo-jtd" }
+rivo-doc-service = { path = "crates/rivo-doc-service" }
+rivo-mcp = { path = "crates/rivo-mcp" }
+rivo-ooxml = { path = "crates/rivo-ooxml" }
+rivo-pixels = { path = "crates/rivo-pixels" }
+j2k-rs = { path = "crates/j2k-rs" }
+rivo-ofd = { path = "crates/rivo-ofd" }
+rivo-xps = { path = "crates/rivo-xps" }
+rivo-xdw = { path = "crates/rivo-xdw" }
+rivo-vsdx = { path = "crates/rivo-vsdx" }
+rivo-emf = { path = "crates/rivo-emf" }
+rivo-eot = { path = "crates/rivo-eot" }
+rivo-secret-store = { path = "crates/rivo-secret-store" }
+# gpui-kit pins the exact gpui-pre snapshot it was built against.
+gpui-kit = "=0.6.6"
+
+# RivoOffice's forks of gpui-pre 0.3.6 (Apache-2.0): gpui-pre adds
+# Window::paint_glyph_transformed for rotated text and more; gpui-pre-macos and
+# gpui-pre-web fix text on macOS and in the browser (full-width Japanese
+# symbols); gpui-pre-linux and gpui-pre-wgpu (the text system and renderer
+# of Linux and the web) serve the Linux build. They are git submodules under forks/; see AGENTS.md.
+# The development setting of `--release` (opt-level 3 and Cargo's default LTO as always): incremental compilation on makes a
+# rebuild after a change about 40 percent faster (tasks/doc/reports/2026-11-09-mac-build-timing.md) and the binary is as fast
+# (tasks/doc/reports/2026-11-09-release-profile-speed.md). `lto = "off"` is faster to build too but makes the app slower (up to
+# 80 percent in the PDF export of the presentation), so LTO is left as it is. What is distributed is built by the bundle scripts with
+# CARGO_PROFILE_RELEASE_INCREMENTAL=false and CARGO_PROFILE_RELEASE_LTO=false (scripts/dist-profile.sh), which is how release was
+# before. Not a separate profile: it would double the target folder.
+[profile.release]
+incremental = true
+
+[patch.crates-io]
+gpui-component = { path = "forks/gpui-component" }
+gpui-base = { path = "forks/gpui-base" }
+gpui-pre = { path = "forks/gpui-pre" }
+gpui-pre-macos = { path = "forks/gpui-pre-macos" }
+gpui-pre-apple = { path = "forks/gpui-pre-apple" }
+gpui-pre-web = { path = "forks/gpui-pre-web" }
+gpui-pre-windows = { path = "forks/gpui-pre-windows" }
+gpui-pre-linux = { path = "forks/gpui-pre-linux" }
+gpui-pre-wgpu = { path = "forks/gpui-pre-wgpu" }

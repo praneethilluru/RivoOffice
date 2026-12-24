@@ -1,0 +1,22 @@
+[package]
+name = "rivo-imgdiff"
+description = "Finds where two PNGs differ and reports the regions as TSV, for rendering tests."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rivo-imgdiff"
+path = "src/main.rs"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[[bin]]
+name = "rivo-sidebyside"
+path = "src/sidebyside_main.rs"
+
+[[bin]]
+name = "rivo-grid-diff"
+path = "src/grid_main.rs"

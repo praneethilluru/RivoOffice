@@ -1,0 +1,35 @@
+# K0215 (design section 3): every production place that makes a segment row. file	count	labelled	screen	how it is opened
+rivo-office-docx/src/accessibility.rs	1	1	docx	read aloud: speed
+rivo-office-docx/src/borders_shading.rs	2	2	docx	borders and shading: apply to, setting (shared SegmentControlRow, Intrinsic, each with its label; K0223)
+rivo-office-docx/src/find.rs	1	1	docx	find and replace: direction
+rivo-office-docx/src/immersive_reader.rs	1	1	docx	immersive reader: column width
+rivo-office-docx/src/list_style_panel.rs	3	3	docx	define list style: level, alignment, after the number
+rivo-office-docx/src/merge_panel/workflow.rs	2	0	docx	mail merge: preview, steps
+rivo-office-docx/src/merge_panel/workflow/review.rs	1	0	docx	mail merge: recipients
+rivo-office-docx/src/page_setup.rs	1	1	docx	page setup: direction, gutter, orientation, multiple pages, vertical alignment, apply to, ruled-line colour
+rivo-office-docx/src/picture_panel.rs	4	4	docx	picture format: border, crop unit, saturation, soft edge
+rivo-office-docx/src/print_panel.rs	1	0	docx	print dialog: page subset, duplex (K0246)
+rivo-office-docx/src/style_new.rs	1	0	docx	new style: paragraph or character
+rivo-office-docx/src/tab_panel.rs	2	2	docx	tabs: alignment, leader
+rivo-office-pptx/src/animation_ui.rs	2	2	pptx	animation: direction, sequence
+rivo-office-pptx/src/links.rs	1	0	pptx	links: in place of tabs
+rivo-office-pptx/src/print_panel.rs	1	1	pptx	print: colour
+rivo-office-shell/src/ai/settings_page.rs	1	1	settings	AI: send
+rivo-office-shell/src/color_editor.rs	1	0	common	colour editor: HSB or RGB
+rivo-office-shell/src/crop_panel.rs	1	1	common	crop: unit
+rivo-office-shell/src/frame_panel.rs	1	1	common	frame
+rivo-office-shell/src/gradient_panel.rs	1	1	common	gradient: path shape
+rivo-office-shell/src/ink_panel.rs	1	1	common	ink: tool
+rivo-office-shell/src/math_editor.rs	1	0	common	equation: format
+rivo-office-shell/src/paragraph_panel.rs	1	0	common	paragraph: line spacing
+rivo-office-shell/src/size_panel.rs	1	0	common	slide size
+rivo-office-shell/src/symbols.rs	1	0	common	symbols: groups in place of tabs
+rivo-office-shell/src/toolbar_customize.rs	1	1	settings	customize toolbar: scene
+rivo-office-xlsx/src/analysis_panel.rs	1	1	xlsx	analysis: grouping
+rivo-office-xlsx/src/chart_edit.rs	8	8	xlsx	chart: legend, display unit x2, blank cells, radar style, of-pie kind, split series, axis type
+rivo-office-xlsx/src/chart_series.rs	6	5	xlsx	series: axis to edit, axes (unlabelled), two labelled segments, error bars direction and amount
+rivo-office-xlsx/src/forecast_sheet.rs	3	3	xlsx	forecast sheet: three rows
+rivo-office-xlsx/src/header_footer_edit.rs	1	1	xlsx	header and footer: pages
+rivo-office-xlsx/src/move_chart.rs	1	0	xlsx	move chart
+rivo-office-xlsx/src/print.rs	2	0	xlsx	print dialog (paper, margins, scale; K0245) and page setup (the label is the label_form row's, D7)
+rivo-office-xlsx/src/sparkline_dialog.rs	3	3	xlsx	sparklines: type, marker colours, line weight

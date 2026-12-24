@@ -1,0 +1,4 @@
+# K0215 (R10): every `.fit_items(` call. file	dropdown id	where the items come from	most items (<= 20)
+rivo-office-docx/src/page_setup.rs	page-setup-columns	PageColumns::MAX	12
+rivo-office-docx/src/page_setup.rs	page-setup-paper	PAPERS.len() + 1	8
+rivo-office-docx/src/print_panel.rs	docx-print-nup	NUP_CHOICES (6 items)	6

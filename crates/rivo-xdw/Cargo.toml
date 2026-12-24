@@ -1,0 +1,11 @@
+[package]
+name = "rivo-xdw"
+description = "Read-only DocuWorks page adapter for RivoOffice."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+rivo-xdw-read = { path = "../rivo-xdw-read" }
+rivo-pdf = { path = "../rivo-pdf" }

@@ -1,0 +1,33 @@
+[package]
+name = "rivo-office-pdf"
+description = "PDF viewer and editor front end for RivoOffice (GPUI rendering bridge over rivo-pdf)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rivo-pdf = { path = "../rivo-pdf", features = ["interpret"] }
+rivo-ofd.workspace = true
+rivo-xps.workspace = true
+rivo-vsdx.workspace = true
+rivo-office-base.workspace = true
+rivo-office-shell.workspace = true
+rivo-office-render.workspace = true
+ttf-parser = "0.25"
+rivo-office-docx.workspace = true
+rivo-doc-model.workspace = true
+rivo-formats.workspace = true
+gpui-kit.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+base64 = "0.22"
+rivo-xdw.workspace = true
+rivo-pixels.workspace = true
+
+[dev-dependencies]
+rivo-doc-service.workspace = true
+rivo-ooxml.workspace = true
+encoding_rs = "0.8"
+ttf-parser = "0.25"
+# T33 (#362): the 225 kanji listed by the test itself from Adobe's CMaps, as rivo-pdf reads them (the same version, not a second one).
+hayro-interpret = { version = "0.10", default-features = false, features = ["embed-cmaps"] }

@@ -1,0 +1,22 @@
+[package]
+name = "rivo-doc-service"
+description = "The headless document service of RivoOffice: opens, reads, edits and saves docx, xlsx and pptx files through tools (the catalog the MCP server and the assistant share). GitHub issue #159."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rivo-doc-model.workspace = true
+rivo-formats.workspace = true
+rivo-odf.workspace = true
+rivo-vsdx.workspace = true
+rivo-calc.workspace = true
+rivo-pdf = { path = "../rivo-pdf", features = ["interpret"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+js-sys = "0.3"
+
+[dev-dependencies]

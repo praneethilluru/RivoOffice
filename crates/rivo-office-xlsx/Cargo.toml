@@ -1,0 +1,45 @@
+[package]
+name = "rivo-office-xlsx"
+description = "The workbook screen (XLSX) of RivoOffice: the sheet's cells, charts, pivot tables and their editing, on the shared editor window (rivo-office-shell)."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rivo-calc.workspace = true
+rivo-office-base.workspace = true
+rivo-office-render.workspace = true
+rivo-office-shell.workspace = true
+# `#[editor_ext]`: the methods this crate writes for the editor become extension traits (tasks/doc/crate-split-plan.md, 10).
+rivo-office-macros.workspace = true
+rivo-doc-model.workspace = true
+rivo-formats.workspace = true
+rivo-odf.workspace = true
+gpui-kit.workspace = true
+log = "0.4"
+# The verifiable credentials pane (K0072): masanork's SD-JWT VC, mdoc and OpenID4VP code (native sealed keys and browser WebCrypto non-extractable keys).
+rivo-vc = { path = "../rivo-vc" }
+zeroize = "1"
+
+# The pictures the checks make and read (src/tests/): the same declaration as rivo-office-app's.
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg", "tiff"], optional = true }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+
+[features]
+# As rivo-office-shell's (the code that reads and writes pictures through the export's libraries; build.rs sets
+# `cfg(headless_export)` with it, and the page break lines are asked of the app's exporter with it).
+default = ["export"]
+export = ["rivo-office-shell/export", "rivo-office-render/export"]
+# The scenario tests (src/tests/) and the driver they run on (rivo-office-shell's `scenario.rs`); rivo-office-app's `scenarios` turns it on.
+scenarios = ["dep:image", "rivo-office-shell/scenarios", "rivo-office-base/scenarios", "rivo-office-render/scenarios"]
+# The browser version's test build (rivo-office-app's `web-test`): the probe calls of the formula bar and the sheet tabs, for the heights of the parts.
+web-test = ["rivo-office-shell/web-test"]
+
+[dev-dependencies]
+rivo-office-base = { workspace = true, features = ["test-user-data"] }

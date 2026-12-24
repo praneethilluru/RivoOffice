@@ -1,0 +1,21 @@
+[package]
+name = "rivo-office-vsdx"
+description = "The drawing (.vsdx) format of RivoOffice: the stencils, the placement and the starter templates of the diagram window (#292), then the format's editor."
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rivo-doc-model.workspace = true
+rivo-vsdx.workspace = true
+rivo-formats.workspace = true
+rivo-office-base.workspace = true
+rivo-office-shell.workspace = true
+gpui-kit.workspace = true
+
+[features]
+# The scenario tests' probes of the palette (where each stencil's tile, preview and name are); rivo-office-app's `scenarios` turns it on.
+scenarios = ["rivo-office-shell/scenarios"]
+# The browser version's test build (rivo-office-app's `web-test`): the same probes, for the browser test of the previews (#292 F16-30).
+web-test = ["rivo-office-shell/web-test"]

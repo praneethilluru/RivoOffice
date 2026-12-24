@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) Praneeth Reddy
+name: Build Linux Packages (AppImage & Flatpak)
+
+# By hand only (2026-10-30): run it before the release is published, so that what is attached is what was checked
+# (gh workflow run flatpak.yml --ref main -f release_tag=v0.8.5). A run started by publishing the release built the
+# packages again and attached them over the checked ones.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub release tag to upload the Linux packages to (e.g. v0.8.5)'
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  # Each step has a time limit: a step stuck (an apt-get that waited 34 minutes for 0.8.4) fails instead of hanging.
+  appimage:
+    name: AppImage (x86_64, glibc 2.31)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    container:
+      image: ubuntu:20.04
+      env:
+        DEBIAN_FRONTEND: noninteractive
+
+    steps:
+      - name: Install system build dependencies
+        timeout-minutes: 10
+        run: |
+          apt-get update
+          apt-get install -y \
+            ca-certificates \
+            curl \
+            git \
+            python3 \
+            build-essential \
+            pkg-config \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libxcb1-dev \
+            libxcb-render0-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev
+
+      - name: Checkout repository and submodules
+        timeout-minutes: 10
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      # Only GitHub's own actions are allowed in this repository: Rust comes from
+      # the official rustup installer, and the build is not cached.
+      - name: Install Rust toolchain
+        timeout-minutes: 10
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          # The toolchain that built the files, in the log (the build provenance names the workflow and the commit, not what it installed).
+          "$HOME/.cargo/bin/rustc" -Vv
+
+      # The build takes its version from crates/build-version.txt, which the release's
+      # source carries (version.txt on GitHub's main is pushed only after the release
+      # is out, the installed apps update from it). Tags made before build-version.txt
+      # existed have an older one, so write it from the tag (v0.8.5 -> 0.8.5).
+      - name: Use the release tag's version
+        if: inputs.release_tag != ''
+        env:
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          v="${TAG#v}"
+          printf 'Windows\t%s\nmacOS\t%s\nwasm\t%s\nLinux\t%s\n' "$v" "$v" "$v" "$v" > crates/build-version.txt
+          cat crates/build-version.txt
+
+      - name: Build AppImage
+        timeout-minutes: 60
+        run: scripts/bundle-linux.sh --release
+
+      - name: Upload AppImage artifact
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: RivoOffice-AppImage-x86_64
+          path: |
+            target/dist/RivoOffice-*-Linux.AppImage
+            target/dist/RivoOffice-*-Linux.AppImage.sha256
+
+  flatpak:
+    name: Flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository and submodules
+        timeout-minutes: 10
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install system build and Flatpak dependencies
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            pkg-config \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libxcb1-dev \
+            libxcb-render0-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            flatpak \
+            flatpak-builder
+
+      - name: Install Flathub runtime and SDK
+        timeout-minutes: 15
+        run: |
+          sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y --system flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          # The commits of the runtime and the SDK the bundle is built on, in the log.
+          flatpak info --system org.freedesktop.Platform//24.08
+          flatpak info --system org.freedesktop.Sdk//24.08
+
+      # Only GitHub's own actions are allowed in this repository: Rust comes from
+      # the official rustup installer, and the build is not cached.
+      - name: Install Rust toolchain
+        timeout-minutes: 10
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          # The toolchain that built the files, in the log (the build provenance names the workflow and the commit, not what it installed).
+          "$HOME/.cargo/bin/rustc" -Vv
+
+      # The build takes its version from crates/build-version.txt, which the release's
+      # source carries (version.txt on GitHub's main is pushed only after the release
+      # is out, the installed apps update from it). Tags made before build-version.txt
+      # existed have an older one, so write it from the tag (v0.8.5 -> 0.8.5).
+      - name: Use the release tag's version
+        if: inputs.release_tag != ''
+        env:
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          v="${TAG#v}"
+          printf 'Windows\t%s\nmacOS\t%s\nwasm\t%s\nLinux\t%s\n' "$v" "$v" "$v" "$v" > crates/build-version.txt
+          cat crates/build-version.txt
+
+      - name: Build Flatpak bundle
+        timeout-minutes: 60
+        run: scripts/bundle-flatpak.sh --release
+
+      - name: Upload Flatpak artifact
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: RivoOffice-Flatpak-${{ matrix.arch }}
+          path: |
+            target/dist/RivoOffice-*-Linux-${{ matrix.arch }}.flatpak
+            target/dist/RivoOffice-*-Linux-${{ matrix.arch }}.flatpak.sha256
+
+  # The build provenance (SLSA, GitHub issue #285): signed by GitHub's attestation service for the files the jobs above built, from a job of its
+  # own that only reads the artifacts (the build jobs have no right to sign). Whoever downloads a file checks it with
+  #   gh attestation verify <file> --repo praneethilluru/RivoOffice
+  # (the digest of the file, the repository, this workflow and the source commit are what it checks). A changed file, or a file attested by
+  # another repository, is refused.
+  attest:
+    name: Build provenance
+    needs: [appimage, flatpak]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download the built files
+        timeout-minutes: 10
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: built
+          pattern: RivoOffice-*
+          merge-multiple: true
+
+      - name: Attest the build provenance
+        timeout-minutes: 10
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: |
+            built/RivoOffice-*-Linux.AppImage
+            built/RivoOffice-*-Linux-*.flatpak
+
+      # The check a user does, here with the files as they were attested (and a changed copy, which must be refused).
+      - name: Verify the attestations, and refuse a changed file
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in built/RivoOffice-*-Linux.AppImage built/RivoOffice-*-Linux-*.flatpak; do
+            gh attestation verify "$f" --repo "$GITHUB_REPOSITORY"
+          done
+          f=$(ls built/RivoOffice-*-Linux.AppImage | head -1)
+          cp "$f" changed.AppImage
+          printf 'x' >> changed.AppImage
+          if gh attestation verify changed.AppImage --repo "$GITHUB_REPOSITORY"; then echo "a changed file was accepted" >&2; exit 1; fi
+          if gh attestation verify "$f" --repo praneethilluru/not-this-repository; then echo "another repository was accepted" >&2; exit 1; fi
+
+  # Release upload runs in its own job with only `contents: write` after attestation succeeds (no build code, no signing right).
+  attach:
+    name: Attach Linux packages to the release
+    needs: attest
+    if: inputs.release_tag != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download the built files
+        timeout-minutes: 10
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: built
+          pattern: RivoOffice-*
+          merge-multiple: true
+
+      - name: Attach Linux packages to GitHub Release
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" \
+            built/RivoOffice-*-Linux.AppImage \
+            built/RivoOffice-*-Linux.AppImage.sha256 \
+            built/RivoOffice-*-Linux-*.flatpak \
+            built/RivoOffice-*-Linux-*.flatpak.sha256 \
+            --clobber
