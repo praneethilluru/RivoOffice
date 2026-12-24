@@ -1,9 +1,43 @@
-// RivoOffice — Minimalist interactions & 100%-local browser file inspector
+// RivoOffice — Apple Keynote-grade smooth interactions & 100%-local browser inspector
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Calm scroll reveal
+  // 1. Scroll Progress Hairline & Frosted Nav Shadow
+  const nav = $('#global-nav');
+  const prog = $('#scroll-progress');
+  const markTilt = $('#mark-tilt');
+  const onScroll = () => {
+    const sy = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (prog) prog.style.width = `${Math.min(100, (sy / max) * 100).toFixed(2)}%`;
+    if (nav) nav.classList.toggle('scrolled', sy > 12);
+    if (markTilt && !reduced) {
+      const clamped = Math.min(sy, 650);
+      markTilt.style.translate = `0 ${Math.round(clamped * 0.09)}px`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 2. Smooth 3D Mouse Tilt on Hero Emblem
+  const stage = $('#hero-stage');
+  if (stage && markTilt && !reduced) {
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -16;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      markTilt.style.animation = 'none';
+      markTilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => {
+      markTilt.style.transform = '';
+      markTilt.style.animation = '';
+    });
+  }
+
+  // 3. Staggered Scroll Reveals & Animated Counters
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -11,30 +45,105 @@
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
-  $$('.fade-up').forEach((el) => io.observe(el));
+  }, { threshold: 0.14 });
+  $$('.reveal').forEach((el) => io.observe(el));
 
-  // Subtle hero mark scroll scale
-  const mark = $('#hero-mark');
-  if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', () => {
-      const y = Math.min(window.scrollY, 600);
-      const scale = 1 - y * 0.00025;
-      mark.style.transform = `translateY(${y * 0.08}px) scale(${scale.toFixed(4)})`;
-    }, { passive: true });
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = Number(el.dataset.target || 0);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1150;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      countIo.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  $$('.counter').forEach((el) => countIo.observe(el));
+
+  // 4. Sliding macOS/iOS-style Segmented Control Thumb Helper
+  function initSegmented(trackId, onSelect) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    const thumb = track.querySelector('.seg-thumb');
+    const btns = Array.from(track.querySelectorAll('.seg-btn'));
+    const place = (btn) => {
+      if (!thumb || !btn) return;
+      thumb.style.width = `${btn.offsetWidth}px`;
+      thumb.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+    };
+    requestAnimationFrame(() => place(track.querySelector('.seg-btn.active') || btns[0]));
+    window.addEventListener('resize', () => place(track.querySelector('.seg-btn.active')));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        place(btn);
+        onSelect(btn);
+      });
+    });
   }
 
-  // Copy MCP config
+  // Interactive Before/After Compatibility Showcase
+  const COMPAT = {
+    mode: {
+      bTitle: 'compatibilityMode = 12',
+      bDesc: 'Deprecated Word 2003/2007 namespaces, legacy line-spacing quirks, and shifted tables.',
+      aTitle: 'ECMA-376 Mode 15+',
+      aDesc: 'Upgraded namespaces, clean modern layout, original file preserved untouched.',
+    },
+    ole2: {
+      bTitle: 'contract.docx (OLE2 Binary)',
+      bDesc: 'A legacy Word 97–2003 binary renamed to .docx — fails to open in standard editors.',
+      aTitle: 'Detected & Extracted',
+      aDesc: 'Magic-byte inspection catches the mismatch and routes cleanly for non-destructive conversion.',
+    },
+    xml: {
+      bTitle: 'Truncated XML & Bad .rels',
+      bDesc: 'Illegal control chars, unclosed tags, orphaned targets, or stale read-only soft locks.',
+      aTitle: 'Repaired & Unlocked',
+      aDesc: 'Stack-balanced XML, sanitized [Content_Types].xml, pruned relationships, ZIP-bomb safe.',
+    },
+    csv: {
+      bTitle: 'Shift-JIS / Semicolon CSV',
+      bDesc: 'Garbled characters and broken numeric columns from European decimal commas (4,50).',
+      aTitle: 'Normalized UTF-8 CSV',
+      aDesc: 'Auto-detected encoding, unified delimiters, dot decimals, and instant duplicate removal.',
+    },
+  };
+
+  initSegmented('compat-tabs', (btn) => {
+    const data = COMPAT[btn.dataset.compat];
+    const grid = $('#compare-grid');
+    if (!data || !grid) return;
+    grid.classList.add('swap');
+    setTimeout(() => {
+      $('#cmp-before-title').textContent = data.bTitle;
+      $('#cmp-before-desc').textContent = data.bDesc;
+      $('#cmp-after-title').textContent = data.aTitle;
+      $('#cmp-after-desc').textContent = data.aDesc;
+      grid.classList.remove('swap');
+    }, 180);
+  });
+
+  // 5. Copy MCP JSON
   const copyBtn = $('#copy-mcp');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
       await navigator.clipboard.writeText('{ "mcpServers": { "rivooffice": { "command": "rivooffice", "args": ["--mcp"] } } }');
-      copyBtn.textContent = 'Copied';
+      copyBtn.textContent = 'Copied ✓';
       setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
     });
   }
 
-  // Local compatibility inspector (zero upload)
+  // 6. Local Zero-Upload Browser File Inspector
   const SAMPLES = {
     docx: {
       name: 'securities-report.docx',
@@ -88,18 +197,14 @@
     b.textContent = label;
     b.className = `status ${cls}`;
     $('#diag-rows').innerHTML = rows
-      .map(([k, v]) => `<div class="result-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+      .map(([k, v], i) => `<div class="result-row" style="animation-delay:${i * 45}ms"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
       .join('');
   }
 
   render(SAMPLES.docx.name, SAMPLES.docx.status, SAMPLES.docx.rows);
-  $$('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      $$('.seg-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const s = SAMPLES[btn.dataset.sample];
-      if (s) render(s.name, s.status, s.rows);
-    });
+  initSegmented('inspector-tabs', (btn) => {
+    const s = SAMPLES[btn.dataset.sample];
+    if (s) render(s.name, s.status, s.rows);
   });
 
   const OLE2 = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
