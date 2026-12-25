@@ -204,4 +204,3 @@ jobs:
           fail_on_unmatched_files: false
           files: |
             release-artifacts/*
-            release-artifacts/**/*
