@@ -478,6 +478,16 @@ pub struct BaseEditor {
     /// The narrow start view's (K0133 item 1): whether 協力のお願い is open, the animation of its height (started at, from), the height its text has whole and the height it shows now.
     /// The row of 新規作成 that scrolls sideways, and the whole view that scrolls up and down.
     pub start_new_scroll: ScrollHandle,
+    /// Active backstage tab in the Start View (0 = Home, 1 = New, 2 = Open, 3 = Tools).
+    pub start_tab: u8,
+    /// Active recent-files format filter in the Start View (0 = All, 1 = Docs, 2 = Sheets, 3 = Slides, 4 = Diagrams).
+    pub start_recent_filter: u8,
+    /// Active template category filter in the Start View New gallery (0 = All, 1 = Docs, 2 = Sheets, 3 = Slides).
+    pub start_template_filter: u8,
+    /// Active command category filter in the Start View Tools hub (0 = All).
+    pub start_tool_category: u8,
+    /// Scroll handle for the Start View main content workspace.
+    pub start_content_scroll: ScrollHandle,
     /// Where the title row's middle part begins and where its buttons right of it begin, as this window last drew them (K0133 item 18: the room the file name has).
     pub title_name_geometry: std::rc::Rc<std::cell::Cell<(f32, f32)>>,
     /// Last frame's `narrow_layout::is_narrow(window)` (`< 720px`) for seamless title-bar mode switches (`K0269` D7 / T14).
@@ -1545,6 +1555,11 @@ impl BaseEditor {
             #[cfg(not(target_family = "wasm"))]
             recent_scroll: ScrollHandle::new(),
             start_new_scroll: ScrollHandle::new(),
+            start_tab: 0,
+            start_recent_filter: 0,
+            start_template_filter: 0,
+            start_tool_category: 0,
+            start_content_scroll: ScrollHandle::new(),
             title_name_geometry: Default::default(),
             last_narrow_title: None,
             title_file_name_bounds: Default::default(),
@@ -6538,6 +6553,11 @@ impl BaseEditor {
                 #[cfg(not(target_family = "wasm"))]
                 recent_scroll: _,
                 start_new_scroll: _,
+                start_tab: _,
+                start_recent_filter: _,
+                start_template_filter: _,
+                start_tool_category: _,
+                start_content_scroll: _,
                 title_name_geometry: _,
                 last_narrow_title: _,
                 title_file_name_bounds: _,

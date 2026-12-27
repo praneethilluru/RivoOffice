@@ -1662,7 +1662,7 @@ pub(crate) fn brand_logo(id:&'static str,height:f32,full_width:bool)->Stateful<D
 /// an SVG picture at twice its own size and scales that to the element, and
 /// scaled down from its 600×133 it came out jagged.
 pub(crate) const LOGO_HEIGHT: f32 = 22.0;
-pub const LOGO_ASPECT: f32 = 600.0 / 133.0;
+pub const LOGO_ASPECT: f32 = 1.0;
 
 pub(crate) fn app_logo() -> std::sync::Arc<Image> { app_logo_for_height(LOGO_HEIGHT) }
 /// Size the SVG raster source to its use, so a large start logo stays sharp.
@@ -1672,8 +1672,8 @@ pub(crate) fn app_logo_for_height(height:f32)->std::sync::Arc<Image>{
     let height=height.ceil().max(1.)as u32;let dark=crate::palette::is_dark();
     let mut cache=CACHE.get_or_init(Default::default).lock().unwrap();
     cache.entry((height,dark)).or_insert_with(||{
-        let mut svg=include_str!("../logo/rivooffice_logo.svg").replacen("width=\"99.25\" height=\"22\"",&format!("width=\"{}\" height=\"{height}\"",height as f32*LOGO_ASPECT),1);
-        if dark {svg=svg.replace("rgb(0,40,76)","rgb(232,238,246)").replace("rgb(0,40,77)","rgb(232,238,246)");}
+        let svg=include_str!("../logo/rivooffice_logo.svg")
+            .replacen("width=\"512\" height=\"512\"",&format!("width=\"{height}\" height=\"{height}\""),1);
         std::sync::Arc::new(Image::from_bytes(ImageFormat::Svg,svg.into_bytes()))
     }).clone()
 }
@@ -2231,10 +2231,20 @@ impl BaseEditor {
         let pr = if controls.is_some() { px(0.) } else { px(12.) };
         let row = h_flex().h(px(title_row_height())).flex_shrink_0().pl(px(TITLE_ROW_PADDING_LEFT)).pr(pr).gap(px(8.)).items_center().bg(rgb(APP_BG)).text_color(rgb(TEXT));
         if !self.has_document {
-            // The start view: the app's logo (開く and 新規作成 are in the view).
+            // The start view: crisp brand caption in the drag area, working About button, window controls.
+            let about_handler: Handler = Rc::new(|this: &mut BaseEditor, _, cx| this.show_about(cx));
             return row
-                .child(apply_title_drag(div().flex_1().h_full(), window))
-                .child(title_button("help", "help", "_shell.help", None, &editor))
+                .child(apply_title_drag(
+                    h_flex()
+                        .flex_1()
+                        .h_full()
+                        .items_center()
+                        .gap(px(8.))
+                        .child(div().text_size(px(12.)).font_weight(FontWeight::MEDIUM).text_color(rgb(TEXT_SECONDARY)).child("RivoOffice"))
+                        .child(div().text_size(px(11.)).text_color(rgb(TEXT_SECONDARY)).opacity(0.65).child("Modern Office Suite")),
+                    window,
+                ))
+                .child(title_button("help", "help", "_shell.help", Some(about_handler), &editor))
                 .children(self.embed_buttons(&editor))
                 .children(controls)
                 .into_any_element();
