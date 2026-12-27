@@ -2118,6 +2118,7 @@ impl BaseEditor {
             .child(top)
             .child(
                 div()
+                    .id("start-narrow-scroll")
                     .flex_1()
                     .min_h_0()
                     .w_full()
