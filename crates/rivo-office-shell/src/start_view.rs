@@ -29,12 +29,14 @@ fn c(hex: u32) -> Hsla {
 }
 
 /// Public layout constants kept compatible with `app.rs` and `editor.rs`.
-pub const COLUMN_PADDING: f32 = 28.0;
+pub const COLUMN_PADDING: f32 = 24.0;
 pub(crate) const NARROW_WIDTH: f32 = 720.0;
 pub const START_WINDOW_WIDTH: f32 = 1160.0;
 pub const START_WINDOW_HEIGHT: f32 = 760.0;
 
-const SIDEBAR_WIDTH: f32 = 224.0;
+const SIDEBAR_WIDTH: f32 = 208.0;
+#[cfg(not(target_family = "wasm"))]
+const PINNED_KEY: &str = "start.pinned-files";
 #[cfg(not(target_family = "wasm"))]
 const RECENT_ROW_HEIGHT: f32 = 52.0;
 const NARROW_TOP: f32 = 14.0;
@@ -916,7 +918,7 @@ impl BaseEditor {
         let card = v_flex()
             .id(id.clone())
             .flex_1()
-            .min_w(px(172.))
+            .min_w(px(148.))
             .p(px(12.))
             .gap(px(10.))
             .rounded(px(12.))
@@ -1002,7 +1004,7 @@ impl BaseEditor {
         v_flex()
             .id(id)
             .flex_1()
-            .min_w(px(178.))
+            .min_w(px(148.))
             .p(px(12.))
             .gap(px(9.))
             .rounded(px(12.))
@@ -1106,7 +1108,7 @@ impl BaseEditor {
         };
 
         v_flex()
-            .w(px(276.))
+            .w(px(248.))
             .flex_none()
             .gap(px(14.))
             .child(
@@ -1267,7 +1269,7 @@ impl BaseEditor {
                 row = row.child(self.render_template_card(tpl, st, cx));
             }
             for _ in chunk.len()..3 {
-                row = row.child(div().flex_1().min_w(px(178.)));
+                row = row.child(div().flex_1().min_w(px(148.)));
             }
             rows.push(row);
         }
@@ -1683,6 +1685,8 @@ impl BaseEditor {
                         h_flex()
                             .justify_between()
                             .items_center()
+                            .flex_wrap()
+                            .gap(px(8.))
                             .child(
                                 h_flex()
                                     .gap(px(8.))
@@ -1691,17 +1695,52 @@ impl BaseEditor {
                                     .child(div().text_size(px(13.5)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).child("Built-in MCP Server")),
                             )
                             .child(
-                                div()
-                                    .px(px(8.))
-                                    .py(px(3.))
-                                    .rounded(px(5.))
-                                    .bg(c(st.card_subtle))
-                                    .border_1()
-                                    .border_color(c(st.border))
-                                    .text_size(px(11.))
-                                    .font_weight(FontWeight::MEDIUM)
-                                    .text_color(c(st.accent))
-                                    .child("rivooffice --mcp"),
+                                h_flex()
+                                    .gap(px(6.))
+                                    .items_center()
+                                    .child(
+                                        h_flex()
+                                            .id("tool-copy-mcp-cli")
+                                            .px(px(9.))
+                                            .py(px(4.))
+                                            .gap(px(5.))
+                                            .items_center()
+                                            .rounded(px(6.))
+                                            .bg(c(st.card_subtle))
+                                            .border_1()
+                                            .border_color(c(st.border))
+                                            .cursor_pointer()
+                                            .hover(move |s| s.bg(c(st.card_hover)).border_color(ca(st.accent, 0.45)))
+                                            .child(Icon::new(Material("content_copy")).size(px(13.)).text_color(c(st.accent)))
+                                            .child(div().text_size(px(11.)).font_weight(FontWeight::MEDIUM).text_color(c(st.accent)).child("rivooffice --mcp"))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                cx.write_to_clipboard(ClipboardItem::new_string("rivooffice --mcp".to_string()));
+                                                this.status = Some("Copied `rivooffice --mcp` to clipboard.".into());
+                                                cx.notify();
+                                            })),
+                                    )
+                                    .child(
+                                        h_flex()
+                                            .id("tool-copy-mcp-json")
+                                            .px(px(9.))
+                                            .py(px(4.))
+                                            .gap(px(5.))
+                                            .items_center()
+                                            .rounded(px(6.))
+                                            .bg(st.accent_soft)
+                                            .border_1()
+                                            .border_color(ca(st.accent, 0.35))
+                                            .cursor_pointer()
+                                            .hover(move |s| s.border_color(c(st.accent)))
+                                            .child(Icon::new(Material("content_copy")).size(px(13.)).text_color(c(st.accent)))
+                                            .child(div().text_size(px(11.)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.accent)).child("Copy Config JSON"))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                let cfg = "{\n  \"mcpServers\": {\n    \"rivooffice\": {\n      \"command\": \"rivooffice\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}";
+                                                cx.write_to_clipboard(ClipboardItem::new_string(cfg.to_string()));
+                                                this.status = Some("Copied MCP client JSON configuration to clipboard.".into());
+                                                cx.notify();
+                                            })),
+                                    ),
                             ),
                     )
                     .child(
@@ -1725,13 +1764,208 @@ impl BaseEditor {
                             })),
                     ),
             )
+            .child(self.render_tools_extras(st))
     }
 
-    /// Recent Files card with live format filter pills, colored badges, and an inviting empty state.
+    /// Extra Studio cards inside Tools & Repair: Cross-OS Metric Font Substitution map,
+    /// Keyboard Shortcuts cheat sheet, and Environment Diagnostics.
+    fn render_tools_extras(&self, st: StartTheme) -> Div {
+        let is_mac = cfg!(target_os = "macos");
+        let mod_key = if is_mac { "⌘" } else { "Ctrl+" };
+        let font_pairs = [
+            ("Calibri", "Carlito", "Word / Excel default sans"),
+            ("Cambria", "Caladea", "Word heading & body serif"),
+            ("Arial", "Liberation Sans", "Cross-platform neo-grotesque"),
+            ("Times New Roman", "Liberation Serif", "Academic & legal serif"),
+            ("Courier New", "Liberation Mono", "Fixed-width monospace"),
+            ("Segoe UI", "Inter / Noto Sans", "Modern UI fallback"),
+        ];
+        let shortcuts = [
+            (format!("{mod_key}D"), "New blank document"),
+            (format!("{mod_key}E"), "New blank spreadsheet"),
+            (format!("{mod_key}P"), "New presentation (Start) / Print (Doc)"),
+            (format!("{mod_key}O"), "Open file locally"),
+            (format!("{mod_key}K"), "Open Command Palette"),
+            (format!("{mod_key}Shift+R"), "Rivo Repair & Normalize"),
+            (format!("{mod_key}Shift+P"), "Send-Safe Preflight Check"),
+            (format!("{mod_key}S"), "Atomic safe save"),
+        ];
+        let os_label = std::env::consts::OS;
+        let arch_label = std::env::consts::ARCH;
+        let theme_label = match current_variant() {
+            ThemeVariant::Light => "Swiss Light",
+            ThemeVariant::Dark => "Obsidian Dark",
+            ThemeVariant::Graphite => "Graphite Studio",
+        };
+
+        v_flex()
+            .w_full()
+            .gap(px(16.))
+            .child(
+                h_flex()
+                    .w_full()
+                    .gap(px(14.))
+                    .items_start()
+                    .flex_wrap()
+                    .child(
+                        v_flex()
+                            .flex_1()
+                            .min_w(px(280.))
+                            .p(px(16.))
+                            .gap(px(10.))
+                            .rounded(px(12.))
+                            .border_1()
+                            .border_color(c(st.border))
+                            .bg(c(st.card))
+                            .child(
+                                h_flex()
+                                    .gap(px(8.))
+                                    .items_center()
+                                    .child(Icon::new(Material("swap_horiz")).size(px(18.)).text_color(c(st.accent)))
+                                    .child(div().text_size(px(13.5)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).child("Cross-OS Metric Font Map")),
+                            )
+                            .child(
+                                v_flex()
+                                    .w_full()
+                                    .gap(px(6.))
+                                    .children(font_pairs.iter().map(|(from, to, note)| {
+                                        h_flex()
+                                            .w_full()
+                                            .gap(px(8.))
+                                            .items_center()
+                                            .justify_between()
+                                            .child(
+                                                h_flex()
+                                                    .gap(px(6.))
+                                                    .items_center()
+                                                    .child(div().text_size(px(11.5)).font_weight(FontWeight::MEDIUM).text_color(c(st.text)).child(*from))
+                                                    .child(div().text_size(px(11.)).text_color(c(st.muted)).child("→"))
+                                                    .child(
+                                                        div()
+                                                            .px(px(6.))
+                                                            .py(px(1.5))
+                                                            .rounded(px(4.))
+                                                            .bg(st.accent_soft)
+                                                            .text_size(px(10.5))
+                                                            .font_weight(FontWeight::SEMIBOLD)
+                                                            .text_color(c(st.accent))
+                                                            .child(*to),
+                                                    ),
+                                            )
+                                            .child(div().text_size(px(10.5)).text_color(c(st.muted)).truncate().child(*note))
+                                    })),
+                            ),
+                    )
+                    .child(
+                        v_flex()
+                            .flex_1()
+                            .min_w(px(260.))
+                            .p(px(16.))
+                            .gap(px(10.))
+                            .rounded(px(12.))
+                            .border_1()
+                            .border_color(c(st.border))
+                            .bg(c(st.card))
+                            .child(
+                                h_flex()
+                                    .gap(px(8.))
+                                    .items_center()
+                                    .child(Icon::new(Material("keyboard")).size(px(18.)).text_color(c(st.accent)))
+                                    .child(div().text_size(px(13.5)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).child("Keyboard Shortcuts")),
+                            )
+                            .child(
+                                v_flex()
+                                    .w_full()
+                                    .gap(px(6.))
+                                    .children(shortcuts.into_iter().map(|(k, desc)| {
+                                        h_flex()
+                                            .w_full()
+                                            .justify_between()
+                                            .items_center()
+                                            .gap(px(10.))
+                                            .child(div().text_size(px(11.5)).text_color(c(st.muted)).truncate().child(desc))
+                                            .child(
+                                                div()
+                                                    .flex_none()
+                                                    .px(px(6.))
+                                                    .py(px(2.))
+                                                    .rounded(px(4.))
+                                                    .bg(c(st.card_subtle))
+                                                    .border_1()
+                                                    .border_color(c(st.border))
+                                                    .text_size(px(10.5))
+                                                    .font_weight(FontWeight::SEMIBOLD)
+                                                    .text_color(c(st.text))
+                                                    .child(k),
+                                            )
+                                    })),
+                            ),
+                    ),
+            )
+            .child(
+                h_flex()
+                    .w_full()
+                    .px(px(16.))
+                    .py(px(12.))
+                    .gap(px(16.))
+                    .flex_wrap()
+                    .justify_between()
+                    .items_center()
+                    .rounded(px(10.))
+                    .border_1()
+                    .border_color(c(st.border))
+                    .bg(c(st.card_subtle))
+                    .child(
+                        h_flex()
+                            .gap(px(8.))
+                            .items_center()
+                            .child(Icon::new(Material("check_circle")).size(px(15.)).text_color(c(st.accent)))
+                            .child(
+                                div()
+                                    .text_size(px(11.5))
+                                    .text_color(c(st.muted))
+                                    .child(format!("RivoOffice v{} · {os_label}/{arch_label} · Theme: {theme_label} · Local-only processing", env!("RIVO_VERSION"))),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .text_size(px(10.5))
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_color(c(st.accent))
+                            .child("GPL-3.0 · Zero Telemetry"),
+                    ),
+            )
+    }
+
+    /// Recent Files card with live format filter pills, pinned files, clear history, and an inviting empty state.
+    #[cfg(not(target_family = "wasm"))]
+    fn pinned_paths() -> std::collections::HashSet<String> {
+        crate::settings::get(PINNED_KEY)
+            .unwrap_or_default()
+            .lines()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+            .collect()
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    fn toggle_pin(path: &std::path::Path) {
+        let mut pinned = Self::pinned_paths();
+        let key = path.to_string_lossy().into_owned();
+        if !pinned.remove(&key) {
+            pinned.insert(key);
+        }
+        let mut sorted: Vec<String> = pinned.into_iter().collect();
+        sorted.sort();
+        crate::settings::set(PINNED_KEY, &sorted.join("\n"));
+    }
+
     #[cfg(not(target_family = "wasm"))]
     fn render_recent_card(&self, st: StartTheme, compact_height: bool, cx: &mut Context<Self>) -> Div {
         self.check_recent_exists(cx);
         let filter = self.start_recent_filter;
+        let pinned = Self::pinned_paths();
         let make_filter = |id: &'static str, label: &'static str, idx: u8, cx: &mut Context<Self>| {
             filter_pill(id, label, filter == idx, st).on_click(cx.listener(move |this, _, _, cx| {
                 this.start_recent_filter = idx;
@@ -1740,17 +1974,24 @@ impl BaseEditor {
             }))
         };
 
-        let filtered: Vec<(usize, &std::path::PathBuf)> = self
+        let mut filtered: Vec<(usize, &std::path::PathBuf, bool)> = self
             .recent_files
             .iter()
             .enumerate()
             .filter(|(_, path)| filter == 0 || file_badge_meta(path).2 == filter)
+            .map(|(idx, path)| {
+                let is_pinned = pinned.contains(path.to_string_lossy().as_ref());
+                (idx, path, is_pinned)
+            })
             .collect();
+        // Float pinned documents to the top while preserving recency order inside each group.
+        filtered.sort_by_key(|(_, _, is_pinned)| !*is_pinned);
         let count = filtered.len();
+        let has_any = !self.recent_files.is_empty();
 
         let rows: Vec<AnyElement> = filtered
             .into_iter()
-            .map(|(index, path)| {
+            .map(|(index, path, is_pinned)| {
                 let name: SharedString = path
                     .file_name()
                     .map(|n| n.to_string_lossy().into_owned())
@@ -1764,6 +2005,7 @@ impl BaseEditor {
                 let exists = self.recent_exists.get(path).copied().unwrap_or(true);
                 let (badge, badge_color, _) = file_badge_meta(path);
                 let path_open = path.clone();
+                let path_pin = path.clone();
                 let entries = self.recent_file_actions(path.clone());
                 let context_entries = entries.clone();
 
@@ -1773,7 +2015,7 @@ impl BaseEditor {
                     .w_full()
                     .h(px(RECENT_ROW_HEIGHT))
                     .px(px(14.))
-                    .gap(px(12.))
+                    .gap(px(10.))
                     .group("row-actions")
                     .items_center()
                     .border_b_1()
@@ -1811,12 +2053,34 @@ impl BaseEditor {
                             .min_w_0()
                             .gap(px(1.))
                             .child(
-                                div()
-                                    .text_size(px(13.))
-                                    .font_weight(FontWeight::MEDIUM)
-                                    .text_color(c(if exists { st.text } else { st.muted }))
-                                    .truncate()
-                                    .child(name),
+                                h_flex()
+                                    .gap(px(6.))
+                                    .items_center()
+                                    .min_w_0()
+                                    .child(
+                                        div()
+                                            .flex_1()
+                                            .min_w_0()
+                                            .text_size(px(13.))
+                                            .font_weight(FontWeight::MEDIUM)
+                                            .text_color(c(if exists { st.text } else { st.muted }))
+                                            .truncate()
+                                            .child(name),
+                                    )
+                                    .when(is_pinned, |d| {
+                                        d.child(
+                                            div()
+                                                .flex_none()
+                                                .px(px(5.))
+                                                .py(px(1.))
+                                                .rounded(px(4.))
+                                                .bg(ca(0xd97706, if st.dark { 0.22 } else { 0.12 }))
+                                                .text_size(px(9.))
+                                                .font_weight(FontWeight::BOLD)
+                                                .text_color(c(0xd97706))
+                                                .child("PINNED"),
+                                        )
+                                    }),
                             )
                             .child(
                                 div()
@@ -1830,6 +2094,32 @@ impl BaseEditor {
                                     }),
                             ),
                     )
+                    .child(
+                        div()
+                            .id(("recent-pin", index))
+                            .size(px(26.))
+                            .flex_none()
+                            .rounded(px(6.))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .cursor_pointer()
+                            .hover(move |s| s.bg(ca(0xd97706, 0.14)))
+                            .tooltip(move |window, cx| {
+                                let label = if is_pinned { "Unpin document" } else { "Pin to top" };
+                                gpui_kit::component::tooltip::Tooltip::new(label).build(window, cx)
+                            })
+                            .child(
+                                Icon::new(Material("star"))
+                                    .size(px(15.))
+                                    .text_color(c(if is_pinned { 0xf59e0b } else { st.muted })),
+                            )
+                            .on_click(cx.listener(move |_, _, _, cx| {
+                                cx.stop_propagation();
+                                Self::toggle_pin(&path_pin);
+                                cx.notify();
+                            })),
+                    )
                     .child(crate::chrome::hover_row_actions(index, entries, &cx.weak_entity()))
                     .into_any_element()
             })
@@ -1840,7 +2130,7 @@ impl BaseEditor {
 
         v_flex()
             .flex_1()
-            .min_w(px(360.))
+            .min_w(px(280.))
             .rounded(px(12.))
             .border_1()
             .border_color(c(st.border))
@@ -1882,11 +2172,36 @@ impl BaseEditor {
                     .child(
                         h_flex()
                             .gap(px(5.))
+                            .flex_wrap()
+                            .items_center()
                             .child(make_filter("recent-filter-all", "All", 0, cx))
                             .child(make_filter("recent-filter-docs", "Docs", 1, cx))
                             .child(make_filter("recent-filter-sheets", "Sheets", 2, cx))
                             .child(make_filter("recent-filter-slides", "Slides", 3, cx))
-                            .child(make_filter("recent-filter-diagrams", "Diagrams", 4, cx)),
+                            .child(make_filter("recent-filter-diagrams", "Diagrams", 4, cx))
+                            .when(has_any, |d| {
+                                d.child(
+                                    h_flex()
+                                        .id("recent-clear-all")
+                                        .ml(px(4.))
+                                        .px(px(8.))
+                                        .py(px(4.))
+                                        .gap(px(4.))
+                                        .items_center()
+                                        .rounded(px(6.))
+                                        .cursor_pointer()
+                                        .text_size(px(11.))
+                                        .text_color(c(st.muted))
+                                        .hover(move |s| s.bg(c(st.card_hover)).text_color(c(st.text)))
+                                        .child(Icon::new(Material("delete_sweep")).size(px(14.)).text_color(c(st.muted)))
+                                        .child("Clear")
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.recent_files = crate::recent_files::clear();
+                                            crate::app::set_app_menus(cx);
+                                            cx.notify();
+                                        })),
+                                )
+                            }),
                     ),
             )
             .child(

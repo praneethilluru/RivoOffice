@@ -97,6 +97,12 @@ pub(crate) fn remove(path: &Path) -> Vec<PathBuf> {
     entries.into_iter().map(|e| e.path).collect()
 }
 
+/// Clear all recent-file history entries; never deletes any user files on disk.
+pub(crate) fn clear() -> Vec<PathBuf> {
+    save_entries(&[]);
+    Vec::new()
+}
+
 fn save_entries(list: &[Entry]) {
     // A failure is not dropped silently (K0170 Q5): where the data folder is not known (a phone with no `HOME`) or the file cannot be written, the log says so.
     if let Err(err) = write_entries(store_path().as_deref(), list) {

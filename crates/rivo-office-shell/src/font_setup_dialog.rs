@@ -394,7 +394,8 @@ impl BaseEditor {
             if cancelled {
                 s.message = Some(text("shell.font-setup.cancelled"));
             } else if let Some((name, error)) = failures.first() {
-                s.message = Some(crate::i18n::format("shell.font-setup.failed", &[("name", name), ("error", error), ("count", &failures.len())]).into());
+                let friendly = friendly_download_error(error);
+                s.message = Some(crate::i18n::format("shell.font-setup.failed", &[("name", name), ("error", &friendly), ("count", &failures.len())]).into());
             } else {
                 // Everything chosen is in: the fonts that were left unchecked are not wanted, so they are not asked about again.
                 for file in &unchecked {
@@ -529,14 +530,21 @@ impl BaseEditor {
             .fit_rows(VISIBLE_ROWS)
             .empty(empty.into_any_element());
 
+        let progress_ratio = match &phase {
+            Phase::Downloading { total, .. } if *total > 0 => Some((received.min(*total) as f32 / *total as f32).clamp(0.0, 1.0)),
+            Phase::Downloading { .. } => Some(0.0),
+            _ => None,
+        };
         let status = match &phase {
             Phase::Downloading { index, count, name, total } => {
-                let received = font_setup::size_text(received.max(1));
-                let total = font_setup::size_text(*total);
-                Some(SharedString::from(crate::i18n::format(
+                let received_txt = font_setup::size_text(received.max(1));
+                let total_txt = font_setup::size_text(*total);
+                let pct = if *total > 0 { ((received.min(*total) as f64 / *total as f64) * 100.0).round() as u32 } else { 0 };
+                let base = crate::i18n::format(
                     "shell.font-setup.progress",
-                    &[("name", name), ("index", index), ("count", count), ("received", &received), ("total", &total)],
-                )))
+                    &[("name", name), ("index", index), ("count", count), ("received", &received_txt), ("total", &total_txt)],
+                );
+                Some(SharedString::from(if *total > 0 { format!("{base} ({pct}%)") } else { base }))
             }
             _ => message,
         };
@@ -545,6 +553,15 @@ impl BaseEditor {
             .w_full()
             .child(div().id("font-setup-heading").text_sm().font_weight(FontWeight::MEDIUM).child(text("shell.font-setup.heading")))
             .child(table_element)
+            .children(progress_ratio.map(|ratio| {
+                div()
+                    .w_full()
+                    .h(px(6.))
+                    .rounded_full()
+                    .bg(crate::palette::rgb(0xe2e8f0))
+                    .overflow_hidden()
+                    .child(div().h_full().w(relative(ratio)).rounded_full().bg(crate::palette::doc(0x10b981)))
+            }))
             .children(status.map(|m| div().id("font-setup-status").text_sm().child(m)))
             ;
 
@@ -577,6 +594,22 @@ impl BaseEditor {
             }
         }
         Some(chrome::SidebarPanel::with_footer(text("shell.font-setup.title"), body.into_any_element(), actions))
+    }
+}
+
+/// Turns low-level curl/HTTP failures into concise, actionable messages for users.
+fn friendly_download_error(raw: &str) -> String {
+    let lower = raw.to_ascii_lowercase();
+    if lower.contains("404") || lower.contains("exit code: 22") {
+        "Source file unavailable (HTTP 404). Please update RivoOffice or retry later.".to_string()
+    } else if lower.contains("exit code: 6") || lower.contains("could not resolve") {
+        "Network unavailable or DNS lookup failed. Check your internet connection.".to_string()
+    } else if lower.contains("exit code: 28") || lower.contains("timed out") {
+        "Connection timed out. Please retry when your network is stable.".to_string()
+    } else if lower.contains("sha") || lower.contains("checksum") || lower.contains("size") {
+        "Integrity check failed — the incomplete file was safely discarded.".to_string()
+    } else {
+        raw.to_string()
     }
 }
 
