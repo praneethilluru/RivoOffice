@@ -6,6 +6,12 @@
 /// How long the selection takes to move to the item chosen: 180 ms.
 pub const SELECTION_SECONDS: f32 = 0.18;
 
+/// Standard panel/tab entrance transition duration (ms) for smooth Fluent-style glides.
+pub const PANEL_TRANSITION_MS: u64 = 220;
+
+/// Subtle filter/list transition duration (ms) for crisp state switches.
+pub const FILTER_TRANSITION_MS: u64 = 160;
+
 /// The ease-out cubic `1 - (1 - t)^3` of `t` (0..1): fast at first, slowing to a stop where the selection ends.
 pub fn ease_out_cubic(t: f32) -> f32 {
     let t = t.clamp(0., 1.);

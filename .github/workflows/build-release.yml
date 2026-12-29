@@ -64,9 +64,14 @@ jobs:
           targets: ${{ matrix.target }}
       - name: Build release binaries
         run: cargo build --release --target ${{ matrix.target }} -p rivo-office-app -p rivo-mcp
-      - name: Package portable ZIP & SHA-256
+      - name: Package Windows Installer (.exe), portable ZIP & SHA-256
         shell: pwsh
         run: |
+          $tag = "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}"
+          $ver = if ($tag -match '^v(.+)$') { $matches[1] } else { "0.8.18" }
+          New-Item -ItemType Directory -Force "target/dist" | Out-Null
+
+          # 1. Portable ZIP
           $stage = "target/dist/RivoOffice-Windows-${{ matrix.arch }}"
           New-Item -ItemType Directory -Force $stage | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/rivooffice.exe" "$stage/"
@@ -77,10 +82,35 @@ jobs:
           Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           "$hash  RivoOffice-Windows-${{ matrix.arch }}.zip" | Set-Content "$zip.sha256"
+
+          # 2. NSIS Setup Installer (.exe)
+          $makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
+          if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) {
+            $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          }
+          if (-not $makensis) {
+            choco install nsis -y --no-progress | Out-Null
+            if (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe") {
+              $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+            } else {
+              $makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
+            }
+          }
+          if (-not $makensis) {
+            throw "makensis.exe not found — cannot build Windows Setup .exe"
+          }
+          Write-Host "Building NSIS installer with $makensis (v$ver, ${{ matrix.arch }})"
+          & $makensis /V2 "/DARCH=${{ matrix.arch }}" "/DTARGET=${{ matrix.target }}" "/DVERSION=$ver" "packaging\windows\rivooffice.nsi"
+          if ($LASTEXITCODE -ne 0) { throw "NSIS build failed with exit code $LASTEXITCODE" }
+          $exe = "target/dist/RivoOffice-Setup-${{ matrix.arch }}.exe"
+          $exeHash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$exeHash  RivoOffice-Setup-${{ matrix.arch }}.exe" | Set-Content "$exe.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: RivoOffice-Windows-${{ matrix.arch }}
           path: |
+            target/dist/RivoOffice-Setup-${{ matrix.arch }}.exe
+            target/dist/RivoOffice-Setup-${{ matrix.arch }}.exe.sha256
             target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip
             target/dist/RivoOffice-Windows-${{ matrix.arch }}.zip.sha256
 
@@ -100,7 +130,9 @@ jobs:
         run: cargo build --release -p rivo-office-app -p rivo-mcp -p rivo-appimage
       - name: Package Linux artifacts (.deb, .rpm, .tar.gz)
         run: |
-          bash packaging/linux/build-deb-rpm-tar.sh
+          TAG="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}"
+          VER="${TAG#v}"
+          RIVO_VERSION="${VER:-0.8.18}" bash packaging/linux/build-deb-rpm-tar.sh
           cd target/dist && for f in *.deb *.rpm *.tar.gz; do [ -f "$f" ] && sha256sum "$f" > "$f.sha256" || true; done
       - uses: actions/upload-artifact@v4
         with:
@@ -186,6 +218,7 @@ jobs:
     needs: [compat-tests, windows, linux, macos, wasm]
     if: always() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:

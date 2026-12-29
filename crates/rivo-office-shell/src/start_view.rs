@@ -494,6 +494,13 @@ impl BaseEditor {
             _ => self.render_tab_home(st, cx),
         };
 
+        let animated_body = main_body.with_animation(
+            SharedString::from(format!("start-tab-anim-{active_tab}")),
+            Animation::new(std::time::Duration::from_millis(crate::chrome::motion::PANEL_TRANSITION_MS))
+                .with_easing(crate::chrome::motion::ease_out_cubic),
+            |el, t| el.opacity(0.15 + 0.85 * t).pt(px((1.0 - t) * 14.0)),
+        );
+
         div()
             .id("start-view")
             .key_context(crate::editor::WORKSPACE_CONTEXT)
@@ -528,7 +535,7 @@ impl BaseEditor {
                                     .py(px(24.))
                                     .gap(px(22.))
                                     .children(pane_probe("start-left-pane"))
-                                    .child(main_body)
+                                    .child(animated_body)
                                     .when_some(self.status.clone(), |d, status| {
                                         d.child(
                                             h_flex()
@@ -828,6 +835,7 @@ impl BaseEditor {
                             .cursor_pointer()
                             .shadow_sm()
                             .hover(|s| s.bg(c(0x047857)))
+                            .active(|s| s.bg(c(0x065f46)))
                             .child(Icon::new(Material("folder_open")).size(px(17.)).text_color(c(0xffffff)))
                             .child("Open File")
                             .on_click(cx.listener(|this, _, window, cx| this.open_file(&Open, window, cx))),
@@ -932,6 +940,7 @@ impl BaseEditor {
                     .bg(c(st.card_hover))
                     .shadow_md()
             })
+            .active(move |s| s.bg(c(st.card_subtle)).shadow_sm())
             .child(wireframe_preview(kind, accent, st, 72.))
             .child(
                 h_flex()
@@ -1321,7 +1330,18 @@ impl BaseEditor {
                                     .child(make_filter("tpl-filter-slides", "Presentations", 3, cx)),
                             ),
                     )
-                    .child(v_flex().w_full().gap(px(14.)).children(rows)),
+                    .child(
+                        v_flex()
+                            .w_full()
+                            .gap(px(14.))
+                            .children(rows)
+                            .with_animation(
+                                SharedString::from(format!("start-tpl-filter-anim-{filter}")),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::FILTER_TRANSITION_MS))
+                                    .with_easing(crate::chrome::motion::ease_out_cubic),
+                                |el, t| el.opacity(0.35 + 0.65 * t).pt(px((1.0 - t) * 6.0)),
+                            ),
+                    ),
             )
     }
 
@@ -1669,7 +1689,13 @@ impl BaseEditor {
                                                 )
                                             }),
                                     )
-                            })),
+                            }))
+                            .with_animation(
+                                SharedString::from(format!("start-cmd-filter-anim-{cat_filter}")),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::FILTER_TRANSITION_MS))
+                                    .with_easing(crate::chrome::motion::ease_out_cubic),
+                                |el, t| el.opacity(0.35 + 0.65 * t).pt(px((1.0 - t) * 6.0)),
+                            ),
                     ),
             )
             .child(
@@ -2305,7 +2331,13 @@ impl BaseEditor {
                                         ),
                                 )
                             })
-                            .children(rows),
+                            .children(rows)
+                            .with_animation(
+                                SharedString::from(format!("start-recent-filter-anim-{filter}")),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::FILTER_TRANSITION_MS))
+                                    .with_easing(crate::chrome::motion::ease_out_cubic),
+                                |el, t| el.opacity(0.35 + 0.65 * t).pt(px((1.0 - t) * 5.0)),
+                            ),
                     )
                     .vertical_scrollbar(&self.recent_scroll),
             )
