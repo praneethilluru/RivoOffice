@@ -19,6 +19,9 @@ chmod +x "$APP/Contents/MacOS/rivooffice" "$APP/Contents/MacOS/rivooffice-mcp"
 cp "packaging/macos/Info.plist" "$APP/Contents/Info.plist"
 cp "build/icon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
+# Reclaim intermediate Cargo build output before creating .zip and .dmg (avoids macOS runner ENOSPC).
+rm -rf "target/${TARGET}/release/deps" "target/${TARGET}/release/build" "target/${TARGET}/release/incremental"
+
 # Ad-hoc sign with hardened runtime entitlements so Apple Silicon runs smoothly without a paid cert.
 if command -v codesign >/dev/null 2>&1; then
   codesign --force --deep --options runtime \
@@ -34,7 +37,10 @@ if command -v hdiutil >/dev/null 2>&1; then
   mkdir -p "$DMG_STAGE"
   cp -R "$APP" "$DMG_STAGE/"
   ln -s /Applications "$DMG_STAGE/Applications"
-  hdiutil create -volname "RivoOffice" -srcfolder "$DMG_STAGE" -ov -format UDZO \
+  APP_MB=$(du -sm "$DMG_STAGE" | awk '{print $1}')
+  DMG_MB=$((APP_MB + 128))
+  hdiutil create -volname "RivoOffice" -srcfolder "$DMG_STAGE" -size "${DMG_MB}m" -ov -format UDZO \
     "$DIST/RivoOffice-macOS-${ARCH}.dmg"
+  rm -rf "$DMG_STAGE"
 fi
 echo "Packaged macOS ${ARCH} artifacts in $DIST"
