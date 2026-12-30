@@ -5597,12 +5597,16 @@ impl Render for BaseEditor {
             });
         }
         let theme = cx.theme();
+        let active_ink = self
+            .has_document
+            .then(|| with_format!(self, active_ink_cursor(self)))
+            .flatten();
         v_flex()
             .id("slide-editor").relative()
             .when(!self.grid_only, |d| d.track_focus(&self.window_focus))
             .children(raster_overlay)
-            // K0142 T32: the cursor a drag keeps (a request of the whole window: it wins over the places' hitboxes wherever it is painted).
-            .child(self.drag_cursor.element(self.workspace_bounds))
+            // K0142 T32: the cursor a drag keeps + live pointer tracking while an ink tool (Pen/Pencil/Highlighter/Eraser) is selected.
+            .child(self.drag_cursor.element_with_ink(self.workspace_bounds, active_ink.is_some()))
             .children(with_format!(self, root_event_surface(self, cx)))
             .child(gpui_kit::component::popup_guard::begin())
             .child(gpui_kit::component::popup_guard::catcher())
@@ -5805,6 +5809,80 @@ impl Render for BaseEditor {
                 d
             })
             .when_some(crate::chrome::tab_bar::render_tab_drag_preview(self, window, cx), |d, preview| d.child(preview))
+            .when_some(active_ink, |d, info| {
+                let d = d.child(
+                    h_flex()
+                        .absolute()
+                        .left(px(16.))
+                        .bottom(px(34.))
+                        .px(px(10.))
+                        .py(px(5.))
+                        .gap(px(7.))
+                        .items_center()
+                        .rounded_full()
+                        .bg(crate::palette::doc(0x0f172a))
+                        .border_1()
+                        .border_color(crate::palette::doc(0x334155))
+                        .shadow_md()
+                        .child(crate::chrome::icon(info.icon, 15.0, crate::palette::doc(0x34d399).into()))
+                        .child(
+                            div()
+                                .text_xs()
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_color(crate::palette::doc(0xf1f5f9))
+                                .child(if info.is_eraser {
+                                    "Eraser Active".to_string()
+                                } else {
+                                    format!("{} · {:.1}pt", info.label, info.width_pt)
+                                }),
+                        )
+                        .when(!info.is_eraser, |d| {
+                            d.child(
+                                div()
+                                    .size(px(10.))
+                                    .rounded_full()
+                                    .bg(crate::palette::doc(info.color_rgb))
+                                    .border_1()
+                                    .border_color(crate::palette::doc(0xffffff)),
+                            )
+                        }),
+                );
+                if let Some(pos) = self.drag_cursor.pointer_pos()
+                    && self.workspace_bounds.is_some_and(|b| b.contains(&pos))
+                {
+                    let nib = info.width_pt.clamp(4.0, 14.0);
+                    let mut badge_bg: Hsla = crate::palette::doc(if info.is_eraser { 0x334155 } else { 0x0f172a }).into();
+                    badge_bg.a = if info.is_highlighter { 0.85 } else { 0.94 };
+                    d.child(
+                        h_flex()
+                            .absolute()
+                            .left(pos.x + px(14.))
+                            .top(pos.y - px(28.))
+                            .px(px(6.))
+                            .py(px(5.))
+                            .gap(px(5.))
+                            .items_center()
+                            .rounded_full()
+                            .bg(badge_bg)
+                            .border_1()
+                            .border_color(crate::palette::doc(if info.is_eraser { 0x94a3b8 } else { info.color_rgb }))
+                            .shadow_md()
+                            .child(crate::chrome::icon(info.icon, 16.0, crate::palette::doc(0xffffff).into()))
+                            .when(!info.is_eraser, |d| {
+                                d.child(
+                                    div()
+                                        .size(px(nib))
+                                        .rounded_full()
+                                        .bg(crate::palette::doc(info.color_rgb))
+                                        .border_1()
+                                        .border_color(crate::palette::doc(0xffffff)),
+                                )
+                            }),
+                    )
+                } else {
+                    d
+                }
+            })
             .when_some(self.render_toast(window, cx), |d, toast| d.child(toast))
             .child(crate::frame_bench::end_marker())
     }

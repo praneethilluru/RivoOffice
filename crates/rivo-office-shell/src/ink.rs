@@ -27,6 +27,56 @@ pub enum PenKind {
     Select,
 }
 
+/// Active ink tool metadata rendered as a live floating cursor badge over the canvas.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct InkCursorInfo {
+    pub icon: &'static str,
+    pub label: &'static str,
+    pub color_rgb: u32,
+    pub width_pt: f32,
+    pub is_highlighter: bool,
+    pub is_eraser: bool,
+}
+
+/// Builds a floating cursor descriptor for the selected ink tool (`None` for Select).
+pub fn cursor_info(pen: PenKind, color: Rgb, width_pt: f32) -> Option<InkCursorInfo> {
+    match pen {
+        PenKind::Pen => Some(InkCursorInfo {
+            icon: "draw",
+            label: "Pen",
+            color_rgb: color.0,
+            width_pt,
+            is_highlighter: false,
+            is_eraser: false,
+        }),
+        PenKind::Pencil => Some(InkCursorInfo {
+            icon: "edit",
+            label: "Pencil",
+            color_rgb: color.0,
+            width_pt,
+            is_highlighter: false,
+            is_eraser: false,
+        }),
+        PenKind::Highlighter => Some(InkCursorInfo {
+            icon: "ink_highlighter",
+            label: "Highlighter",
+            color_rgb: color.0,
+            width_pt,
+            is_highlighter: true,
+            is_eraser: false,
+        }),
+        PenKind::Eraser => Some(InkCursorInfo {
+            icon: "ink_eraser",
+            label: "Eraser",
+            color_rgb: 0x64748b,
+            width_pt,
+            is_highlighter: false,
+            is_eraser: true,
+        }),
+        PenKind::Select => None,
+    }
+}
+
 /// Special pen effects (レインボー・ギャラクシー・溶岩・海洋・ローズ ゴールド・ゴールド・シルバー・ブロンズ).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InkEffect {

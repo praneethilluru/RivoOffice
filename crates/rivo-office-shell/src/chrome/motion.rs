@@ -12,6 +12,15 @@ pub const PANEL_TRANSITION_MS: u64 = 220;
 /// Subtle filter/list transition duration (ms) for crisp state switches.
 pub const FILTER_TRANSITION_MS: u64 = 160;
 
+/// Modal dialog entrance transition duration (ms).
+pub const DIALOG_TRANSITION_MS: u64 = 200;
+
+/// Right inspector sidebar entrance transition duration (ms).
+pub const SIDEBAR_TRANSITION_MS: u64 = 180;
+
+/// Floating toast entrance transition duration (ms).
+pub const TOAST_TRANSITION_MS: u64 = 220;
+
 /// The ease-out cubic `1 - (1 - t)^3` of `t` (0..1): fast at first, slowing to a stop where the selection ends.
 pub fn ease_out_cubic(t: f32) -> f32 {
     let t = t.clamp(0., 1.);

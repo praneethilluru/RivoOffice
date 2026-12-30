@@ -1499,6 +1499,10 @@ pub trait FormatEditor {
     fn ink_panel_open(_editor: &BaseEditor) -> bool {
         false
     }
+    /// Active drawing tool metadata for rendering the live floating pen/highlighter/eraser cursor badge.
+    fn active_ink_cursor(_editor: &BaseEditor) -> Option<crate::ink::InkCursorInfo> {
+        None
+    }
 
     /// Closes the screen's Ink panel (a press on the title row's Draw button while it is open).
     fn close_ink_panel(_editor: &mut BaseEditor, _cx: &mut Context<BaseEditor>) {}
@@ -1764,6 +1768,7 @@ pub trait FormatDriver: Sync {
     fn sidebar_on_request(&self) -> bool;
     fn sidebar_toggled(&self, _editor: &mut BaseEditor);
     fn ink_panel_open(&self, _editor: &BaseEditor) -> bool;
+    fn active_ink_cursor(&self, _editor: &BaseEditor) -> Option<crate::ink::InkCursorInfo>;
     fn close_ink_panel(&self, _editor: &mut BaseEditor, _cx: &mut Context<BaseEditor>);
     fn commands_ran(&self, _editor: &mut BaseEditor, _structural: bool, _cx: &mut Context<BaseEditor>);
     fn delete_own_selection(&self, _editor: &mut BaseEditor, _cx: &mut Context<BaseEditor>) -> bool;
@@ -2495,6 +2500,9 @@ impl<F: FormatEditor> FormatDriver for Driver<F> {
     }
     fn ink_panel_open(&self, _editor: &BaseEditor) -> bool {
         F::ink_panel_open(_editor)
+    }
+    fn active_ink_cursor(&self, _editor: &BaseEditor) -> Option<crate::ink::InkCursorInfo> {
+        F::active_ink_cursor(_editor)
     }
     fn close_ink_panel(&self, _editor: &mut BaseEditor, _cx: &mut Context<BaseEditor>) {
         F::close_ink_panel(_editor, _cx)

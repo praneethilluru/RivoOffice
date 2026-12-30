@@ -1417,6 +1417,11 @@ impl FormatEditor for Workbook {
         editor.sidebar_open && editor.sheet_state().is_some_and(|s| s.panels.ink.is_some())
     }
 
+    fn active_ink_cursor(editor: &BaseEditor) -> Option<crate::shell::ink::InkCursorInfo> {
+        let s = editor.sheet_state()?.panels.ink.as_ref()?;
+        crate::shell::ink::cursor_info(s.pen, s.color, s.width)
+    }
+
     fn close_ink_panel(editor: &mut BaseEditor, cx: &mut Context<BaseEditor>) {
         if let Some(s) = editor.sheet_state_mut() {
             s.panels.ink = None;

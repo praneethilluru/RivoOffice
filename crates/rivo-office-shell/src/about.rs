@@ -116,7 +116,13 @@ pub(crate) fn render_modal(on_close: impl Fn(&ClickEvent, &mut Window, &mut App)
             .border_color(theme.border)
             .shadow_xl()
             .child(about_body(cx).py_6())
-            .child(crate::chrome::action_bar_host(footer.access_scope(crate::access_key::Scope::MessageBox))),
+            .child(crate::chrome::action_bar_host(footer.access_scope(crate::access_key::Scope::MessageBox)))
+            .with_animation(
+                "about-dialog-anim",
+                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::DIALOG_TRANSITION_MS))
+                    .with_easing(crate::chrome::motion::ease_out_cubic),
+                |el, t| el.opacity(0.15 + 0.85 * t).mt(px((1.0 - t) * 10.0)),
+            ),
     )
 }
 

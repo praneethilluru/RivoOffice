@@ -1129,6 +1129,11 @@ impl FormatEditor for Presentation {
         editor.sidebar_open && editor.pptx().is_some_and(|s| s.ink.is_some())
     }
 
+    fn active_ink_cursor(editor: &BaseEditor) -> Option<crate::shell::ink::InkCursorInfo> {
+        let s = editor.pptx()?.ink.as_ref()?;
+        crate::shell::ink::cursor_info(s.pen, s.color, s.width)
+    }
+
     fn close_ink_panel(editor: &mut BaseEditor, cx: &mut Context<BaseEditor>) {
         editor.close_pptx_ink_panel(cx);
     }

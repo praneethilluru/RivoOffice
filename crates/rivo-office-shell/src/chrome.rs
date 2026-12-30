@@ -3097,6 +3097,12 @@ impl BaseEditor {
                     .on_mouse_up(MouseButton::Left, |_,_,cx| cx.stop_propagation())
                     .on_scroll_wheel(|_,_,cx| cx.stop_propagation())))
                 .focus_trap("sidebar-pane", &pane_focus)
+                .with_animation(
+                    "sidebar-pane-anim",
+                    Animation::new(std::time::Duration::from_millis(motion::SIDEBAR_TRANSITION_MS))
+                        .with_easing(motion::ease_out_cubic),
+                    |el, t| el.opacity(0.35 + 0.65 * t),
+                )
                 .into_any_element(),
         )
     }

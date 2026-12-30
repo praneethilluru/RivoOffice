@@ -45,6 +45,8 @@ pub struct State {
     pub(crate) redaction: Option<crate::redaction_dialog::RedactionDialog>,
     /// Whether the PC has no font for a CJK font the file does not embed (`cjk_fallback::missing_font`), as of the fonts' generation it was looked at in (#362).
     cjk_missing: std::cell::Cell<Option<(u64, bool)>>,
+    /// Eye-care reading mode: 0 = Normal, 1 = Warm Sepia, 2 = Night Dim.
+    reading_mode: u8,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -62,7 +64,7 @@ impl rivo_office_shell::format::GestureView for State {
     type Snapshot = ();
 
     fn gesture_snapshot(&self) {
-        let State { viewer: _, ui: _, find_input: _, page_input: _, find_open: _, page_open: _, _subscriptions: _, .. } = self;
+        let State { viewer: _, ui: _, find_input: _, page_input: _, find_open: _, page_open: _, reading_mode: _, _subscriptions: _, .. } = self;
     }
 
     fn gesture_restore(&mut self, _: ()) {}
@@ -442,6 +444,7 @@ impl FormatEditor for PdfDocument {
             geometry_edit: None,
             redaction: None,
             cjk_missing: std::cell::Cell::new(None),
+            reading_mode: 0,
             _subscriptions: subscriptions,
         })
     }
@@ -516,6 +519,59 @@ impl FormatEditor for PdfDocument {
         });
         if is_real_pdf {
             use rivo_office_shell::chrome::{MenuId, MenuItem};
+            let reading_label = match _editor.format_state::<State>().map(|s| s.reading_mode).unwrap_or(0) {
+                1 => "Reading Mode: Warm Sepia",
+                2 => "Reading Mode: Night Dim",
+                _ => "Reading Mode: Normal",
+            };
+            menus.items_mut(MenuId::Edit).push(
+                MenuItem::new("edit.copy-all-text", "Copy All Text")
+                    .icon("content_copy")
+                    .disabled(!has_text || rights.is_some_and(|(_, copy)| !copy))
+                    .on(|editor, _, cx| copy_all_text(editor, cx))
+                    .into(),
+            );
+            menus.items_mut(MenuId::View).push(
+                MenuItem::new("view.pdf-first-page", "First Page")
+                    .icon("keyboard_double_arrow_up")
+                    .disabled(!has_pages)
+                    .on(|editor, _, cx| go_to_page(editor, 0, cx))
+                    .into(),
+            );
+            menus.items_mut(MenuId::View).push(
+                MenuItem::new("view.pdf-last-page", "Last Page")
+                    .icon("keyboard_double_arrow_down")
+                    .disabled(!has_pages)
+                    .on(|editor, _, cx| {
+                        let last = editor.format_state::<State>().map(|s| s.viewer.lock().expect("pdf viewer lock").pages.len().saturating_sub(1)).unwrap_or(0);
+                        go_to_page(editor, last, cx);
+                    })
+                    .into(),
+            );
+            menus.items_mut(MenuId::View).push(
+                MenuItem::new("view.pdf-fit-width", "Fit Page Width")
+                    .icon("fit_screen")
+                    .disabled(!has_pages)
+                    .on(|editor, _, cx| {
+                        editor.zoom = None;
+                        cx.notify();
+                    })
+                    .into(),
+            );
+            menus.items_mut(MenuId::Tools).push(
+                MenuItem::new("tools.pdf-reading-mode", reading_label)
+                    .icon("dark_mode")
+                    .disabled(!has_pages)
+                    .on(|editor, _, cx| cycle_reading_mode(editor, cx))
+                    .into(),
+            );
+            menus.items_mut(MenuId::Tools).push(
+                MenuItem::new("tools.pdf-properties", "Document Properties…")
+                    .icon("info")
+                    .disabled(!has_pages)
+                    .on(|editor, _, cx| show_pdf_properties(editor, cx))
+                    .into(),
+            );
             menus.items_mut(MenuId::Tools).push(
                 MenuItem::tr("tools.redact-pdf")
                     .icon("visibility_off")
@@ -722,6 +778,7 @@ impl FormatEditor for PdfDocument {
         }
         let viewer = state.viewer.clone();
         let ui = state.ui.clone();
+        let reading_mode = state.reading_mode;
         let (find_open, page_open) = (state.find_open, state.page_open);
         let (find_input, page_input) = (state.find_input.clone(), state.page_input.clone());
         let scale = page_scale(editor);
@@ -744,13 +801,23 @@ impl FormatEditor for PdfDocument {
         let redaction_overlays = crate::redaction_dialog::canvas_overlays(editor);
         // The information bar (a signed file, the CJK fonts missing #362) over the pages, as the other screens have it.
         let infobar = editor.render_infobar(cx);
+        let canvas_bg = match reading_mode {
+            1 => rgb(0xefe3cb), // Warm Sepia
+            2 => rgb(0x161b22), // Night Dim
+            _ => rgb(0xf2f3f5),
+        };
+        let reading_tint = match reading_mode {
+            1 => Some(hsla(0.10, 0.45, 0.45, 0.09)),
+            2 => Some(hsla(0.58, 0.20, 0.08, 0.24)),
+            _ => None,
+        };
 
         let body = div()
             .relative()
             .flex_1()
             .min_w_0()
             .min_h_0()
-            .bg(rgb(0xf2f3f5))
+            .bg(canvas_bg)
             .child(
                 div()
                     .id("pdf-workspace-scroll")
@@ -817,6 +884,9 @@ impl FormatEditor for PdfDocument {
                                                     cx,
                                                 );
                                                 paint_marks(&mut guard, idx, x, y, scale, window);
+                                                if let Some(tint) = reading_tint {
+                                                    window.paint_quad(fill(page_bounds, tint));
+                                                }
                                                 if let Some(overlays) = &redaction_overlays {
                                                     for (c_page, rect, enabled) in &overlays.candidate_boxes {
                                                         if *c_page == idx {
@@ -914,8 +984,117 @@ impl FormatEditor for PdfDocument {
             .children(find_bar)
             .children(page_bar)
             .children(label_bar);
-        div().flex().flex_col().flex_1().min_w_0().min_h_0().children(infobar).child(body).into_any_element()
+        div()
+            .relative()
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_w_0()
+            .min_h_0()
+            .children(infobar)
+            .child(body)
+            .children((reading_mode > 0).then(|| {
+                let label = if reading_mode == 1 { "Warm Sepia · Click to switch" } else { "Night Dim · Click to switch" };
+                div()
+                    .id("pdf-reading-mode-pill")
+                    .absolute()
+                    .right(px(18.))
+                    .bottom(px(16.))
+                    .px(px(11.))
+                    .py(px(5.))
+                    .rounded_full()
+                    .bg(rgb(0x0f172a))
+                    .border_1()
+                    .border_color(rgb(0x334155))
+                    .text_color(rgb(0x34d399))
+                    .text_xs()
+                    .cursor_pointer()
+                    .shadow_md()
+                    .child(label)
+                    .on_click(cx.listener(|editor, _, _, cx| cycle_reading_mode(editor, cx)))
+            }))
+            .into_any_element()
     }
+}
+
+/// Cycles eye-care PDF reading mode: Normal → Warm Sepia → Night Dim → Normal.
+fn cycle_reading_mode(editor: &mut BaseEditor, cx: &mut Context<BaseEditor>) {
+    let next = if let Some(state) = editor.format_state_mut::<State>() {
+        state.reading_mode = (state.reading_mode + 1) % 3;
+        state.reading_mode
+    } else {
+        return;
+    };
+    let msg = match next {
+        1 => "Reading Mode: Warm Sepia",
+        2 => "Reading Mode: Night Dim",
+        _ => "Reading Mode: Normal",
+    };
+    editor.show_toast(msg, cx);
+    cx.notify();
+}
+
+/// Extracts and copies all selectable text from the PDF to the clipboard.
+fn copy_all_text(editor: &mut BaseEditor, cx: &mut Context<BaseEditor>) {
+    let Some(bytes) = editor.presentation().pdf_bytes.clone() else {
+        editor.show_toast("No PDF bytes available", cx);
+        return;
+    };
+    match crate::text::export(&bytes, rivo_pdf::text_layout::TextLayout::Reading) {
+        Ok(Some(text)) => {
+            let trimmed = text.trim();
+            if trimmed.is_empty() {
+                editor.show_toast("No selectable text found (scanned PDF)", cx);
+            } else {
+                let words = trimmed.split_whitespace().count();
+                let pages = text.matches('\u{c}').count().max(1);
+                cx.write_to_clipboard(ClipboardItem::new_string(text));
+                editor.show_toast(format!("Copied {words} words ({pages} pages) to clipboard"), cx);
+            }
+        }
+        Ok(None) => editor.show_toast("Document has no selectable PDF text", cx),
+        Err(err) => editor.show_toast(format!("Copy failed: {err}"), cx),
+    }
+}
+
+/// Shows a crisp properties & statistics dialog for the open PDF.
+fn show_pdf_properties(editor: &mut BaseEditor, cx: &mut Context<BaseEditor>) {
+    let (pages, size_line) = if let Some(state) = editor.format_state::<State>() {
+        let guard = state.viewer.lock().expect("pdf viewer lock");
+        let n = guard.pages.len();
+        let dim = guard.pages.first().map(|p| {
+            let w_pt = p.crop_box.width();
+            let h_pt = p.crop_box.height();
+            let w_mm = w_pt * 25.4 / 72.0;
+            let h_mm = h_pt * 25.4 / 72.0;
+            format!("{w_pt:.0} × {h_pt:.0} pt ({w_mm:.0} × {h_mm:.0} mm)")
+        }).unwrap_or_else(|| "Unknown".to_string());
+        (n, dim)
+    } else {
+        return;
+    };
+    let (text_status, words, chars) = match editor.presentation().pdf_bytes.as_deref() {
+        Some(bytes) => match crate::text::export(bytes, rivo_pdf::text_layout::TextLayout::Reading) {
+            Ok(Some(t)) => {
+                let clean = t.trim();
+                if clean.is_empty() {
+                    ("Image-only / Scanned (no embedded text)".to_string(), 0, 0)
+                } else {
+                    ("Selectable text layer".to_string(), clean.split_whitespace().count(), clean.chars().count())
+                }
+            }
+            _ => ("Unavailable".to_string(), 0, 0),
+        },
+        None => ("Unavailable".to_string(), 0, 0),
+    };
+    let perms = match editor.presentation().pdf_protection.as_ref() {
+        Some(p) => format!("Encrypted (Print: {}, Copy: {})", if p.print { "Yes" } else { "No" }, if p.copy { "Yes" } else { "No" }),
+        None => "Unrestricted (Print: Yes, Copy: Yes)".to_string(),
+    };
+    let report = format!(
+        "Pages: {pages}\nFirst Page Size: {size_line}\nText Layer: {text_status}\nWords: {words}\nCharacters: {chars}\nSecurity: {perms}"
+    );
+    editor.show_panel_message(SharedString::from(report), cx);
 }
 
 /// The marks over a page: the text picked, the places the search found (the one shown stronger).

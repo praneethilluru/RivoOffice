@@ -124,6 +124,14 @@ impl BaseEditor {
                 .inset_0(),
             );
 
+        let generation = self.toast.generation;
+        let animated_pill = pill.with_animation(
+            SharedString::from(format!("toast-slide-{generation}")),
+            Animation::new(Duration::from_millis(super::motion::TOAST_TRANSITION_MS))
+                .with_easing(super::motion::ease_out_cubic),
+            |el, t| el.opacity(t).mt(px((1.0 - t) * 10.0)),
+        );
+
         Some(
             div()
                 .absolute()
@@ -133,7 +141,7 @@ impl BaseEditor {
                 .flex()
                 .justify_center()
                 .px(px(TOAST_EDGE_MARGIN))
-                .child(pill)
+                .child(animated_pill)
                 .into_any_element(),
         )
     }

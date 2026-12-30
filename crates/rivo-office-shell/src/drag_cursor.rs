@@ -15,39 +15,45 @@ use std::rc::Rc;
 
 use gpui_kit::*;
 
-/// The cursor of the drag under way, if one is (shared by the editor's root and the element that asks for it).
+/// The cursor of the drag under way, if one is (shared by the editor's root and the element that asks for it),
+/// plus the last live pointer position (used for the floating Pen/Highlighter/Eraser tool cursor badge).
 #[derive(Clone, Default)]
-pub struct DragCursor(Rc<Cell<Option<CursorStyle>>>);
+pub struct DragCursor {
+    style: Rc<Cell<Option<CursorStyle>>>,
+    pointer: Rc<Cell<Option<Point<Pixels>>>>,
+}
 
 impl DragCursor {
     /// A left press in `area` (the document area): the cursor shown there is kept until the release.
     fn press(&self, window: &Window, event: &MouseDownEvent, area: Option<Bounds<Pixels>>) {
         let inside = event.button == MouseButton::Left && area.is_some_and(|a| a.contains(&event.position));
-        self.0.set(inside.then(|| window.requested_cursor_style()));
+        self.style.set(inside.then(|| window.requested_cursor_style()));
     }
 
     /// The button let go: the cursor of the place under the mouse again.
     pub fn release(&self) {
-        self.0.set(None);
+        self.style.set(None);
     }
 
     /// A drag whose own cursor is `style` (only while a drag is under way: nothing otherwise).
     pub fn set(&self, style: CursorStyle) {
-        if self.0.get().is_some() {
-            self.0.set(Some(style));
+        if self.style.get().is_some() {
+            self.style.set(Some(style));
         }
     }
 
     /// The cursor kept now.
     pub fn kept(&self) -> Option<CursorStyle> {
-        self.0.get()
+        self.style.get()
     }
 
-    /// The element that records the press in `area` (the document area) and forgets it at the release, both as the window gets them (a
-    /// press on a part drawn over the root, such as a sheet's headings, does not reach the root's own listeners), and asks for the kept
-    /// cursor over the whole window (a request of the window wins over the places' hitboxes). A move with no button down forgets it
-    /// too (a release outside the window that did not come back).
-    pub fn element(&self, area: Option<Bounds<Pixels>>) -> AnyElement {
+    /// Latest tracked window pointer position (if inside the window).
+    pub fn pointer_pos(&self) -> Option<Point<Pixels>> {
+        self.pointer.get()
+    }
+
+    /// Same as [`element`], plus live pointer tracking & optional crosshair cursor when an ink tool is active.
+    pub fn element_with_ink(&self, area: Option<Bounds<Pixels>>, ink_active: bool) -> AnyElement {
         let kept = self.clone();
         canvas(
             |_, _, _| {},
@@ -65,19 +71,37 @@ impl DragCursor {
                     }
                 });
                 let forget = kept.clone();
-                window.on_mouse_event(move |event: &MouseMoveEvent, phase, _, _| {
-                    if phase == DispatchPhase::Capture && event.pressed_button.is_none() {
-                        forget.release();
+                window.on_mouse_event(move |event: &MouseMoveEvent, phase, window, _| {
+                    if phase == DispatchPhase::Capture {
+                        if event.pressed_button.is_none() {
+                            forget.release();
+                        }
+                        if ink_active {
+                            forget.pointer.set(Some(event.position));
+                            if area.is_some_and(|a| a.contains(&event.position)) {
+                                window.refresh();
+                            }
+                        } else if forget.pointer.get().is_some() {
+                            forget.pointer.set(None);
+                        }
                     }
                 });
                 if let Some(style) = kept.kept() {
                     window.set_window_cursor_style(style);
+                } else if ink_active && kept.pointer.get().is_some_and(|pos| area.is_some_and(|a| a.contains(&pos))) {
+                    window.set_window_cursor_style(CursorStyle::Crosshair);
                 }
             },
         )
         .absolute()
         .size_0()
         .into_any_element()
+    }
+
+    /// Backwards-compatible entry point (no ink cursor badge tracking).
+    #[allow(dead_code)]
+    pub fn element(&self, area: Option<Bounds<Pixels>>) -> AnyElement {
+        self.element_with_ink(area, false)
     }
 }
 
@@ -91,7 +115,7 @@ mod tests {
         let d = DragCursor::default();
         d.set(CursorStyle::ClosedHand);
         assert_eq!(d.kept(), None);
-        d.0.set(Some(CursorStyle::OpenHand));
+        d.style.set(Some(CursorStyle::OpenHand));
         d.set(CursorStyle::ClosedHand);
         assert_eq!(d.kept(), Some(CursorStyle::ClosedHand));
         d.release();
