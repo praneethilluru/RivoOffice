@@ -128,8 +128,8 @@ impl BaseEditor {
         let animated_pill = pill.with_animation(
             SharedString::from(format!("toast-slide-{generation}")),
             Animation::new(Duration::from_millis(super::motion::TOAST_TRANSITION_MS))
-                .with_easing(super::motion::ease_out_cubic),
-            |el, t| el.opacity(t).mt(px((1.0 - t) * 10.0)),
+                .with_easing(super::motion::ease_out_back),
+            |el, t| el.opacity(t.clamp(0., 1.)).mt(px((1.0 - t) * 12.0)),
         );
 
         Some(

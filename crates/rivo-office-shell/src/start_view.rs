@@ -496,9 +496,9 @@ impl BaseEditor {
 
         let animated_body = main_body.with_animation(
             SharedString::from(format!("start-tab-anim-{active_tab}")),
-            Animation::new(std::time::Duration::from_millis(crate::chrome::motion::PANEL_TRANSITION_MS))
-                .with_easing(crate::chrome::motion::ease_out_cubic),
-            |el, t| el.opacity(0.15 + 0.85 * t).pt(px((1.0 - t) * 14.0)),
+            Animation::new(std::time::Duration::from_millis(crate::chrome::motion::HERO_ENTRANCE_MS))
+                .with_easing(crate::chrome::motion::ease_out_expo),
+            |el, t| el.opacity(0.08 + 0.92 * t.clamp(0., 1.)).pt(px((1.0 - t) * 16.0)),
         );
 
         div()
@@ -590,7 +590,13 @@ impl BaseEditor {
                             .bottom(px(7.))
                             .w(px(3.))
                             .rounded_full()
-                            .bg(c(st.accent)),
+                            .bg(c(st.accent))
+                            .with_animation(
+                                SharedString::from(format!("start-nav-pill-{tab_idx}")),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::HERO_ENTRANCE_MS))
+                                    .with_easing(crate::chrome::motion::ease_out_back),
+                                |el, t| el.opacity(t.clamp(0., 1.)).top(px(7. + (1.0 - t) * 7.0)).bottom(px(7. + (1.0 - t) * 7.0)),
+                            ),
                     )
                 })
                 .child(
@@ -842,7 +848,7 @@ impl BaseEditor {
                     ),
             );
 
-        // Quick-start blank cards
+        // Quick-start blank cards with staggered Animate-UI cascade entrance
         let create_row = h_flex()
             .id("start-new-row")
             .w_full()
@@ -851,7 +857,19 @@ impl BaseEditor {
             .children(
                 crate::format::creatable_infos()
                     .into_iter()
-                    .map(|(kind, info)| self.render_blank_card(kind, info.extension, st, cx)),
+                    .enumerate()
+                    .map(|(idx, (kind, info))| {
+                        div()
+                            .flex_1()
+                            .min_w(px(148.))
+                            .child(self.render_blank_card(kind, info.extension, st, cx))
+                            .with_animation(
+                                SharedString::from(format!("start-blank-card-{idx}")),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::STAGGER_ENTRANCE_MS))
+                                    .with_easing(move |t| crate::chrome::motion::ease_out_expo(crate::chrome::motion::stagger_t(t, idx, 0.10, 0.65))),
+                                |el, t| el.opacity(t.clamp(0., 1.)).pt(px((1.0 - t) * 14.0)),
+                            )
+                    }),
             );
 
         // Featured 4 starter templates
@@ -887,7 +905,15 @@ impl BaseEditor {
                 STARTER_TEMPLATES
                     .iter()
                     .take(4)
-                    .map(|tpl| self.render_template_card(tpl, st, cx)),
+                    .enumerate()
+                    .map(|(idx, tpl)| {
+                        self.render_template_card(tpl, st, cx).with_animation(
+                            SharedString::from(format!("start-home-tpl-{idx}")),
+                            Animation::new(std::time::Duration::from_millis(crate::chrome::motion::STAGGER_ENTRANCE_MS))
+                                .with_easing(move |t| crate::chrome::motion::ease_out_expo(crate::chrome::motion::stagger_t(t, idx, 0.11, 0.62))),
+                            |el, t| el.opacity(t.clamp(0., 1.)).pt(px((1.0 - t) * 16.0)),
+                        )
+                    }),
             );
 
         // Bottom split: Recent Files (left) + Quick Actions & Compat Status (right)
@@ -1337,11 +1363,82 @@ impl BaseEditor {
                             .children(rows)
                             .with_animation(
                                 SharedString::from(format!("start-tpl-filter-anim-{filter}")),
-                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::FILTER_TRANSITION_MS))
-                                    .with_easing(crate::chrome::motion::ease_out_cubic),
-                                |el, t| el.opacity(0.35 + 0.65 * t).pt(px((1.0 - t) * 6.0)),
+                                Animation::new(std::time::Duration::from_millis(crate::chrome::motion::HERO_ENTRANCE_MS))
+                                    .with_easing(crate::chrome::motion::ease_out_expo),
+                                |el, t| el.opacity(0.2 + 0.8 * t.clamp(0., 1.)).pt(px((1.0 - t) * 10.0)),
                             ),
                     ),
+            )
+            .child(self.render_smart_snippets(st, cx))
+    }
+
+    /// Smart Writing Snippets shelf: one-click copy of structured Markdown/plain-text blocks.
+    fn render_smart_snippets(&self, st: StartTheme, cx: &mut Context<Self>) -> Div {
+        let snippets = [
+            ("standup", "Daily Standup", "Yesterday / Today / Blockers", "## Daily Standup\n- **Yesterday:** Completed ...\n- **Today:** Focusing on ...\n- **Blockers:** None"),
+            ("agenda", "Meeting Agenda", "Goals, discussion & action items", "## Meeting Agenda\n**Goal:** Align on next milestone\n\n1. Status recap (5m)\n2. Key decisions (15m)\n3. Action items & owners (10m)"),
+            ("summary", "Executive Summary", "Context, proposal & impact", "## Executive Summary\n**Context:** ...\n**Recommendation:** ...\n**Expected Impact:** ..."),
+            ("rfc", "Technical RFC", "Architecture & trade-offs outline", "## Technical RFC\n### Problem Statement\n...\n### Proposed Design\n...\n### Alternatives Considered\n...\n### Rollout & Risks\n..."),
+            ("bug", "Bug Report", "Steps, expected vs actual", "## Bug Report\n**Environment:** OS / Version\n**Steps to Reproduce:**\n1. ...\n**Expected:** ...\n**Actual:** ..."),
+            ("followup", "Follow-Up Email", "Crisp recap & next steps", "Hi Team,\n\nThanks for meeting today. Here is a quick recap of our decisions and next steps:\n- ...\n\nBest regards,"),
+        ];
+
+        v_flex()
+            .w_full()
+            .gap(px(10.))
+            .child(section_heading("Smart Writing Snippets", Some("One-click copy clean, structured templates straight to your clipboard."), st))
+            .child(
+                h_flex()
+                    .w_full()
+                    .gap(px(12.))
+                    .flex_wrap()
+                    .children(snippets.into_iter().map(|(id, title, subtitle, body)| {
+                        let copy_text = body.to_string();
+                        let label = title;
+                        h_flex()
+                            .id(SharedString::from(format!("start-snippet-{id}")))
+                            .flex_1()
+                            .min_w(px(210.))
+                            .p(px(12.))
+                            .gap(px(10.))
+                            .items_center()
+                            .justify_between()
+                            .rounded(px(10.))
+                            .border_1()
+                            .border_color(c(st.border))
+                            .bg(c(st.card))
+                            .cursor_pointer()
+                            .hover(move |s| s.border_color(ca(st.accent, 0.5)).bg(c(st.card_hover)))
+                            .active(move |s| s.bg(c(st.card_subtle)))
+                            .child(
+                                h_flex()
+                                    .gap(px(9.))
+                                    .items_center()
+                                    .min_w_0()
+                                    .child(
+                                        div()
+                                            .size(px(30.))
+                                            .flex_none()
+                                            .rounded(px(7.))
+                                            .bg(st.accent_soft)
+                                            .flex()
+                                            .items_center()
+                                            .justify_center()
+                                            .child(Icon::new(Material("article")).size(px(16.)).text_color(c(st.accent))),
+                                    )
+                                    .child(
+                                        v_flex()
+                                            .min_w_0()
+                                            .child(div().text_size(px(12.5)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).truncate().child(title))
+                                            .child(div().text_size(px(10.5)).text_color(c(st.muted)).truncate().child(subtitle)),
+                                    ),
+                            )
+                            .child(Icon::new(Material("content_copy")).size(px(14.)).text_color(c(st.accent)))
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                cx.write_to_clipboard(ClipboardItem::new_string(copy_text.clone()));
+                                this.show_toast(format!("Copied \"{label}\" snippet"), cx);
+                            }))
+                    })),
             )
     }
 
@@ -1457,6 +1554,53 @@ impl BaseEditor {
                     ),
             )
             .child(self.render_recent_card(st, false, cx))
+            .child(
+                v_flex()
+                    .w_full()
+                    .p(px(16.))
+                    .gap(px(10.))
+                    .rounded(px(12.))
+                    .border_1()
+                    .border_color(c(st.border))
+                    .bg(c(st.card))
+                    .child(
+                        h_flex()
+                            .gap(px(8.))
+                            .items_center()
+                            .child(Icon::new(Material("checklist")).size(px(17.)).text_color(c(st.accent)))
+                            .child(div().text_size(px(13.)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).child("Automatic Open-Time Protections")),
+                    )
+                    .child(
+                        h_flex()
+                            .w_full()
+                            .flex_wrap()
+                            .gap(px(8.))
+                            .children(
+                                [
+                                    "Magic-byte .doc/.xls/.ppt detection",
+                                    "OOXML compatibilityMode normalizer",
+                                    "ZIP bomb ratio & path-traversal guard",
+                                    "Cross-OS metric font substitution",
+                                    "Soft-lock & corrupt XML recovery",
+                                    "Atomic crash-safe temp-file saves",
+                                ]
+                                .into_iter()
+                                .map(|label| {
+                                    h_flex()
+                                        .px(px(10.))
+                                        .py(px(6.))
+                                        .gap(px(6.))
+                                        .items_center()
+                                        .rounded(px(7.))
+                                        .bg(c(st.card_subtle))
+                                        .border_1()
+                                        .border_color(c(st.border))
+                                        .child(Icon::new(Material("check_circle")).size(px(13.)).text_color(c(st.accent)))
+                                        .child(div().text_size(px(11.)).text_color(c(st.muted)).child(label))
+                                }),
+                            ),
+                    ),
+            )
     }
 
     /// Tools & Repair tab: Utilities, Theme switcher, filterable Command Palette catalog, MCP reference.
@@ -1790,12 +1934,21 @@ impl BaseEditor {
                             })),
                     ),
             )
-            .child(self.render_tools_extras(st))
+            .child(self.render_tools_extras(st, cx))
     }
 
     /// Extra Studio cards inside Tools & Repair: Cross-OS Metric Font Substitution map,
     /// Keyboard Shortcuts cheat sheet, and Environment Diagnostics.
-    fn render_tools_extras(&self, st: StartTheme) -> Div {
+    fn render_tools_extras(&self, st: StartTheme, cx: &mut Context<Self>) -> Div {
+        let formulas = [
+            ("XLOOKUP", "=XLOOKUP(A2, D:D, E:E, \"Not found\")", "Modern flexible lookup"),
+            ("FILTER", "=FILTER(A2:C100, C2:C100>0, \"None\")", "Dynamic filtered spill range"),
+            ("UNIQUE", "=UNIQUE(A2:A100)", "Instant deduplicated list"),
+            ("TEXTJOIN", "=TEXTJOIN(\", \", TRUE, A2:A10)", "Join non-empty cells cleanly"),
+            ("LET", "=LET(x, SUM(A1:A10), IF(x>0, x, 0))", "Name intermediate calculations"),
+            ("IFS", "=IFS(A1>=90,\"A\", A1>=80,\"B\", TRUE,\"C\")", "Clean multi-branch condition"),
+            ("SUMIFS", "=SUMIFS(C:C, A:A, \"East\", B:B, \">100\")", "Conditional multi-criteria sum"),
+        ];
         let is_mac = cfg!(target_os = "macos");
         let mod_key = if is_mac { "⌘" } else { "Ctrl+" };
         let font_pairs = [
@@ -1926,6 +2079,78 @@ impl BaseEditor {
                                             )
                                     })),
                             ),
+                    ),
+            )
+            .child(
+                v_flex()
+                    .w_full()
+                    .p(px(16.))
+                    .gap(px(10.))
+                    .rounded(px(12.))
+                    .border_1()
+                    .border_color(c(st.border))
+                    .bg(c(st.card))
+                    .child(
+                        h_flex()
+                            .gap(px(8.))
+                            .items_center()
+                            .child(Icon::new(Material("functions")).size(px(18.)).text_color(c(st.accent)))
+                            .child(div().text_size(px(13.5)).font_weight(FontWeight::SEMIBOLD).text_color(c(st.text)).child("Quick Formula Library"))
+                            .child(div().text_size(px(11.)).text_color(c(st.muted)).child("Click any row to copy ready-to-paste Excel/Rivo formula")),
+                    )
+                    .child(
+                        v_flex()
+                            .w_full()
+                            .gap(px(4.))
+                            .children(formulas.into_iter().enumerate().map(|(idx, (name, expr, desc))| {
+                                let copy_expr = expr.to_string();
+                                let fn_name = name;
+                                h_flex()
+                                    .id(SharedString::from(format!("tool-formula-{idx}")))
+                                    .w_full()
+                                    .px(px(10.))
+                                    .py(px(7.))
+                                    .gap(px(10.))
+                                    .items_center()
+                                    .justify_between()
+                                    .rounded(px(7.))
+                                    .cursor_pointer()
+                                    .hover(move |s| s.bg(c(st.card_hover)))
+                                    .active(move |s| s.bg(st.accent_soft))
+                                    .child(
+                                        h_flex()
+                                            .gap(px(10.))
+                                            .items_center()
+                                            .flex_1()
+                                            .min_w_0()
+                                            .child(
+                                                div()
+                                                    .w(px(76.))
+                                                    .flex_none()
+                                                    .px(px(6.))
+                                                    .py(px(2.))
+                                                    .rounded(px(4.))
+                                                    .bg(st.accent_soft)
+                                                    .text_size(px(10.))
+                                                    .font_weight(FontWeight::BOLD)
+                                                    .text_color(c(st.accent))
+                                                    .child(name),
+                                            )
+                                            .child(div().flex_1().min_w_0().text_size(px(11.)).text_color(c(st.text)).truncate().child(expr)),
+                                    )
+                                    .child(
+                                        h_flex()
+                                            .flex_none()
+                                            .gap(px(8.))
+                                            .items_center()
+                                            .child(div().text_size(px(10.5)).text_color(c(st.muted)).child(desc))
+                                            .child(Icon::new(Material("content_copy")).size(px(13.)).text_color(c(st.accent))),
+                                    )
+                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                        cx.write_to_clipboard(ClipboardItem::new_string(copy_expr.clone()));
+                                        this.show_toast(format!("Copied {fn_name} formula"), cx);
+                                    }))
+                            })),
                     ),
             )
             .child(
